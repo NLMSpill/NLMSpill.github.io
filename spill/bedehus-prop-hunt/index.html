@@ -272,7 +272,7 @@ function windowAt(ax,x,z,inDir,thick,y=2.3,curtain=true){// ax: veggen går lang
  [-1,1].forEach(s=>{const m=new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(11.9,2.6),.2,19.2),roofMat);m.position.set(s*5.8,4.2+1.4,0);m.rotation.z=-s*ang;scene.add(m)});
  const tri=new THREE.Shape();tri.moveTo(-11.2,4.2);tri.lineTo(11.2,4.2);tri.lineTo(0,6.8);tri.lineTo(-11.2,4.2);
  [-9.2,9.2].forEach(z=>{const m=new THREE.Mesh(new THREE.ShapeGeometry(tri),new THREE.MeshLambertMaterial({color:'#f2ead6',side:THREE.DoubleSide}));m.position.z=z;scene.add(m)});
- const flatRoof=(x0,x1,z0,z1)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0+.6,.18,z1-z0+.6),roofMat);m.position.set((x0+x1)/2,2.99,(z0+z1)/2);scene.add(m);const s=new THREE.Mesh(new THREE.BoxGeometry(x1-x0+.5,.1,z1-z0+.5),new THREE.MeshLambertMaterial({color:'#f6fafc'}));s.position.set((x0+x1)/2,3.12,(z0+z1)/2);scene.add(s)};
+ const flatRoof=(x0,x1,z0,z1)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0+.6,.18,z1-z0+.6),roofMat);m.position.set((x0+x1)/2,3.1,(z0+z1)/2);scene.add(m);const s=new THREE.Mesh(new THREE.BoxGeometry(x1-x0+.5,.1,z1-z0+.5),new THREE.MeshLambertMaterial({color:'#f6fafc'}));s.position.set((x0+x1)/2,3.21,(z0+z1)/2);scene.add(s)};
  flatRoof(-19.2,-11.2,-9.2,-.8);flatRoof(11.2,18.2,.8,9.2);flatRoof(-5.2,5.2,9.2,13.2);
  // skilt over inngangen
  scene.add(plane(3.4,.7,texMat('betel',340,70,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#0e3a5b';c.textAlign='center';c.font='900 52px '+F;c.fillText('BEDEHUSET BETEL',w/2,56)}),0,2.6,13.22));
@@ -335,7 +335,7 @@ function windowAt(ax,x,z,inDir,thick,y=2.3,curtain=true){// ax: veggen går lang
  trees.forEach(([x,z])=>{const m=new THREE.Mesh(pine,MAT);m.position.set(x,0,z);m.scale.setScalar(rnd(.85,1.25));m.castShadow=true;scene.add(m);rayBlock.push(m);blockers.push({x0:x-.4,x1:x+.4,z0:z-.4,z1:z+.4,top:99})});
  // flaggstang, skilt, lyktestolper, gjerde
  staticBox(.12,8,.12,'#f4f4f2',-4,4,15.5,true);const fl=plane(1.5,1.1,texMats.flagg||texMat('flagg',176,128,(c,w,h)=>{c.fillStyle='#ba0c2f';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.fillRect(48,0,32,h);c.fillRect(0,48,w,32);c.fillStyle='#00205b';c.fillRect(56,0,16,h);c.fillRect(0,56,w,16)},false,THREE.DoubleSide),-3.2,7.3,15.5);scene.add(fl);
- scene.add(plane(3,.8,texMat('skilt',300,80,(c,w,h)=>{c.fillStyle='#0e3a5b';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.textAlign='center';c.font='900 34px '+F;c.fillText('BETEL BEDEHUS',w/2,38);c.font='600 18px "Work Sans",sans-serif';c.fillStyle='#ffd7b8';c.fillText('Møte hver søndag kl. 18',w/2,66)}),0,1.6,29.42,Math.PI));
+ scene.add(plane(3,.8,texMat('skilt',300,80,(c,w,h)=>{c.fillStyle='#0e3a5b';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.textAlign='center';c.font='900 34px '+F;c.fillText('BETEL BEDEHUS',w/2,38);c.font='600 18px "Work Sans",sans-serif';c.fillStyle='#ffd7b8';c.fillText('Møte hver søndag kl. 18',w/2,66)}),0,1.6,29.38,Math.PI));
  staticBox(3.1,.85,.08,'#0e3a5b',0,1.6,29.46);[-1.4,1.4].forEach(x=>staticBox(.1,1.6,.1,DWOOD,x,.8,29.5,true));
  [[-1.8,16],[1.8,20],[-1.8,24],[1.8,27.5]].forEach(([x,z])=>{staticBox(.1,3,.1,'#333',x,1.5,z,true);const b=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshBasicMaterial({color:'#ffe7a8'}));b.position.set(x,3.05,z);scene.add(b)});
  const fence=new THREE.MeshLambertMaterial({color:'#f4f1ea'});
