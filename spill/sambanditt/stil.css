@@ -1,0 +1,33 @@
+/* VOICE: warm, cheeky 1960s Norwegian countryside revival poster
+   IDEA: a hand-painted bedehus noticeboard poster that turns into an arcade cabinet
+   PICTURE: the game canvas itself, filling the window
+   COLOUR/TYPE: barn red, cream paper, pine green, fjord blue; Shrikhand titles, Rubik UI
+   LAYOUT: full-window game screen, letterboxed 16:9, no surrounding text */
+:root{color-scheme:light dark;--bg:light-dark(#f3e7cf,#1d1712);--ink:light-dark(#2b1d14,#f6ead4);--soft:light-dark(#6b5444,#cdb89c);--red:#b8322a;--card:light-dark(#fff8ea,#2a211a);--line:light-dark(#e2cfae,#43352a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}body{margin:0;background:#0d0906;color:var(--ink);font:16px/1.5 Rubik,Verdana,sans-serif;overflow:hidden}
+.wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.screen{position:relative;width:min(100vw,calc(100vh * 16 / 9));width:min(100vw,calc(100dvh * 16 / 9));aspect-ratio:16/9;overflow:hidden;background:#111}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:18px;background:rgba(24,14,8,.72)}
+.ov h2{font:400 clamp(30px,6vw,64px)/1 Shrikhand,Georgia,serif;margin:0;color:#ffd98a;text-shadow:0 4px 0 #7a2a1a}
+.ov p{margin:0;color:#f6ead4;max-width:600px;font-size:clamp(15px,2vw,19px)}
+.ov .small{font-size:14px;color:#d9c6a8}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+button{font:600 16px Rubik,sans-serif;min-height:46px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;color:#2b1206;background:linear-gradient(180deg,#ffd98a,#f0a640);box-shadow:0 4px 0 #9a5a1a}
+button.alt{background:linear-gradient(180deg,#f6ead4,#d8c2a0);box-shadow:0 4px 0 #8a7050}
+button:active{transform:translateY(3px);box-shadow:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hidden{display:none!important}
+kbd{font:600 13px Rubik,sans-serif;background:light-dark(#ead8b8,#43352a);color:var(--ink);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.touch{position:absolute;left:0;right:0;bottom:0;display:none;justify-content:space-between;padding:10px;pointer-events:none}
+.touch button{pointer-events:auto;opacity:.85;min-width:60px;min-height:56px}
+@media (hover:none) and (pointer:coarse){.touch.on{display:flex}}
+#c3{z-index:1}.k3{position:absolute;z-index:2;pointer-events:none}
+.k3hud{left:12px;top:12px;background:rgba(30,18,10,.78);color:#fff;border-radius:12px;padding:10px 14px;font-size:clamp(12px,1.6vw,15px);min-width:min(260px,46%)}
+.k3hud b{font-size:1.15em}.k3bar{height:10px;background:#3a2410;border-radius:5px;margin-top:6px;overflow:hidden}.k3bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0c060,#fff2b8);border-radius:5px}
+.k3near{right:12px;top:12px;background:rgba(255,246,214,.88);color:#5a3a10;border-radius:12px;padding:8px 12px;font-weight:600;font-size:clamp(12px,1.6vw,15px)}
+.k3msg{left:0;right:0;top:38%;text-align:center;font:400 clamp(22px,4vw,40px)/1.1 Shrikhand,Georgia,serif;color:#fff;text-shadow:0 3px 0 #5a2a10;opacity:0;transition:opacity .25s}
+#k3touch{z-index:3}#k3touch div{display:flex;gap:8px}.ov{z-index:4}
+@media (prefers-reduced-motion:reduce){button:active{transform:none}.k3msg{transition:none}}

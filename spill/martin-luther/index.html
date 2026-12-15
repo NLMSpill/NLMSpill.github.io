@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../nlm/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../nlm/apple-touch-icon.png">
+<meta name="description" content="Martin Luther: eventyr i 3D fra uværet ved Stotternheim til tesene på kirkedøra. Spill i nettleseren, også på mobil.">
+<link rel="canonical" href="https://nlmspill.github.io/spill/martin-luther/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="NLM spill">
+<meta property="og:title" content="Martin Luther">
+<meta property="og:description" content="Martin Luther: eventyr i 3D fra uværet ved Stotternheim til tesene på kirkedøra. Spill i nettleseren, også på mobil.">
+<meta property="og:url" content="https://nlmspill.github.io/spill/martin-luther/">
+<meta property="og:image" content="https://nlmspill.github.io/nlm/deling.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martin Luther</title>
+<link rel="stylesheet" href="../../nlm/fonts/shrikhand-rubik.css">
+<link rel="stylesheet" href="../sambanditt/stil.css">
+</head>
+<body>
+<div class="wrap">
+<div class="screen">
+<canvas id="c" width="960" height="540" aria-label="Spillet Martin Luther"></canvas>
+<canvas id="c3" class="hidden" aria-label="3D-delen Kallet: Hauge pløyer med engler etter seg"></canvas>
+<div class="k3 k3hud hidden" id="k3hud"><div><b id="k3plow">0 %</b> pløyd · <span id="k3score">0</span> poeng · <span id="k3time">0</span> s</div><div style="margin-top:6px">Kallet</div><div class="k3bar"><i id="k3call"></i></div></div>
+<div class="k3 k3near hidden" id="k3near"></div><div class="k3 k3msg" id="k3msg"></div>
+<div class="touch" id="k3touch" style="justify-content:space-between"><div><button data-k="arrowleft">◀</button><button data-k="arrowright">▶</button></div><div><button data-k=" ">Syng</button><button data-k="arrowdown">▼</button><button data-k="arrowup">▲</button></div></div>
+<div class="ov" id="ov"></div>
+<div class="touch" id="tDrive"><button data-k="arrowleft">◀</button><button data-k="arrowup" class="alt">Gass</button><button data-k="arrowright">▶</button></div>
+<div class="touch" id="tGen" style="justify-content:center;gap:8px"></div>
+<div class="touch" id="tDevil" style="justify-content:center"><button data-k="press" style="min-width:180px">Press!</button></div>
+</div>
+</div>
+<script>window.SB_ONLY='luther'</script>
+<script src="../sambanditt/kallet3d.js"></script>
+<script src="../sambanditt/luther.js"></script>
+<script src="../sambanditt/spill.js"></script>
+<script src="../../nlm/config.js"></script>
+<script src="../../nlm/nlm.js"></script>
+<script src="../../nlm/touch.js"></script>
+<script>NLMTouch.pauseButton();NLMTouch.rotateHint('Snu telefonen sidelengs for å spille Martin Luther.')</script>
+<script>window.__nlm=(game,score)=>{try{if(window.NLM&&NLM.user()&&typeof score==='number'&&isFinite(score))NLM.submitScore(game,Math.round(score))}catch(e){}};</script>
+<script>
+addEventListener('load',()=>{for(const k of Object.keys(window)){let o;try{o=window[k]}catch(e){continue}
+ if(o===window||o===document)continue;
+ if(o&&typeof o==='object'&&typeof o.start==='function'&&!o.__nlm){const st=o.start;
+  o.start=function(cb,...a){return st.call(this,r=>{try{if(r)window.__nlm('sambanditt-'+k.toLowerCase(),r.score)}catch(e){}return cb&&cb(r)},...a)};o.__nlm=1}}});
+</script>
+<div id="sbpause" style="position:fixed;inset:0;z-index:2147483000;display:none;place-items:center;background:rgba(20,12,8,.72);font-family:Rubik,system-ui,sans-serif">
+<div role="dialog" aria-modal="true" aria-labelledby="sbph" style="background:#fff6e0;color:#3a2010;border-radius:16px;padding:28px 30px;min-width:min(320px,90vw);display:grid;gap:10px;box-shadow:0 12px 40px #0008;text-align:center">
+<h2 id="sbph" style="margin:0 0 6px;font-size:34px">Pause</h2>
+<button data-p="go" style="font:inherit;font-weight:700;font-size:17px;min-height:46px;border:0;border-radius:10px;background:#f2a93b;color:#3a2010;cursor:pointer">Fortsett</button>
+<button data-p="sb" style="font:inherit;font-weight:600;font-size:17px;min-height:46px;border:2px solid #d8c4a0;border-radius:10px;background:transparent;color:#3a2010;cursor:pointer">Spillets meny</button>
+<button data-p="home" style="font:inherit;font-weight:600;font-size:17px;min-height:46px;border:2px solid #d8c4a0;border-radius:10px;background:transparent;color:#3a2010;cursor:pointer">Tilbake til forsiden</button>
+<p style="margin:4px 0 0;font-size:14px;opacity:.75">Esc for å fortsette</p></div></div>
+<script>
+{const P=document.getElementById('sbpause');
+function setP(on){window.__paused=on;P.style.display=on?'grid':'none';if(on)P.querySelector('button').focus()}
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;e.preventDefault();e.stopImmediatePropagation();setP(!window.__paused)},true);
+P.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const a=b.dataset.p;
+ if(a==='go')setP(false);else if(a==='sb')location.reload();else location.href='../../'});}
+</script>
+</body>
+</html>
