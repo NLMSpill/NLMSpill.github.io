@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../nlm/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../nlm/apple-touch-icon.png">
+<meta name="description" content="Hvordan NLM spill behandler personopplysninger: brukernavn, highscore og anonym besøkstelling uten informasjonskapsler.">
+<link rel="canonical" href="https://nlmspill.github.io/personvern/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="NLM spill">
+<meta property="og:title" content="Personvern · NLM spill">
+<meta property="og:description" content="Hvordan NLM spill behandler personopplysninger: brukernavn, highscore og anonym besøkstelling uten informasjonskapsler.">
+<meta property="og:url" content="https://nlmspill.github.io/personvern/">
+<meta property="og:image" content="https://nlmspill.github.io/nlm/deling.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personvern · NLM spill</title>
+<link rel="stylesheet" href="../nlm/fonts/big-shoulders-display-work-sans.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1a2a);--ink:light-dark(#0e2236,#eef4f9);--mut:light-dark(#4c5d6e,#9fb2c4);--y:#f2823a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Work Sans",system-ui,sans-serif}
+h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:1.05;margin:0}
+header{background:#0e3a5b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V28L120 8l90 18 120-22 110 26 130-24 120 20 140-26 120 24 130-18 120 20 140-24 100 16V40Z' fill='%23f2823a' opacity='.9'/%3E%3C/svg%3E") bottom/100% 14px no-repeat;color:#fff;padding:14px max(4vw,16px) 26px}
+header a{text-decoration:none;color:inherit}h1{font-size:34px}h1 span{color:var(--y)}
+main{max-width:720px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h2{font-size:28px;margin:28px 0 6px}
+p,li{max-width:65ch}
+.mut{color:var(--mut);font-size:15px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><a href="../"><h1><span style="opacity:.7;color:inherit">←</span> NLM <span>Personvern</span></h1></a></header>
+<main>
+<p>NLM spill er en hobbyside for en vennegjeng. Det brukes ingen ekte penger, bare fiktive poeng. Her står hva siden lagrer om deg.</p>
+
+<h2>Uten bruker</h2>
+<p>Siden lagrer ingen informasjonskapsler (cookies) eller annet i nettleseren din når du bare ser deg rundt. Vi teller sidevisninger for å se hvilke sider og spill som brukes. For hver visning lagres:</p>
+<ul>
+<li>hvilken side du så på og når,</li>
+<li>nettstedet du kom fra, hvis du fulgte en lenke (bare navnet, f.eks. google.com),</li>
+<li>hvor mye data siden lastet (antall byte), så vi ser om vi nærmer oss grensene hos GitHub og Supabase,</li>
+<li>en anonym kode som regnes ut fra IP-adresse og nettlesertype sammen med en hemmelig verdi som byttes hver dag.</li>
+</ul>
+<p>Selve IP-adressen lagres ikke. Den hemmelige verdien slettes etter to dager, så koden kan ikke føres tilbake til deg. Du får dessuten en ny kode hver dag. Koden brukes bare til å telle hvor mange forskjellige som var innom den dagen.</p>
+
+<h2>Med bruker</h2>
+<p>Lager du en bruker, lagres brukernavnet ditt, passordet (kryptert, slik at ingen kan lese det), og resultatene dine i spillene. Brukernavn og highscore vises for alle. Når du logger inn, lagres en innloggingsnøkkel i nettleseren din. Den trengs for at innloggingen skal virke.</p>
+<p>Besøkstellingen kobles aldri til brukeren din. Juryen ser en brukerliste med brukernavn, når brukeren ble laget og det som uansett vises på siden (resultater), men ikke når eller hvor ofte du er innom.</p>
+
+<h2>Online-kamper</h2>
+<p>Spiller du NLM Street Fighter online mot en venn, sendes knappetrykkene dine fortløpende til vennen din gjennom Supabase Realtime (servere i Irland). Rommet har en tilfeldig kode, og meldingene lagres ikke. Vi teller bare hvor mange meldinger som er sendt per dag, uten å vite hvem som spilte, så vi ser om vi nærmer oss gratisgrensen.</p>
+
+<h2>Hvem ser det</h2>
+<p>Bare juryen ser besøkstallene og brukerlisten. Dataene ligger hos Supabase, som drifter databasen på servere i Irland (EU), og deles ikke med noen andre. Selve nettsiden ligger på GitHub Pages. Siden bruker ingen reklame eller analyseverktøy fra andre selskaper, og skrifter og 3D-biblioteker ligger på siden selv, så nettleseren din kontakter ikke Google eller andre.</p>
+
+<h2>Slette brukeren</h2>
+<p>Vil du at brukeren og alt som hører til den skal slettes, eller lurer du på hva som er lagret om deg, så si fra til juryen.</p>
+<p class="mut">Sist endret 7. desember 2026.</p>
+</main>
+<script src="../nlm/config.js"></script>
+<script src="../nlm/nlm.js"></script>
+</body>
+</html>

@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../nlm/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../nlm/apple-touch-icon.png">
+<link rel="canonical" href="https://nlmspill.github.io/spill/spicy-gf-forslag-surfers/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="NLM spill">
+<meta property="og:title" content="Spicy GF-forslag surfers">
+<meta property="og:description" content="Du foreslo swingkurs på UL på Generalforsamlinga. Det falt ikke i god jord. Løp gjennom forsamlingslokalet, hopp over stoler, skli under bord og samle Misjonssambandet-mynter før den sinte damen tar deg.">
+<meta property="og:url" content="https://nlmspill.github.io/spill/spicy-gf-forslag-surfers/">
+<meta property="og:image" content="https://nlmspill.github.io/nlm/deling.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spicy GF-forslag surfers</title>
+<meta name="description" content="Du foreslo swingkurs på UL på Generalforsamlinga. Det falt ikke i god jord. Løp gjennom forsamlingslokalet, hopp over stoler, skli under bord og samle Misjonssambandet-mynter før den sinte damen tar deg.">
+<link rel="stylesheet" href="../../nlm/fonts/big-shoulders-display-work-sans.css">
+<style>
+:root{--blue:#0e3a5b;--orange:#f2823a;--red:#ff0b4c;--ink:#14263a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#f7e7c9;font:16px/1.45 "Work Sans",system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hud[hidden]{display:none!important}#hud{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 360px);gap:8px 10px;align-items:center;pointer-events:none;z-index:5}
+.pill{background:#0e3a5bdd;color:#fff;border-radius:99px;padding:4px 16px 2px;font:900 30px/1.1 "Big Shoulders Display",Impact,sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 3px 0 #0006;white-space:nowrap}
+.pill img{width:28px;height:28px}
+.pill small{font:600 12px "Work Sans",sans-serif;opacity:.8;text-transform:uppercase;letter-spacing:.06em}
+.pu[hidden]{display:none}.pu{font-size:24px;padding:3px 11px 1px}#pu-kaffe{background:#6b3d1fdd}#pu-vaffel{background:#b5651ddd}#pu-salme{background:#1f3f8add}#pu-sko{background:#d9531edd}#pu-brus{background:#1f8a4add}
+.pop{animation:pop .25s}
+@keyframes pop{50%{transform:scale(1.15)}}
+#warn{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 -120px 120px -60px #ff0b4c;opacity:0;transition:opacity .3s;z-index:4}
+#bubble{position:fixed;z-index:6;max-width:260px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:8px 12px;font:700 16px/1.25 "Work Sans",sans-serif;transform:translate(-50%,-100%);pointer-events:none;opacity:0;transition:opacity .2s;text-align:center}
+#bubble.on{opacity:1}
+#bubble::after{content:"";position:absolute;left:50%;bottom:-12px;margin-left:-9px;border:9px solid transparent;border-top-color:var(--ink);border-bottom:0}
+#bubble.low::after{display:none}
+.ov{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:12px;background:#0e3a5b66;overflow:auto}
+.ov[hidden]{display:none}
+.card{background:#fff;border-radius:18px;max-width:560px;width:100%;box-shadow:0 12px 40px #0007;overflow:hidden;max-height:calc(100vh - 24px);overflow-y:auto;user-select:text;-webkit-user-select:text}
+.card header{background:var(--blue);color:#fff;padding:20px 22px 34px;position:relative}
+.card header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22px;background:#fff;clip-path:polygon(0 100%,0 60%,12% 20%,22% 55%,35% 5%,48% 50%,60% 15%,74% 60%,86% 25%,100% 55%,100% 100%)}
+.card header::before{content:"";position:absolute;left:0;right:0;bottom:8px;height:22px;background:var(--orange);clip-path:polygon(0 100%,0 70%,12% 30%,22% 65%,35% 15%,48% 60%,60% 25%,74% 70%,86% 35%,100% 65%,100% 100%)}
+h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;margin:0;line-height:.95;letter-spacing:.01em}
+h1{font-size:clamp(38px,8vw,58px)}
+h1 em{font-style:normal;color:var(--orange)}
+h2{font-size:42px}
+.card .body{padding:6px 22px 20px}
+.lead{font-size:16px;margin:8px 0}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0;font-size:14px;background:#f1f5f8;border-radius:12px;padding:10px 12px}
+.keys b{font:700 15px "Work Sans",system-ui,sans-serif;color:var(--blue);white-space:nowrap}
+.btn{font:900 26px/1 "Big Shoulders Display",Impact,sans-serif;background:var(--orange);color:#fff;border:0;border-radius:12px;min-height:52px;padding:10px 26px;cursor:pointer;box-shadow:0 4px 0 #b85a1e;letter-spacing:.02em}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b85a1e}
+.btn.ghost{background:#e7eef4;color:var(--blue);box-shadow:0 4px 0 #b9c6d1}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.pick{font:inherit;text-align:left;background:#f1f5f8;border:3px solid transparent;border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--ink)}
+.pick b{display:block;font:900 24px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--blue);margin-bottom:4px}
+.pick span{font-size:13px;line-height:1.3;display:block}
+.pick.on{border-color:var(--orange);background:#fff4ec}
+@media (max-width:420px){.picks{grid-template-columns:1fr}}
+@media (hover:none) and (pointer:coarse){.keys{display:none}}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stats div{background:#f1f5f8;border-radius:12px;padding:8px;text-align:center}
+.stats b{display:block;font:900 34px/1 "Big Shoulders Display";color:var(--blue)}
+.stats span{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#506070}
+.quote{font-style:italic;color:#7a2a1f;margin:6px 0 0}
+#top ol{margin:6px 0 0;padding-left:22px;font-size:15px}
+#top h3,#top2 h3{font:900 20px "Big Shoulders Display";margin:14px 0 0;color:var(--blue)}
+.muted{color:#5d6d7c;font-size:14px}
+.nlm-box{background:#f1f5f8;padding:12px;border-radius:12px;width:100%;margin-top:12px}
+.nlm-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.nlm-form b{grid-column:1/3;font-family:"Big Shoulders Display";font-size:22px;font-weight:900}
+.nlm-box input{min-height:44px;font:inherit;font-size:16px;border:1px solid #b9c6d1;border-radius:8px;padding:6px 10px;background:#fff;color:var(--ink);min-width:0}
+.nlm-box button{min-height:44px;font:600 15px "Work Sans",sans-serif;border:0;border-radius:8px;background:var(--blue);color:#fff;cursor:pointer;padding:0 12px}
+.nlm-box .nlm-sw{background:#dfe7ee;color:var(--blue)}
+.nlm-in{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.nlm-err{grid-column:1/3;color:#b3261e;font-size:14px}
+@media (max-width:640px) and (orientation:portrait){#hud{top:max(62px,calc(env(safe-area-inset-top) + 54px));max-width:calc(100vw - 20px)}.ov{padding-top:60px;align-items:start}}
+@media (max-height:500px){.card header{padding:12px 18px 28px}h1{font-size:34px}.lead{font-size:14px}.keys{font-size:13px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Spillet"></canvas>
+<div id="warn"></div>
+<div id="hud" hidden>
+  <div class="pill"><small>Poeng</small><span id="score">0</span></div>
+  <div class="pill" id="coinPill"><img id="coinIcon" alt="Mynter"><span id="coins">0</span></div>
+  <div class="pill pu" id="pu-kaffe" hidden>☕ <span>0</span></div>
+  <div class="pill pu" id="pu-vaffel" hidden>🧇 <span>0</span></div>
+  <div class="pill pu" id="pu-salme" hidden>📖 <span>0</span></div>
+  <div class="pill pu" id="pu-sko" hidden>👟 <span>0</span></div>
+  <div class="pill pu" id="pu-brus" hidden>🥤 <span>0</span></div>
+</div>
+<div id="bubble"></div>
+
+<div class="ov" id="start"><div class="card">
+  <header><h1><em>Spicy</em> GF-forslag surfers</h1></header>
+  <div class="body">
+    <p class="lead">Velg hvilket forslag du la fram. Uansett falt det ikke i god jord. Løp!</p>
+    <div class="picks">
+      <button class="pick on" data-sc="gf"><b>Swingkurs på UL</b><span>Du foreslo det på Generalforsamlinga. Ei svært misfornøyd dame er etter deg.</span></button>
+      <button class="pick" data-sc="linkus"><b>Færre leirer</b><span>Du foreslo å redusere antall leirer. Linkus er ikke enig.</span></button>
+    </div>
+    <div class="row"><button class="btn" id="go">Løp!</button></div>
+    <div class="keys">
+      <b>← →</b><span>Bytt spor (eller A / D). På mobil: sveip.</span>
+      <b>↑ / mellomrom</b><span>Hopp over stoler (sveip opp)</span>
+      <b>↓</b><span>Skli under bord (sveip ned)</span>
+      <b>Esc</b><span>Pause</span>
+    </div>
+    <p class="muted">Stablede stoler, roll-up-bannere og folk i refleksvest er for høye å hoppe over. Kommer du borti noe, tar forfølgeren innpå deg. Gjør du det to ganger før den har falt bak igjen, er du tatt. Underveis løper du gjennom bedehuset, tunet, UL og hovedkontoret på Fjellhaug. Samle Misjonssambandet-mynter og plukk opp ekstra hjelp underveis:</p>
+    <p class="muted">☕ Kirkekaffe trekker til seg myntene. 🧇 Vaffel med syltetøy gir dobbelt så mange mynter. 📖 Sangboka tar den neste smellen for deg. 👟 Leirsko gir superhopp. 🥤 Brus gir full fart gjennom alt.</p>
+    <div id="top"></div>
+    <div id="login1"></div>
+  </div>
+</div></div>
+
+<div class="ov" id="pause" hidden><div class="card">
+  <header><h2>Pause</h2></header>
+  <div class="body">
+    <p class="lead">Forfølgeren venter. Med god tid.</p>
+    <div class="row"><button class="btn" id="resume">Fortsett</button><button class="btn ghost" id="restart">Start på nytt</button><button class="btn ghost" id="mute">Lyd: på</button></div>
+    <p class="muted"><a href="../../">Tilbake til forsiden</a></p>
+  </div>
+</div></div>
+
+<div class="ov" id="over" hidden><div class="card">
+  <header><h2>Tatt!</h2><p class="quote" id="overQuote" style="color:#ffd9c2"></p></header>
+  <div class="body">
+    <div class="stats"><div><b id="oScore">0</b><span>Poeng</span></div><div><b id="oCoins">0</b><span>Mynter</span></div><div><b id="oDist">0</b><span>Meter</span></div></div>
+    <p class="muted" id="oNote"></p>
+    <div class="row"><button class="btn" id="again">Løp igjen</button><button class="btn ghost" id="menu">Bytt løp</button></div>
+    <div id="top2"></div>
+    <div id="login2"></div>
+  </div>
+</div></div>
+
+<script src="../../nlm/config.js"></script>
+<script src="../../nlm/nlm.js"></script>
+<script src="../../nlm/bar.js"></script>
+<script src="../../nlm/touch.js"></script>
+<script type="importmap">{"imports":{"three":"../../nlm/vendor/three-0.160.0.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+let GAME = 'spicy-gf-surfers';
+const $ = id => document.getElementById(id);
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/* ---------------- Logoen (Misjonssambandet), tegnet på nytt som strek ---------------- */
+const LOGO_RED = '#ff0b4c';
+function drawLogo(ctx, cx, cy, size, color) {
+  // Logoens egne mål: ca. 400 x 600, midt i (220, 330)
+  const s = size / 600;
+  ctx.save(); ctx.translate(cx - 220 * s, cy - 330 * s); ctx.scale(s, s);
+  ctx.fillStyle = ctx.strokeStyle = color; ctx.lineWidth = 46; ctx.lineCap = 'butt';
+  ctx.fillRect(198, 30, 46, 332); ctx.fillRect(140, 88, 162, 46);
+  ctx.beginPath(); ctx.arc(221, 430, 177, -Math.PI / 2, 0.17, true); ctx.stroke();
+  ctx.beginPath(); ctx.arc(221, 430, 177, -Math.PI / 2, -0.75, false); ctx.arc(296.4, 359.8, 74, -0.75, Math.PI, false); ctx.stroke();
+  ctx.restore();
+}
+function coinCanvas(n) {
+  const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), r = n / 2;
+  x.fillStyle = '#e39a12'; x.beginPath(); x.arc(r, r, r, 0, 7); x.fill();
+  x.fillStyle = '#ffc83a'; x.beginPath(); x.arc(r, r, r * .9, 0, 7); x.fill();
+  x.fillStyle = '#fff6dc'; x.beginPath(); x.arc(r, r, r * .74, 0, 7); x.fill();
+  drawLogo(x, r * 1.02, r, n * .6, LOGO_RED);
+  return c;
+}
+$('coinIcon').src = coinCanvas(64).toDataURL();
+
+/* ---------------- Lyd: små synth-lyder og en enkel swinglåt ---------------- */
+const A = { ctx: null, on: true, master: null, music: null, next: 0, step: 0 };
+function audioInit() {
+  if (A.ctx) { if (A.ctx.state === 'suspended') A.ctx.resume(); return; }
+  try {
+    A.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    A.master = A.ctx.createGain(); A.master.gain.value = A.on ? .55 : 0; A.master.connect(A.ctx.destination);
+    A.music = A.ctx.createGain(); A.music.gain.value = .32; A.music.connect(A.master);
+    const len = A.ctx.sampleRate * .3, b = A.ctx.createBuffer(1, len, A.ctx.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    A.noise = b;
+  } catch (e) { A.ctx = null; }
+}
+function tone(f, t, d, type = 'sine', v = .2, f2, out) {
+  if (!A.ctx) return; const o = A.ctx.createOscillator(), g = A.ctx.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+  o.connect(g).connect(out || A.master); o.start(t); o.stop(t + d + .03);
+}
+function noise(t, d, v = .2, hp = 6000, out) {
+  if (!A.ctx) return; const s = A.ctx.createBufferSource(), f = A.ctx.createBiquadFilter(), g = A.ctx.createGain();
+  s.buffer = A.noise; f.type = 'highpass'; f.frequency.value = hp; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+  s.connect(f).connect(g).connect(out || A.master); s.start(t); s.stop(t + d + .02);
+}
+const now = () => A.ctx ? A.ctx.currentTime : 0;
+const sfx = {
+  coin() { const t = now(); tone(1320, t, .08, 'square', .06); tone(1760, t + .05, .12, 'square', .05); },
+  jump() { tone(300, now(), .18, 'triangle', .2, 700); },
+  slide() { noise(now(), .25, .18, 1500); },
+  lane() { noise(now(), .07, .07, 3000); },
+  hit() { const t = now(); tone(140, t, .3, 'sawtooth', .25, 60); noise(t, .2, .3, 400); },
+  kaffe() { const t = now(); [523, 659, 784, 1046].forEach((f, i) => tone(f, t + i * .07, .18, 'triangle', .14)); },
+  caught() { const t = now(); [392, 330, 262, 196].forEach((f, i) => tone(f, t + i * .16, .3, 'sawtooth', .12)); }
+};
+const midi = m => 440 * Math.pow(2, (m - 69) / 12);
+// Walking bass i F: F6 – Dm7 – Gm7 – C7
+const BASS = [41, 45, 48, 50, 38, 41, 45, 48, 43, 46, 50, 52, 36, 40, 43, 46];
+const CHORD = [[65, 69, 72, 74], [62, 65, 69, 72], [67, 70, 74, 77], [64, 67, 70, 72]];
+function musicTick() {
+  if (!A.ctx || state !== 'run') return;
+  const beat = 60 / 172;
+  if (A.next < A.ctx.currentTime) A.next = A.ctx.currentTime + .05;
+  while (A.next < A.ctx.currentTime + .2) {
+    const t = A.next, i = A.step % 16, bar = Math.floor(i / 4), b = i % 4;
+    tone(midi(BASS[i]), t, beat * .9, 'triangle', .5, null, A.music);
+    if (b === 1 || b === 3) noise(t, .05, .25, 7000, A.music);
+    noise(t + beat * .66, .03, .12, 8000, A.music);
+    if (b === 0 || (b === 1)) { const tt = b === 0 ? t : t + beat * .66; CHORD[bar].forEach(m => tone(midi(m), tt, .14, 'square', .025, null, A.music)); }
+    A.next += beat; A.step++;
+  }
+}
+setInterval(musicTick, 40);
+function setMute(off) { A.on = !off; if (A.master) A.master.gain.value = A.on ? .55 : 0; $('mute').textContent = 'Lyd: ' + (A.on ? 'på' : 'av'); }
+
+/* ---------------- three.js ---------------- */
+const canvas = $('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const BG = new THREE.Color('#f7e3c4'); scene.background = BG; scene.fog = new THREE.Fog(BG.clone(), 50, 128);
+const camera = new THREE.PerspectiveCamera(60, 1, .1, 200);
+scene.add(new THREE.HemisphereLight('#fff6e4', '#b98a62', 1.7));
+const sun = new THREE.DirectionalLight('#ffffff', 1.9); sun.position.set(-4, 10, 7); scene.add(sun);
+const grad = new THREE.DataTexture(new Uint8Array([120, 195, 255]), 3, 1, THREE.RedFormat);
+grad.minFilter = grad.magFilter = THREE.NearestFilter; grad.needsUpdate = true;
+const toon = new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: grad });
+
+const GB = new THREE.BoxGeometry(1, 1, 1), GS = new THREE.SphereGeometry(1, 14, 10), GC = new THREE.CylinderGeometry(1, 1, 1, 14), GK = new THREE.CylinderGeometry(.62, 1, 1, 14), GT = new THREE.TorusGeometry(1, .18, 6, 14);
+const V3 = new THREE.Vector3, Q = new THREE.Quaternion, E = new THREE.Euler;
+function P(g, color, p = [0, 0, 0], s = [1, 1, 1], r = [0, 0, 0]) {
+  return { g, color, m: new THREE.Matrix4().compose(new THREE.Vector3(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)), new THREE.Vector3(...s)) };
+}
+function xf(parts, p = [0, 0, 0], r = [0, 0, 0]) {
+  const T = new THREE.Matrix4().compose(new THREE.Vector3(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)), new THREE.Vector3(1, 1, 1));
+  return parts.map(q => ({ g: q.g, color: q.color, m: new THREE.Matrix4().multiplyMatrices(T, q.m) }));
+}
+const ngCache = new Map();
+function merge(parts) {
+  let n = 0; const list = parts.map(q => { let g = ngCache.get(q.g); if (!g) { g = q.g.index ? q.g.toNonIndexed() : q.g; ngCache.set(q.g, g); } n += g.attributes.position.count; return [g, q]; });
+  const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3), c = new THREE.Color(), nm = new THREE.Matrix3();
+  let o = 0;
+  for (const [g, q] of list) {
+    c.set(q.color); nm.getNormalMatrix(q.m);
+    const pa = g.attributes.position, na = g.attributes.normal;
+    for (let i = 0; i < pa.count; i++, o++) {
+      V3.fromBufferAttribute(pa, i).applyMatrix4(q.m); pos[o * 3] = V3.x; pos[o * 3 + 1] = V3.y; pos[o * 3 + 2] = V3.z;
+      V3.fromBufferAttribute(na, i).applyMatrix3(nm).normalize(); nor[o * 3] = V3.x; nor[o * 3 + 1] = V3.y; nor[o * 3 + 2] = V3.z;
+      col[o * 3] = c.r; col[o * 3 + 1] = c.g; col[o * 3 + 2] = c.b;
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.computeBoundingSphere(); return g;
+}
+const mesh = (parts, mat = toon) => new THREE.Mesh(merge(parts), mat);
+// Mørk kontur rundt figurene (forstørret bakside)
+const outlineMat = new THREE.MeshBasicMaterial({ color: '#241a2e', side: THREE.BackSide });
+outlineMat.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = position + normal * 0.013;'); };
+function outline(root) { return root; } // konturen er skrudd av (Håvs ønske)
+function outlineOld(root) {
+  const l = []; root.traverse(o => { if (o.isMesh && !o.userData.ol) l.push(o); });
+  l.forEach(m => {
+    if (m.userData.headOl) { const [p, sc] = m.userData.headOl, o = new THREE.Mesh(GS, outlineMat); o.position.set(...p); o.scale.set(sc[0] + .012, sc[1] + .012, sc[2] + .012); o.userData.ol = 1; m.add(o); return; }
+    const o = new THREE.Mesh(m.geometry, outlineMat); o.userData.ol = 1; m.add(o);
+  }); return root;
+}
+function pivot(parts, p) { const g = new THREE.Group(); g.position.set(...p); g.add(mesh(parts)); return g; }
+
+/* ---------------- Figurene ---------------- */
+const SKINS = ['#f1c29d', '#e3a983', '#c68a5f', '#8d5a3b', '#f6d2b6'];
+const HAIRS = ['#3b2414', '#7a4a22', '#d9b25c', '#1d1d22', '#a33b1c', '#cfcfd6'];
+// Avrundet boks og kapsel (lages én gang per størrelse)
+const rbCache = new Map();
+function RB(w, h, d, r, seg = 4) {
+  r = Math.min(r ?? Math.min(w, h, d) * .32, w / 2 - .001, h / 2 - .001, d / 2 - .001);
+  const key = [w, h, d, r, seg].map(v => (+v).toFixed(3)).join('|'); let g = rbCache.get(key); if (g) return g;
+  g = new THREE.BoxGeometry(w, h, d, seg, seg, seg);
+  const p = g.attributes.position, n = g.attributes.normal, ix = w / 2 - r, iy = h / 2 - r, iz = d / 2 - r, v = new THREE.Vector3(), c = new THREE.Vector3(), nn = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i); c.set(clamp(v.x, -ix, ix), clamp(v.y, -iy, iy), clamp(v.z, -iz, iz));
+    nn.subVectors(v, c); if (nn.lengthSq() < 1e-9) nn.fromBufferAttribute(n, i); nn.normalize();
+    v.copy(c).addScaledVector(nn, r); p.setXYZ(i, v.x, v.y, v.z); n.setXYZ(i, nn.x, nn.y, nn.z);
+  }
+  rbCache.set(key, g); return g;
+}
+const capCache = new Map();
+function CAP(r, len) { const k = r.toFixed(3) + '|' + len.toFixed(3); let g = capCache.get(k); if (!g) { g = new THREE.CapsuleGeometry(r, Math.max(.01, len), 4, 12); capCache.set(k, g); } return g; }
+const at = (parts, p) => parts.map(q => ({ g: q.g, color: q.color, m: new THREE.Matrix4().makeTranslation(...p).multiply(q.m) }));
+
+/* Felles skjelett: hofte, overkropp, hode, skuldre/albuer og hofter/knær.
+   Alle figurene ser mot -z. Rekkefølge: root (plass i verden) > sq (squash ved føttene) > fx (salto/snurr rundt magen) > body (hofta). */
+function makeRig(o) {
+  const root = new THREE.Group(), sq = new THREE.Group(), fx = new THREE.Group(), body = new THREE.Group();
+  root.add(sq); sq.add(fx); fx.add(body); fx.position.y = .8; body.position.y = o.hipY - .8;
+  body.add(mesh(o.pelvis));
+  const torso = new THREE.Group(); torso.position.y = .05; body.add(torso); torso.add(mesh(o.chest));
+  const head = pivot(o.head, [0, o.headY, 0]); torso.add(head); head.children[0].userData.headOl = o.headOl || [[0, .2, 0], [.25, .27, .25]];
+  const arm = s => {
+    const sh = new THREE.Group(); sh.position.set(s * o.shX, o.shY, 0); torso.add(sh);
+    sh.add(mesh([P(CAP(o.armR, o.upper - o.armR), o.upperC, [0, -o.upper / 2 + .02, 0]), P(GS, o.upperC, [0, 0, 0], [o.armR * 1.25, o.armR * 1.25, o.armR * 1.25])]));
+    const el = new THREE.Group(); el.position.y = -o.upper; sh.add(el);
+    el.add(mesh([P(CAP(o.armR * .88, o.fore - o.armR), o.foreC, [0, -o.fore / 2 + .01, 0]), P(GS, o.handC || o.skin, [0, -o.fore - .03, 0], [o.hand, o.hand * 1.15, o.hand * .9]), P(GS, o.handC || o.skin, [-s * o.hand * .55, -o.fore + .0, -o.hand * .45], [o.hand * .42, o.hand * .55, o.hand * .42]), ...((s < 0 ? o.handL : o.handR) || [])]));
+    return [sh, el];
+  };
+  const leg = s => {
+    const th = new THREE.Group(); th.position.set(s * o.hipX, 0, 0); body.add(th);
+    th.add(mesh([P(CAP(o.legR, o.thigh - o.legR), o.thighC, [0, -o.thigh / 2 + .02, 0])]));
+    const kn = new THREE.Group(); kn.position.y = -o.thigh; th.add(kn);
+    kn.add(mesh([P(CAP(o.legR * .9, o.shin - o.legR), o.shinC, [0, -o.shin / 2, 0]), ...at(o.shoe, [0, -o.shin, 0])]));
+    return [th, kn];
+  };
+  const [shL, elL] = arm(-1), [shR, elR] = arm(1), [thL, knL] = leg(-1), [thR, knR] = leg(1);
+  return { root, sq, fx, body, torso, head, shL, elL, shR, elR, thL, knL, thR, knR, hipY: o.hipY };
+}
+function setPivot(c, pv) { c.body.position.y += c.fx.position.y - pv; c.fx.position.y = pv; }
+
+// Ungdommen: swingklær med seler og sløyfe, stort krøllete hår.
+function makeYouth() {
+  const skin = '#e9b48e', shirt = '#fffdf6', pants = '#33415f', susp = '#e0362c', hair = '#5a3318';
+  return makeRig({
+    hipY: .9, hipX: .11, thigh: .4, shin: .4, legR: .095, thighC: pants, shinC: pants, skin,
+    shoe: [P(RB(.2, .13, .34, .06), '#ffffff', [0, -.03, -.06]), P(RB(.21, .12, .12, .05), '#1d1d22', [0, -.03, -.18]), P(RB(.22, .04, .36, .02), '#2a2a30', [0, -.09, -.06])],
+    pelvis: [P(RB(.42, .22, .27, .1), pants, [0, .02, 0]), P(RB(.43, .05, .28, .02), '#2a2a30', [0, .12, 0]), P(RB(.07, .05, .02, .01, 1), '#f2c14e', [0, .12, -.145])],
+    chest: [P(RB(.46, .5, .29, .13), shirt, [0, .3, 0]),
+      ...[-1, 1].flatMap(s => [P(RB(.055, .5, .02, .01), susp, [s * .11, .3, -.148], [1, 1, 1], [0, 0, s * .06]), P(RB(.055, .5, .02, .01), susp, [s * .11, .3, .148], [1, 1, 1], [0, 0, -s * .06])]),
+      P(RB(.1, .08, .04, .03), susp, [-.055, .53, -.15], [1, 1, 1], [0, 0, .45]), P(RB(.1, .08, .04, .03), susp, [.055, .53, -.15], [1, 1, 1], [0, 0, -.45]), P(GS, '#a8231c', [0, .53, -.165], [.03, .03, .025]),
+      P(CAP(.075, .06), skin, [0, .58, 0]), P(RB(.12, .05, .1, .02, 1), shirt, [-.07, .545, -.11], [1, 1, 1], [0, .3, -.4]), P(RB(.12, .05, .1, .02, 1), shirt, [.07, .545, -.11], [1, 1, 1], [0, -.3, .4])],
+    headY: .62, headOl: [[0, .26, .02], [.27, .3, .27]],
+    head: [P(GS, skin, [0, .21, 0], [.25, .27, .25]), P(GS, skin, [-.245, .2, .01], [.05, .07, .05]), P(GS, skin, [.245, .2, .01], [.05, .07, .05]),
+      ...[[0, .42, .03, .17], [-.14, .38, .05, .13], [.14, .38, .05, .13], [-.08, .46, .1, .12], [.09, .46, .08, .12], [0, .37, .16, .15], [-.18, .28, .12, .1], [.18, .28, .12, .1], [0, .42, -.12, .12], [-.12, .4, -.1, .1], [.12, .4, -.1, .1], [-.05, .33, -.2, .07], [.06, .34, -.19, .07]].map(([x, y, z, r]) => P(GS, hair, [x, y, z], [r, r, r])),
+      P(GS, '#ffffff', [-.085, .23, -.215], [.055, .065, .03]), P(GS, '#ffffff', [.085, .23, -.215], [.055, .065, .03]),
+      P(GS, '#1d1d22', [-.085, .225, -.24], [.03, .038, .015]), P(GS, '#1d1d22', [.085, .225, -.24], [.03, .038, .015]), P(GS, '#ffffff', [-.075, .24, -.253], [.009, .009, .004]), P(GS, '#ffffff', [.095, .24, -.253], [.009, .009, .004]),
+      P(RB(.08, .02, .02, .008), hair, [-.09, .31, -.225], [1, 1, 1], [0, 0, -.15]), P(RB(.08, .02, .02, .008), hair, [.09, .31, -.225], [1, 1, 1], [0, 0, .15]),
+      P(GS, '#e89b7c', [0, .17, -.25], [.035, .04, .03]), P(GT, '#b5513a', [0, .1, -.225], [.045, .025, .03], [0, 0, Math.PI])],
+    shX: .29, shY: .48, upper: .27, fore: .26, armR: .068, upperC: shirt, foreC: skin, hand: .068
+  });
+}
+
+// Den sinte damen: grått hår i knute, briller, perlekjede, lilla cardigan, håndveske og møteklubbe.
+function makeLady() {
+  const skin = '#f0c4a4', card = '#a874c4', skirt = '#3f6b4a', hair = '#d4d4dc', stock = '#d9a98a';
+  return makeRig({
+    hipY: .8, hipX: .1, thigh: .37, shin: .35, legR: .065, thighC: stock, shinC: stock, skin,
+    shoe: [P(RB(.15, .1, .26, .045), '#222', [0, -.02, -.04]), P(RB(.06, .08, .06, .02), '#222', [0, -.06, .07])],
+    pelvis: [P(GK, skirt, [0, -.13, 0], [.3, .56, .27]), P(RB(.44, .12, .3, .05), skirt, [0, .1, 0])],
+    chest: [P(RB(.52, .52, .34, .15), card, [0, .29, 0]), P(RB(.22, .12, .1, .04), '#ffffff', [0, .52, -.12]),
+      ...[-.12, -.06, 0, .06, .12].map(x => P(GS, '#ffffff', [x, .49 - (.12 - Math.abs(x)) * .35, -.17], [.028, .028, .028])),
+      P(RB(.03, .48, .01, .005), '#7c4f99', [0, .28, -.172]), ...[.42, .3, .18].map(y => P(GS, '#f2e6b8', [.035, y, -.175], [.018, .018, .012])),
+      P(CAP(.07, .05), skin, [0, .58, 0])],
+    headY: .62, headOl: [[0, .24, .02], [.25, .25, .25]],
+    head: [P(GS, skin, [0, .2, 0], [.23, .25, .23]), P(GS, '#e86d6d', [-.12, .13, -.17], [.055, .035, .03]), P(GS, '#e86d6d', [.12, .13, -.17], [.055, .035, .03]),
+      P(GS, hair, [0, .29, .03], [.25, .19, .24]), P(GS, hair, [0, .47, .09], [.12, .11, .11]), P(GS, hair, [-.19, .18, .05], [.08, .12, .13]), P(GS, hair, [.19, .18, .05], [.08, .12, .13]),
+      P(GT, '#2a2a33', [-.08, .21, -.225], [.06, .055, .05]), P(GT, '#2a2a33', [.08, .21, -.225], [.06, .055, .05]), P(RB(.05, .014, .012, .005), '#2a2a33', [0, .22, -.225]),
+      P(GS, '#ffffff', [-.08, .21, -.215], [.04, .035, .01]), P(GS, '#ffffff', [.08, .21, -.215], [.04, .035, .01]),
+      P(GS, '#1d1d22', [-.07, .205, -.222], [.02, .022, .008]), P(GS, '#1d1d22', [.07, .205, -.222], [.02, .022, .008]), P(GS, '#ffffff', [-.064, .212, -.229], [.006, .006, .003]), P(GS, '#ffffff', [.076, .212, -.229], [.006, .006, .003]),
+      P(RB(.11, .028, .02, .01), '#4a4a55', [-.085, .3, -.21], [1, 1, 1], [0, 0, -.45]), P(RB(.11, .028, .02, .01), '#4a4a55', [.085, .3, -.21], [1, 1, 1], [0, 0, .45]),
+      P(GT, '#8a3a30', [0, .06, -.21], [.045, .025, .03]), P(GS, skin, [0, .15, -.235], [.035, .04, .035])],
+    shX: .3, shY: .46, upper: .25, fore: .24, armR: .07, upperC: card, foreC: card, hand: .062,
+    handL: [P(RB(.3, .22, .1, .04), '#6b3a1f', [0, -.42, -.02]), P(GT, '#4a2814', [0, -.29, -.02], [.09, .07, .05])],
+    handR: [P(GC, '#7a4a22', [0, -.29, -.16], [.025, .34, .025], [Math.PI / 2, 0, 0]), P(RB(.2, .14, .14, .05), '#5a3216', [0, -.29, -.33])]
+  });
+}
+
+// Folk i refleksvest. Snudd mot spilleren.
+function makeVest() {
+  const skin = pick(SKINS), hair = pick(HAIRS), shirt = pick(['#2f6db5', '#3d3d48', '#7a1f3d', '#2a6d4a']), pants = pick(['#22283a', '#4a3a2a', '#2c3e50']);
+  const stripe = '#e8ecf2', vest = '#d4f02a';
+  const c = makeRig({
+    hipY: .9, hipX: .12, thigh: .4, shin: .4, legR: .1, thighC: pants, shinC: pants, skin,
+    shoe: [P(RB(.2, .12, .32, .05), '#1a1a1a', [0, -.04, -.05])],
+    pelvis: [P(RB(.44, .22, .28, .1), pants, [0, .02, 0])],
+    chest: [P(RB(.5, .56, .3, .14), shirt, [0, .32, 0]), P(RB(.54, .5, .33, .14), vest, [0, .29, 0]),
+      P(RB(.55, .05, .34, .02), stripe, [0, .16, 0]), P(RB(.55, .05, .34, .02), stripe, [0, .27, 0]), P(RB(.05, .26, .01, .01), stripe, [-.13, .44, -.168]), P(RB(.05, .26, .01, .01), stripe, [.13, .44, -.168]),
+      P(CAP(.08, .06), skin, [0, .62, 0])],
+    headY: .66, headOl: [[0, .22, 0], [.235, .26, .235]],
+    head: [P(GS, skin, [0, .2, 0], [.23, .25, .23]), P(GS, hair, [0, .3, .03], [.235, .16, .22]),
+      P(GS, '#ffffff', [-.08, .22, -.2], [.045, .05, .03]), P(GS, '#ffffff', [.08, .22, -.2], [.045, .05, .03]),
+      P(GS, '#1d1d22', [-.08, .215, -.222], [.024, .03, .012]), P(GS, '#1d1d22', [.08, .215, -.222], [.024, .03, .012]), P(GS, '#ffffff', [-.072, .225, -.232], [.007, .007, .003]), P(GS, '#ffffff', [.088, .225, -.232], [.007, .007, .003]),
+      P(RB(.09, .025, .02, .01), '#1d1d22', [-.085, .29, -.21], [1, 1, 1], [0, 0, -.35]), P(RB(.09, .025, .02, .01), '#1d1d22', [.085, .29, -.21], [1, 1, 1], [0, 0, .35]),
+      P(RB(.09, .03, .02, .01), '#8a3a30', [0, .1, -.22]), P(GS, skin, [0, .16, -.23], [.035, .04, .035])],
+    shX: .32, shY: .5, upper: .27, fore: .26, armR: .075, upperC: vest, foreC: shirt, hand: .07
+  });
+  c.root.rotation.y = Math.PI; c.ph = rand(0, 6); return c;
+}
+// Tellus: panda i grønn hettegenser (etter bildene fra Håv). Står i veien og vil stoppe deg, som vaktene.
+function makeTellus() {
+  const green = '#6fd98a', dgreen = '#4fb56c', cream = '#f3eedb', navy = '#1b1f4a', grey = '#c8c3b4', blue = '#5b8fe8';
+  const c = makeRig({
+    hipY: .5, hipX: .14, thigh: .24, shin: .2, legR: .1, thighC: navy, shinC: navy, skin: navy,
+    shoe: [P(RB(.26, .2, .38, .09), '#ffffff', [0, -.02, -.05]), P(RB(.27, .035, .39, .015), navy, [0, -.06, -.05]), P(RB(.2, .06, .1, .03), '#e8e8ee', [0, .08, -.18])],
+    pelvis: [P(RB(.5, .24, .36, .11), navy, [0, .02, 0])],
+    chest: [P(RB(.6, .62, .42, .2), green, [0, .32, 0]), P(RB(.62, .1, .44, .05), dgreen, [0, .04, 0]),
+      P(RB(.32, .2, .04, .06, 2), dgreen, [0, .2, -.215]),
+      P(CAP(.012, .3), '#ffffff', [-.09, .44, -.225]), P(CAP(.012, .3), '#ffffff', [.09, .44, -.225]), P(GS, '#ffffff', [-.09, .27, -.23], [.025, .03, .025]), P(GS, '#ffffff', [.09, .27, -.23], [.025, .03, .025])],
+    headY: .62, headOl: [[0, .3, .02], [.45, .43, .42]],
+    head: [P(GS, green, [0, .3, .06], [.45, .43, .42]), P(GS, cream, [0, .27, -0.23], [.34, .32, .26]),
+      P(GS, navy, [-.3, .66, .02], [.13, .13, .08]), P(GS, navy, [.3, .66, .02], [.13, .13, .08]), P(GS, blue, [-.3, .66, -.04], [.07, .07, .04]), P(GS, blue, [.3, .66, -.04], [.07, .07, .04]),
+      P(GS, navy, [-.13, .32, -0.43], [.1, .09, .04], [0, 0, .3]), P(GS, navy, [.13, .32, -0.43], [.1, .09, .04], [0, 0, -.3]),
+      P(GS, '#ffffff', [-.13, .32, -0.46], [.05, .05, .02]), P(GS, blue, [-.13, .32, -0.475], [.032, .032, .012]), P(GS, '#0b0e2a', [-.13, .32, -0.483], [.016, .016, .008]), P(GS, '#ffffff', [-.12, .335, -0.49], [.008, .008, .004]),
+      P(GS, '#ffffff', [.13, .32, -0.46], [.05, .05, .02]), P(GS, blue, [.13, .32, -0.475], [.032, .032, .012]), P(GS, '#0b0e2a', [.13, .32, -0.483], [.016, .016, .008]), P(GS, '#ffffff', [.14, .335, -0.49], [.008, .008, .004]),
+      P(GS, grey, [0, .17, -0.43], [.15, .12, .08]), P(GS, navy, [0, .24, -0.5], [.045, .032, .03]), P(GS, navy, [0, .12, -0.495], [.05, .035, .02]), P(GS, '#e86d6d', [0, .105, -0.505], [.025, .015, .01])],
+    shX: .36, shY: .5, upper: .22, fore: .2, armR: .085, upperC: green, foreC: green, hand: .08, handC: navy
+  });
+  c.sq.scale.setScalar(1.15); c.root.rotation.y = Math.PI; c.ph = rand(0, 6); c.tellus = true; return c;
+}
+
+
+// Linkus: NLM spills blå maskot (fra bildet i nlm/linkus.webp): lang hals, antenner, solbriller, rød t-skjorte med stjerne og joggesko.
+function makeLinkus() {
+  const blue = '#1e9fd6', spot = '#1478ad', red = '#d6233c';
+  const c = makeRig({
+    hipY: .52, hipX: .17, thigh: .26, shin: .22, legR: .1, thighC: blue, shinC: blue, skin: blue,
+    shoe: [P(RB(.24, .15, .38, .07), '#ffffff', [0, -.02, -.07]), P(RB(.25, .08, .3, .04), red, [0, .04, -.05]), P(RB(.26, .04, .4, .02), '#c9c9cf', [0, -.09, -.07])],
+    pelvis: [P(GS, blue, [0, .12, 0], [.44, .36, .4]), P(RB(.02, .28, .02, .008, 1), '#d0d4da', [.12, .1, -.39], [1, 1, 1], [0, 0, .35]), P(GS, '#d0d4da', [.06, -.02, -.385], [.03, .03, .02]),
+      P(CAP(.13, .45), blue, [0, .05, .45], [1, 1, 1], [-1.15, 0, 0]), P(CAP(.09, .4), blue, [0, -.18, .8], [1, 1, 1], [-1.4, 0, 0]), P(GS, blue, [0, -.3, 1.05], [.07, .07, .07]),
+      ...[[.25, .2, -.2], [-.3, .05, -.15], [.2, -.05, .25], [-.15, .25, .25]].map(([x, y, z]) => P(GS, spot, [x * 1.1, y, z * 1.2], [.05, .05, .03]))],
+    chest: [P(GS, red, [0, .33, 0], [.45, .32, .41]), P(new THREE.OctahedronGeometry(1, 0), '#ffffff', [.18, .42, -.37], [.1, .1, .03], [0, -.4, 0]),
+      P(CAP(.13, .42), blue, [0, .76, -.03], [1, 1, 1], [.12, 0, 0]), P(CAP(.115, .4), blue, [0, 1.13, -.12], [1, 1, 1], [.3, 0, 0]),
+      ...[.6, .78, .96, 1.12, 1.26].map((y, i) => P(RB(.05, .09, .06, .02, 1), red, [0, y, .1 - i * .03])),
+      ...[[.1, .7, -.13], [-.11, .9, -.1], [.09, 1.1, -.2], [-.08, 1.22, -.22]].map(([x, y, z]) => P(GS, spot, [x, y, z], [.035, .035, .02]))],
+    headY: 1.35, headOl: [[0, .1, -.08], [.25, .22, .36]],
+    head: [P(GS, blue, [0, .08, -.16], [.25, .21, .38]), P(GS, blue, [0, .15, .04], [.24, .23, .24]),
+      P(GS, '#ffffff', [-.17, .16, -.14], [.07, .08, .07]), P(GS, '#ffffff', [.17, .16, -.14], [.07, .08, .07]), P(GS, '#1d1d22', [-.21, .16, -.16], [.035, .045, .035]), P(GS, '#1d1d22', [.21, .16, -.16], [.035, .045, .035]),
+      P(RB(.5, .08, .06, .02, 1), '#ffd23f', [0, .3, -.12], [1, 1, 1], [-.3, 0, 0]), P(RB(.17, .08, .02, .02, 1), '#7be07b', [-.13, .29, -.16], [1, 1, 1], [-.3, 0, 0]), P(RB(.17, .08, .02, .02, 1), '#7be07b', [.13, .29, -.16], [1, 1, 1], [-.3, 0, 0]),
+      P(GC8, '#9aa3ad', [-.09, .5, .04], [.014, .36, .014], [0, 0, .3]), P(GC8, '#9aa3ad', [.09, .5, .04], [.014, .36, .014], [0, 0, -.3]), P(GS, '#c9c9cf', [-.145, .67, .04], [.04, .04, .04]), P(GS, '#c9c9cf', [.145, .67, .04], [.04, .04, .04]),
+      P(GT, '#0c4a6e', [0, .0, -.5], [.08, .04, .04], [0, 0, Math.PI]), P(GS, '#0c4a6e', [-.06, .1, -.53], [.015, .015, .012]), P(GS, '#0c4a6e', [.06, .1, -.53], [.015, .015, .012]),
+      ...[[.12, .2, .1], [-.12, .18, .05], [.05, .25, -.08]].map(([x, y, z]) => P(GS, spot, [x, y, z], [.03, .03, .02])), P(RB(.05, .08, .2, .02, 1), red, [0, .3, .05])],
+    shX: .4, shY: .36, upper: .17, fore: .16, armR: .07, upperC: red, foreC: blue, hand: .065,
+    handL: [P(RB(.1, .05, .1, .02, 1), '#7be07b', [0, -.1, 0])]
+  });
+  c.sq.scale.setScalar(1.12); return c;
+}
+
+/* Positurer: mål for hvert ledd, og glidende overgang mellom dem */
+function runPose(ph, amp = 1, lean = -.22) {
+  const s = Math.sin(ph), c = Math.cos(ph);
+  return { bodyY: Math.abs(c) * .085 * amp - .03, bodyX: 0, bodyZ: 0, torsoX: lean, torsoY: s * .3 * amp, headX: -lean * .7, headY: -s * .2 * amp,
+    tL: s * .95 * amp, tR: -s * .95 * amp, kL: -(.25 + 1.4 * Math.max(0, c)) * amp, kR: -(.25 + 1.4 * Math.max(0, -c)) * amp,
+    aL: -s * .95 * amp, aR: s * .95 * amp, azL: -.15, azR: .15, eL: 1.35 - s * .25, eR: 1.35 + s * .25 };
+}
+const STAND = { bodyY: 0, bodyX: 0, bodyZ: 0, torsoX: 0, torsoY: 0, headX: 0, headY: 0, tL: 0, tR: 0, kL: -.05, kR: -.05, aL: 0, aR: 0, azL: -.1, azR: .1, eL: .2, eR: .2 };
+function applyPose(c, p, k) {
+  const L = (o, key, v) => { o[key] += (v - o[key]) * k; };
+  L(c.body.position, 'y', c.hipY - c.fx.position.y + p.bodyY); L(c.body.rotation, 'x', p.bodyX); L(c.body.rotation, 'z', p.bodyZ);
+  L(c.torso.rotation, 'x', p.torsoX); L(c.torso.rotation, 'y', p.torsoY); L(c.head.rotation, 'x', p.headX); L(c.head.rotation, 'y', p.headY);
+  L(c.thL.rotation, 'x', p.tL); L(c.thR.rotation, 'x', p.tR); L(c.knL.rotation, 'x', p.kL); L(c.knR.rotation, 'x', p.kR);
+  L(c.shL.rotation, 'x', p.aL); L(c.shR.rotation, 'x', p.aR); L(c.shL.rotation, 'z', p.azL); L(c.shR.rotation, 'z', p.azR); L(c.elL.rotation, 'x', p.eL); L(c.elR.rotation, 'x', p.eR);
+}
+const ease = t => t * t * (3 - 2 * t);
+
+/* ---------------- Hindre, mynter og kaffe (geometri lages én gang) ---------------- */
+const WOOD = '#8a5a2b';
+const GC8 = new THREE.CylinderGeometry(1, 1, 1, 8);
+// Stol. q: 2 = avrundet (hindre), 1 = avrundet sete men enkle bein (stabler), 0 = enkel (publikum langt unna)
+function chair(seat = '#d6453d', wood = WOOD, q = 2) {
+  const leg = (x, y, z, h) => q === 2 ? P(GC8, wood, [x, y, z], [.028, h, .028]) : P(GB, wood, [x, y, z], [.05, h, .05]);
+  const S = q ? RB(.5, .08, .48, .035, 2) : GB, B = q ? RB(.48, .26, .06, .028, 2) : GB, ss = q ? [1, 1, 1] : [.5, .08, .48], bs = q ? [1, 1, 1] : [.48, .26, .06];
+  return [...[[-.21, -.21], [.21, -.21], [-.21, .21], [.21, .21]].map(([x, z]) => leg(x, .225, z, .45)),
+    P(S, seat, [0, .47, 0], ss), leg(-.21, .72, .21, .5), leg(.21, .72, .21, .5), P(B, seat, [0, .82, .21], bs)];
+}
+// Stolrekke: tre stoler hektet sammen, vender mot spilleren
+const G_CHAIRS = [merge([...xf(chair(), [-.6, 0, 0], [0, Math.PI, 0]), ...xf(chair(), [0, 0, 0], [0, Math.PI, 0]), ...xf(chair(), [.6, 0, 0], [0, Math.PI, 0]), P(GB, '#9aa3ad', [0, .3, 0], [1.7, .03, .03])]),
+  merge([...xf(chair('#2f6db5'), [-.6, 0, 0], [0, Math.PI, 0]), ...xf(chair('#2f6db5'), [0, 0, 0], [0, Math.PI, 0]), ...xf(chair('#2f6db5'), [.6, 0, 0], [0, Math.PI, 0]), P(GB, '#9aa3ad', [0, .3, 0], [1.7, .03, .03])])];
+// Bord med stoler snudd opp ned på (sånn det ser ut etter møtet): skli under
+function flipped(x, z, ry) { return xf(xf(chair('#d6453d'), [0, 0, 0], [Math.PI, 0, 0]), [x, 1.6, z], [0, ry, 0]); }
+const G_TABLE = merge([
+  P(GB, '#c99a5b', [0, 1.04, 0], [1.95, .08, 1.0]), P(GB, '#a77a40', [0, .97, 0], [1.85, .06, .9]),
+  ...[[-.88, -.42], [.88, -.42], [-.88, .42], [.88, .42]].map(([x, z]) => P(GB, '#5d5f66', [x, .5, z], [.06, 1.0, .06])),
+  ...flipped(-.6, .3, 0), ...flipped(0, .3, 0), ...flipped(.6, .3, 0), ...flipped(-.3, -.3, Math.PI), ...flipped(.3, -.3, Math.PI),
+  // Stort roll-up-banner bak bordet: for høyt å hoppe over
+  P(GC8, '#5d5f66', [-.93, 2.1, .45], [.03, 4.2, .03]), P(GC8, '#5d5f66', [.93, 2.1, .45], [.03, 4.2, .03]), P(RB(1.9, 2.5, .06, .03, 2), '#0e3a5b', [0, 2.95, .45]), P(RB(1.7, .3, .07, .02, 1), '#f2823a', [0, 3.6, .45]), P(RB(1.5, .12, .07, .02, 1), '#ffffff', [0, 3.05, .45]), P(RB(1.1, .12, .07, .02, 1), '#ffffff', [0, 2.8, .45]), P(RB(1.3, .12, .07, .02, 1), '#ffffff', [0, 2.55, .45]), P(GB, '#ff0b4c', [0, 1.85, .45], [1.9, .18, .07])
+]);
+// Stablede stoler på tralle: for høyt å hoppe over
+function stack(x, seat) { const p = []; for (let i = 0; i < 26; i++) p.push(...xf(chair(seat, WOOD, 1), [x, .12 + i * .115, i * .01], [0, Math.PI, 0])); return p; }
+const G_STACK = merge([P(GB, '#3a3d44', [0, .06, 0], [1.6, .08, .8]), ...[-.7, .7].flatMap(x => [P(GC, '#1d1d22', [x, .05, -.3], [.05, .05, .05], [0, 0, Math.PI / 2]), P(GC, '#1d1d22', [x, .05, .3], [.05, .05, .05], [0, 0, Math.PI / 2])]), ...stack(-.38, '#d6453d'), ...stack(.38, '#2f6db5')]);
+const G_RAMP = merge([P(GB, '#9aa3ad', [0, .5, 0], [1.8, .1, 4.15], [Math.atan2(1, 4), 0, 0]), P(GB, '#f2c14e', [-.88, .52, 0], [.06, .12, 4.15], [Math.atan2(1, 4), 0, 0]), P(GB, '#f2c14e', [.88, .52, 0], [.06, .12, 4.15], [Math.atan2(1, 4), 0, 0])]);
+// Langbord med duk, kaffekopper og kaker: hopp opp og løp oppå
+function longTable(L) {
+  const p = [P(GB, '#fbfaf4', [0, .5, 0], [1.9, 1.0, L]), P(GB, '#f2823a', [0, 1.005, 0], [.7, .01, L - .2]), P(GB, '#e9e4d6', [0, .03, 0], [1.92, .06, L + .02])];
+  for (let z = -L / 2 + .8; z < L / 2 - .5; z += rand(1.2, 2.2)) {
+    const side = Math.random() < .5 ? -.72 : .72;
+    if (Math.random() < .7) p.push(P(GC, '#ffffff', [side, 1.06, z], [.06, .1, .06]), P(GC, '#5a3216', [side, 1.11, z], [.05, .005, .05]), P(GC, '#ffffff', [side, 1.01, z], [.1, .01, .1]));
+    else p.push(P(GC, '#e7b07a', [side, 1.05, z], [.16, .09, .16]), P(GC, '#ff9fb2', [side, 1.1, z], [.16, .02, .16]), P(GS, '#d6233c', [side, 1.13, z], [.03, .03, .03]));
+  }
+  return merge(p);
+}
+const coinTex = new THREE.CanvasTexture(coinCanvas(256)); coinTex.colorSpace = THREE.SRGBColorSpace; coinTex.center.set(.5, .5); coinTex.rotation = Math.PI / 2;
+const coinGeo = new THREE.CylinderGeometry(.42, .42, .09, 28); coinGeo.rotateX(Math.PI / 2);
+const coinMats = [new THREE.MeshToonMaterial({ color: '#f0a51c', gradientMap: grad }), new THREE.MeshBasicMaterial({ map: coinTex }), new THREE.MeshBasicMaterial({ map: coinTex })];
+const G_KAFFE = merge([P(GC, '#ffffff', [0, 0, 0], [.22, .34, .22]), P(GC, '#6b3a1f', [0, .171, 0], [.2, .005, .2]), P(GT, '#ffffff', [.25, 0, 0], [.11, .11, .11]), P(GC, '#f2823a', [0, -.02, 0], [.225, .1, .225]), P(GC, '#ffffff', [0, -.19, 0], [.34, .03, .34])]);
+const G_VAFFEL = merge([P(GC, '#e3a446', [0, 0, 0], [.4, .08, .4]), ...[-1, 0, 1].flatMap(i => [P(GB, '#b87326', [i * .2, .045, 0], [.04, .03, .72]), P(GB, '#b87326', [0, .045, i * .2], [.72, .03, .04])]), P(GS, '#c8102e', [.05, .07, .06], [.13, .05, .11]), P(GS, '#ffffff', [-.1, .07, -.08], [.1, .06, .1])]).rotateX(Math.PI / 2 - .25);
+const G_SALME = merge([P(GB, '#1f3f8a', [0, 0, 0], [.5, .66, .15]), P(GB, '#fdf6e3', [.03, 0, 0], [.47, .62, .17]), P(GB, '#f2c14e', [0, .07, -.08], [.06, .32, .01]), P(GB, '#f2c14e', [0, .13, -.08], [.22, .06, .01])]);
+const G_SKO = merge([P(GB, '#ffffff', [0, -.12, 0], [.3, .08, .62]), P(GS, '#f2823a', [0, 0, .05], [.16, .14, .3]), P(GC, '#f2823a', [0, .06, .2], [.13, .26, .13]), P(GB, '#ffffff', [0, .04, -.05], [.32, .03, .03]), P(GB, '#ffffff', [0, .1, .05], [.32, .03, .03]), P(GB, '#fff2b0', [.24, .12, .18], [.04, .16, .3], [.4, 0, 0]), P(GB, '#fff2b0', [-.24, .12, .18], [.04, .16, .3], [.4, 0, 0])]);
+const G_BRUS = merge([P(GC, '#2e9e4a', [0, 0, 0], [.14, .46, .14]), P(GK, '#2e9e4a', [0, .32, 0], [.075, .18, .075]), P(GC, '#c8102e', [0, .44, 0], [.06, .06, .06]), P(GC, '#ffffff', [0, 0, 0], [.145, .18, .145]), P(GC, '#f2823a', [0, 0, 0], [.15, .04, .15])]);
+const PU_GEO = { kaffe: G_KAFFE, vaffel: G_VAFFEL, salme: G_SALME, sko: G_SKO, brus: G_BRUS };
+const PU_DUR = { kaffe: 10, vaffel: 10, salme: 15, sko: 10, brus: 4 };
+const PU_SAY = { kaffe: 'Kirkekaffe! Myntene kommer til deg.', vaffel: 'Vaffel med syltetøy! Dobbelt opp med mynter.', salme: 'Sangboka! Den tar neste smell.', sko: 'Leirsko! Superhopp.', brus: 'Brus! Full fart gjennom alt.' };
+const glowMat = new THREE.MeshBasicMaterial({ color: '#fff2b0', transparent: true, opacity: .45, depthWrite: false });
+const shadowMat = new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: .22, depthWrite: false });
+const G_SHADOW = new THREE.CircleGeometry(.45, 20).rotateX(-Math.PI / 2);
+
+/* ---------------- Salen: gulv, vegger, tak, bannere, lamper, publikum ---------------- */
+function tex(w, h, draw, rx = 1, ry = 1) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry);
+  t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); return t;
+}
+/* ---------------- Miljøene: segmenter på 8 m som gjenbrukes ----------------
+   Rekkefølge: (start) > tunet > UL > Superblinkland > tunet > Fjellhaug > tunet > bedehussalen > tunet > ... */
+const SEG = 8, NSEG = 18, HALL = 6.6;
+const CYC = [['out', 96], ['ul', 256], ['out', 96], ['fjell', 224], ['out', 64], ['hall', 288]];
+const CYC_LEN = CYC.reduce((a, b) => a + b[1], 0);
+let FIRST = ['hall', 352]; // settes av løpet man velger
+const INDOOR = { hall: 1, fjell: 1 };
+function zoneAt(z) { let d = -z; if (d < FIRST[1]) return FIRST[0]; d = (d - FIRST[1]) % CYC_LEN; for (const [t, l] of CYC) { if (d < l) return t; d -= l; } return 'out'; }
+function boundaries(d0, d1) {
+  const r = []; if (FIRST[1] > d0 && FIRST[1] < d1) r.push({ d: FIRST[1], from: FIRST[0], to: CYC[0][0] });
+  const k = Math.max(0, Math.floor((d0 - FIRST[1]) / CYC_LEN));
+  for (let c = k; c < k + 2; c++) { let d = FIRST[1] + c * CYC_LEN; CYC.forEach(([t, l], i) => { d += l; if (d > d0 && d < d1) r.push({ d, from: t, to: CYC[(i + 1) % CYC.length][0] }); }); }
+  return r;
+}
+const floorTex = tex(256, 256, (x, w, h) => {
+  const n = 12, pw = w / n;
+  for (let i = 0; i < n; i++) {
+    const l = 58 + Math.random() * 10; x.fillStyle = `hsl(32,52%,${l}%)`; x.fillRect(i * pw, 0, pw, h);
+    x.fillStyle = '#7a4f2a55'; x.fillRect(i * pw, 0, 1.5, h); const s = Math.random() * h; x.fillRect(i * pw, s, pw, 2);
+    x.fillStyle = '#ffffff14'; x.fillRect(i * pw + 3, 0, 3, h);
+  }
+}, 13.2 / 4, SEG / 4);
+const carpetTex = tex(64, 128, (x, w, h) => {
+  x.fillStyle = '#c8323a'; x.fillRect(0, 0, w, h); x.fillStyle = '#f2c14e'; x.fillRect(3, 0, 4, h); x.fillRect(w - 7, 0, 4, h);
+  x.fillStyle = '#a8252c'; for (let y = 0; y < h; y += 32) { x.beginPath(); x.moveTo(w / 2, y + 6); x.lineTo(w / 2 + 12, y + 16); x.lineTo(w / 2, y + 26); x.lineTo(w / 2 - 12, y + 16); x.fill(); }
+}, 1, SEG / 2);
+const wallTex = tex(512, 448, (x, w, h) => {
+  const u = 64; x.fillStyle = '#f6ead2'; x.fillRect(0, 0, w, h);
+  x.fillStyle = '#b5784a'; x.fillRect(0, h - 1.3 * u, w, 1.3 * u); x.fillStyle = '#8f5a33'; for (let i = 0; i < w; i += 32) x.fillRect(i, h - 1.3 * u, 2, 1.3 * u);
+  x.fillStyle = '#6e4224'; x.fillRect(0, h - 1.3 * u - 8, w, 10);
+  const wx = w / 2 - 1.4 * u, wy = 1.3 * u, ww = 2.8 * u, wh = 3.7 * u;
+  const g = x.createLinearGradient(0, wy, 0, wy + wh); g.addColorStop(0, '#6cc3ff'); g.addColorStop(1, '#d8f1ff'); x.fillStyle = g; x.fillRect(wx, wy, ww, wh);
+  x.fillStyle = '#5a87b8'; x.beginPath(); x.moveTo(wx, wy + wh * .75); x.lineTo(wx + ww * .25, wy + wh * .45); x.lineTo(wx + ww * .45, wy + wh * .62); x.lineTo(wx + ww * .7, wy + wh * .38); x.lineTo(wx + ww, wy + wh * .66); x.lineTo(wx + ww, wy + wh); x.lineTo(wx, wy + wh); x.fill();
+  x.fillStyle = '#ffffff'; x.beginPath(); x.moveTo(wx + ww * .25, wy + wh * .45); x.lineTo(wx + ww * .3, wy + wh * .51); x.lineTo(wx + ww * .2, wy + wh * .51); x.fill();
+  x.fillStyle = '#2a6d98'; x.fillRect(wx, wy + wh * .82, ww, wh * .18);
+  x.strokeStyle = '#ffffff'; x.lineWidth = 12; x.strokeRect(wx, wy, ww, wh); x.lineWidth = 7; x.beginPath(); x.moveTo(wx + ww / 2, wy); x.lineTo(wx + ww / 2, wy + wh); x.moveTo(wx, wy + wh * .4); x.lineTo(wx + ww, wy + wh * .4); x.stroke();
+  x.fillStyle = '#f2823a'; x.fillRect(wx - 34, wy - 14, 30, wh + 24); x.fillRect(wx + ww + 4, wy - 14, 30, wh + 24);
+  x.fillStyle = '#d4682a'; for (let i = 0; i < 3; i++) { x.fillRect(wx - 30 + i * 9, wy - 14, 3, wh + 24); x.fillRect(wx + ww + 8 + i * 9, wy - 14, 3, wh + 24); }
+  x.fillStyle = '#0e3a5b'; x.fillRect(wx - 44, wy - 22, ww + 88, 10);
+  x.fillStyle = '#ffe9a8'; x.beginPath(); x.arc(20, h - 2.4 * u, 14, 0, 7); x.fill(); x.fillStyle = '#c49a3a'; x.fillRect(14, h - 2.4 * u + 10, 12, 18);
+}, 1, 1);
+const ceilTex = tex(64, 256, (x, w, h) => { x.fillStyle = '#fbf3e2'; x.fillRect(0, 0, w, h); x.fillStyle = '#9a6a40'; x.fillRect(0, 0, w, 26); x.fillStyle = '#7a4f2a'; x.fillRect(0, 22, w, 4); }, 1, SEG / 4);
+const grassTex = tex(256, 256, (x, w, h) => {
+  x.fillStyle = '#7cc45a'; x.fillRect(0, 0, w, h);
+  for (let i = 0; i < 1400; i++) { x.fillStyle = Math.random() < .5 ? '#6ab34a' : '#8fd468'; x.fillRect(Math.random() * w, Math.random() * h, 2, 6); }
+  for (let i = 0; i < 14; i++) { x.fillStyle = pick(['#ffffff', '#ffe066', '#ff9fb2']); x.beginPath(); x.arc(Math.random() * w, Math.random() * h, 3, 0, 7); x.fill(); }
+}, 80 / 6, SEG / 6);
+const pathTex = tex(256, 256, (x, w, h) => {
+  x.fillStyle = '#e4cfa0'; x.fillRect(0, 0, w, h);
+  for (let i = 0; i < 2600; i++) { x.fillStyle = pick(['#d2b98a', '#f0dfb8', '#c4a878', '#bfae90']); x.fillRect(Math.random() * w, Math.random() * h, 3, 3); }
+  x.fillStyle = '#cdb68833'; x.fillRect(w * .31, 0, w * .05, h); x.fillRect(w * .64, 0, w * .05, h);
+}, 1, SEG / 7.2);
+const M_FLOOR = new THREE.MeshLambertMaterial({ map: floorTex }), M_CARPET = new THREE.MeshLambertMaterial({ map: carpetTex }), M_WALL = new THREE.MeshLambertMaterial({ map: wallTex }), M_CEIL = new THREE.MeshLambertMaterial({ map: ceilTex });
+const M_GRASS = new THREE.MeshLambertMaterial({ map: grassTex }), M_PATH = new THREE.MeshLambertMaterial({ map: pathTex });
+
+// Publikum langs veggene (sitter med ryggen til oss, noen protesterer)
+function seatSegment() {
+  const p = [];
+  for (const side of [-1, 1]) for (let r = 0; r < 6; r++) for (const col of [0, 1]) {
+    const x = side * (4.35 + col * .85), z = -.6 - r * 1.3;
+    p.push(...xf(chair(side < 0 ? '#2f6db5' : '#d6453d', WOOD, 0), [x, 0, z]));
+    if (Math.random() < .5) {
+      const skin = pick(SKINS), hair = pick(HAIRS), top = pick(['#a874c4', '#2f6db5', '#3f6b4a', '#e9e2d0', '#7a1f3d', '#f2823a', '#4a4a55']);
+      p.push(P(RB(.42, .6, .28, .1, 2), top, [x, .85, z + .05]), P(RB(.38, .14, .4, .06, 2), '#2c3e50', [x, .55, z - .1]), P(GS, skin, [x, 1.32, z + .02], [.17, .19, .17]), P(GS, hair, [x, 1.38, z + .06], [.18, .15, .17]));
+      if (Math.random() < .25) p.push(P(CAP(.05, .4), top, [x + .22 * side * -1, 1.45, z]), P(GS, skin, [x + .22 * side * -1, 1.74, z], [.06, .07, .06]));
+    }
+  }
+  return merge(p);
+}
+// Tunet: bjørk og gran, busker, folk med kaffekopper, benker og en flaggstang
+function outSegment() {
+  const p = [];
+  for (const side of [-1, 1]) {
+    p.push(...[-1.2, -3.2, -5.2, -7.2].map(z => P(RB(.5, .22, .4, .1, 2), pick(['#b9b2a6', '#a59e92', '#c8c1b4']), [side * 3.75, .08, z + rand(-.3, .3)])));
+    for (let i = 0; i < 3; i++) {
+      const x = side * rand(6.5, 30), z = -rand(0, SEG);
+      if (Math.random() < .55) { // bjørk
+        const hgt = rand(3.5, 5.5);
+        p.push(P(GC, '#f4f1ea', [x, hgt / 2, z], [.13, hgt, .13]), ...[.25, .45, .65].map(f => P(RB(.27, .07, .27, .03, 2), '#2a2a2a', [x, hgt * f, z])),
+          P(GS, '#5fae3e', [x, hgt + .4, z], [1.2, 1.1, 1.2]), P(GS, '#79c457', [x + .6, hgt, z + .2], [.8, .8, .8]), P(GS, '#4f9a33', [x - .5, hgt + .1, z - .3], [.85, .8, .85]));
+      } else { // gran
+        const hgt = rand(4, 7);
+        p.push(P(GC, '#6b4423', [x, .5, z], [.2, 1, .2]), P(GK, '#2f6b3a', [x, 1 + hgt * .25, z], [1.6, hgt * .5, 1.6]), P(GK, '#3a7d45', [x, 1 + hgt * .55, z], [1.2, hgt * .42, 1.2]), P(GK, '#2f6b3a', [x, 1 + hgt * .82, z], [.75, hgt * .36, .75]));
+      }
+    }
+    if (Math.random() < .7) { const x = side * rand(4.6, 6), z = -rand(1, 7); p.push(P(GS, '#4f9a33', [x, .35, z], [.7, .5, .7]), P(GS, '#5fae3e', [x + .4, .3, z + .3], [.5, .4, .5])); }
+    if (Math.random() < .5) { // folk som står med kaffe
+      const x = side * rand(5, 7.5), z = -rand(1, 7), skin = pick(SKINS), top = pick(['#a874c4', '#2f6db5', '#3f6b4a', '#e9e2d0', '#7a1f3d', '#f2823a']);
+      p.push(P(CAP(.09, .7), '#2c3e50', [x - .1, .45, z]), P(CAP(.09, .7), '#2c3e50', [x + .1, .45, z]), P(RB(.46, .62, .3, .12, 2), top, [x, 1.2, z]), P(GS, skin, [x, 1.75, z], [.2, .22, .2]), P(GS, pick(HAIRS), [x, 1.84, z + .03], [.21, .14, .2]),
+        P(CAP(.06, .4), top, [x - side * .3, 1.2, z - .12], [1, 1, 1], [-.9, 0, 0]), P(GC, '#ffffff', [x - side * .3, 1.32, z - .38], [.06, .1, .06]));
+    }
+    if (Math.random() < .25) { const x = side * rand(5, 7), z = -rand(1, 7); p.push(P(RB(.5, .06, 2, .02, 2), '#a77a40', [x, .45, z]), P(RB(.08, .45, .08, .02, 2), '#6b4423', [x, .22, z - .8]), P(RB(.08, .45, .08, .02, 2), '#6b4423', [x, .22, z + .8])); }
+  }
+  if (Math.random() < .12) { const x = (Math.random() < .5 ? -1 : 1) * 8; p.push(P(GC, '#ffffff', [x, 4.5, -4], [.07, 9, .07]), P(GS, '#f2c14e', [x, 9.05, -4], [.12, .12, .12]), P(RB(.03, .9, 2.4, .01, 1), '#ba0c2f', [x, 8.4, -5.25]), P(RB(.035, .2, 2.4, .01, 1), '#ffffff', [x, 8.4, -5.25]), P(RB(.035, .9, .2, .01, 1), '#ffffff', [x, 8.4, -4.75]), P(RB(.04, .1, 2.4, .01, 1), '#00205b', [x, 8.4, -5.25]), P(RB(.04, .9, .1, .01, 1), '#00205b', [x, 8.4, -4.75])); }
+  return merge(p);
+}
+const SEATS = [seatSegment(), seatSegment(), seatSegment(), seatSegment()];
+const OUTS = [outSegment(), outSegment(), outSegment(), outSegment(), outSegment()];
+// UL: festivalområde med telt, scene, lysslynger og publikum som danser swing
+const ulPathTex = tex(256, 256, (x, w, h) => {
+  x.fillStyle = '#4a5160'; x.fillRect(0, 0, w, h);
+  for (let i = 0; i < 1800; i++) { x.fillStyle = pick(['#555c6b', '#3f4654', '#5d6575']); x.fillRect(Math.random() * w, Math.random() * h, 3, 3); }
+  x.fillStyle = '#f2c14e'; x.fillRect(w * .325, 0, 5, h * .5); x.fillRect(w * .66, 0, 5, h * .5);
+}, 1, SEG / 7.2);
+const M_ULPATH = new THREE.MeshLambertMaterial({ map: ulPathTex });
+const DRESS = ['#e0362c', '#f2823a', '#ffd23f', '#2f6db5', '#a874c4', '#1d8a4c', '#ff9fb2', '#ffffff'];
+function dancerPair() {
+  const p = [], a = pick(SKINS), b = pick(SKINS);
+  // to dansere som holder hender, vender mot hverandre langs x
+  for (const [s, skin, girl] of [[-1, a, true], [1, b, false]]) {
+    const x = s * .32, top = pick(DRESS);
+    if (girl) p.push(P(GK, top, [x, .55, 0], [.28, .7, .28]), P(CAP(.05, .45), skin, [x - .07, .25, 0]), P(CAP(.05, .45), skin, [x + .07, .25, 0]));
+    else p.push(P(CAP(.08, .6), '#2c3e50', [x - .08, .38, 0]), P(CAP(.08, .6), '#2c3e50', [x + .08, .38, 0]));
+    p.push(P(RB(.36, .5, .24, .1, 2), top, [x, 1.05, 0]), P(GS, skin, [x, 1.5, 0], [.17, .19, .17]), P(GS, pick(HAIRS), [x, 1.58, 0], [.18, .13, .17]));
+    if (girl) p.push(P(GS, p[p.length - 1].color, [x, 1.62, .12], [.08, .08, .08]));
+    p.push(P(CAP(.05, .36), top, [x - s * .2, 1.1, 0], [1, 1, 1], [0, 0, s * 1.2]), P(CAP(.05, .4), top, [x + s * .15, 1.32, 0], [1, 1, 1], [0, 0, -s * .5]), P(GS, skin, [x + s * .27, 1.55, 0], [.05, .05, .05]));
+  }
+  return merge(p);
+}
+const PAIRS = Array.from({ length: 6 }, dancerPair);
+function ulSegment() {
+  const p = [];
+  for (const side of [-1, 1]) {
+    // lysstolper og lysslynge over veien
+    p.push(P(GC8, '#3a3d44', [side * 4.2, 2.8, -4], [.07, 5.6, .07]));
+    // publikum som står
+    for (let i = 0; i < 3; i++) { const x = side * rand(9.5, 13), z = -rand(0, 8), skin = pick(SKINS), top = pick(DRESS); p.push(P(CAP(.08, .65), '#2c3e50', [x, .4, z]), P(RB(.4, .55, .26, .1, 2), top, [x, 1.05, z]), P(GS, skin, [x, 1.5, z], [.17, .19, .17]), P(GS, pick(HAIRS), [x, 1.58, z + .02], [.18, .13, .17]), P(CAP(.05, .45), top, [x + .2, 1.6, z], [1, 1, 1], [0, 0, -.3])); }
+    if (Math.random() < .55) { // telt
+      const x = side * rand(15, 20), z = -4, c = pick(['#ffffff', '#f2823a', '#0e3a5b', '#e0362c']);
+      p.push(P(RB(4, 2.2, 4, .05, 1), '#ffffff', [x, 1.1, z]), P(new THREE.CylinderGeometry(0, 1, 1, 4), c, [x, 3.0, z], [3.1, 1.6, 3.1], [0, Math.PI / 4, 0]), P(RB(1.6, 1.8, .05, .02, 1), '#3a2a1a', [x - side * 2.0, .9, z], [1, 1, 1], [0, Math.PI / 2, 0]));
+    } else { // matbod
+      const x = side * rand(15, 19), z = -4;
+      p.push(P(RB(3.2, 2.2, 2.2, .1, 2), '#ffd23f', [x, 1.1, z]), P(RB(3.6, .2, 2.8, .05, 1), '#e0362c', [x, 2.5, z]), P(RB(2.4, .9, .1, .03, 1), '#3a2a1a', [x - side * 1.12, 1.5, z], [1, 1, 1], [0, Math.PI / 2, 0]));
+    }
+  }
+  // lysslynge
+  for (let i = 0; i <= 12; i++) { const t = i / 12, x = -4.2 + 8.4 * t, y = 5.4 - Math.sin(t * Math.PI) * .9; p.push(P(GS, pick(['#ffd23f', '#ff6b6b', '#6cc3ff', '#7be07b', '#ff9fb2']), [x, y, -4], [.12, .12, .12])); }
+  return merge(p);
+}
+const ULS = [ulSegment(), ulSegment(), ulSegment(), ulSegment()];
+// Stor scene med lysrigg og skjerm (dukker opp av og til på siden)
+const G_STAGE = merge([
+  P(RB(14, 1.4, 8, .1, 2), '#2a2d36', [0, .7, 0]), P(RB(14.4, .3, 8.4, .05, 1), '#f2823a', [0, 1.45, 0]),
+  P(GC8, '#9aa3ad', [-6.8, 5, 3.6], [.12, 10, .12]), P(GC8, '#9aa3ad', [6.8, 5, 3.6], [.12, 10, .12]), P(GC8, '#9aa3ad', [-6.8, 5, -3.6], [.12, 10, .12]), P(GC8, '#9aa3ad', [6.8, 5, -3.6], [.12, 10, .12]),
+  P(RB(14, .35, .35, .05, 1), '#9aa3ad', [0, 9.8, 3.6]), P(RB(14, .35, .35, .05, 1), '#9aa3ad', [0, 9.8, -3.6]),
+  P(RB(9, 4.6, .2, .1, 2), '#14263a', [0, 5.2, -3.5]),
+  ...[-5, -3, -1, 1, 3, 5].map(x => P(GC8, pick(['#ffd23f', '#ff6b6b', '#6cc3ff', '#ffffff']), [x, 9.4, 3.6], [.25, .4, .25], [.5, 0, 0])),
+  ...[-2.5, 0, 2.5].map(x => P(CAP(.12, .8), '#f2823a', [x, 2.2, 1]))
+]);
+const ulScreenMat = new THREE.MeshBasicMaterial({ map: null });
+
+// Fjellhaug: hovedkontoret. Kontorlandskap med pulter, skjermer, bokhyller og planter
+const officeFloorTex = tex(128, 128, (x, w, h) => { x.fillStyle = '#5c6f84'; x.fillRect(0, 0, w, h); for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { x.fillStyle = (i + j) % 2 ? '#62768c' : '#56697e'; x.fillRect(i * 64 + 1, j * 64 + 1, 62, 62); } }, 13.2 / 2, SEG / 2);
+const officeWallTex = tex(512, 448, (x, w, h) => {
+  const u = 64; x.fillStyle = '#f3f5f7'; x.fillRect(0, 0, w, h); x.fillStyle = '#d9dee4'; x.fillRect(0, h - 10, w, 10);
+  // glassvegg mot møterom
+  x.fillStyle = '#cfe7f3'; x.fillRect(40, 70, 300, 300); x.strokeStyle = '#9aa3ad'; x.lineWidth = 6; x.strokeRect(40, 70, 300, 300); x.beginPath(); x.moveTo(190, 70); x.lineTo(190, 370); x.stroke();
+  x.fillStyle = '#ffffff88'; x.fillRect(40, 200, 300, 14);
+  x.fillStyle = '#7a4a22'; x.fillRect(80, 300, 200, 16); x.fillStyle = '#2f6db5'; x.fillRect(90, 270, 36, 30); x.fillRect(230, 270, 36, 30);
+  // plakat med logoen
+  x.fillStyle = '#ffffff'; x.fillRect(380, 120, 100, 140); x.strokeStyle = '#0e3a5b'; x.lineWidth = 4; x.strokeRect(380, 120, 100, 140); drawLogo(x, 430, 180, 90, LOGO_RED);
+  x.fillStyle = '#0e3a5b'; x.font = '700 14px "Work Sans", sans-serif'; x.textAlign = 'center'; x.fillText('Misjonssambandet', 430, 245);
+}, 1, 1);
+const officeCeilTex = tex(128, 128, (x, w, h) => { x.fillStyle = '#e9edf1'; x.fillRect(0, 0, w, h); x.strokeStyle = '#c9cfd6'; x.lineWidth = 2; for (let i = 0; i <= w; i += 32) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, h); x.moveTo(0, i); x.lineTo(w, i); x.stroke(); } x.fillStyle = '#fffbe6'; x.fillRect(36, 36, 56, 56); }, 13.2 / 4, SEG / 4);
+const M_OFLOOR = new THREE.MeshLambertMaterial({ map: officeFloorTex }), M_OWALL = new THREE.MeshLambertMaterial({ map: officeWallTex }), M_OCEIL = new THREE.MeshBasicMaterial({ map: officeCeilTex, color: '#e4e8ec' });
+function officeChair(x, z, ry) { return xf([P(RB(.5, .1, .48, .05, 2), '#22283a', [0, .5, 0]), P(RB(.48, .55, .08, .06, 2), '#22283a', [0, .85, .22]), P(GC8, '#9aa3ad', [0, .25, 0], [.04, .5, .04]), P(RB(.6, .04, .08, .02, 1), '#3a3d44', [0, .04, 0]), P(RB(.08, .04, .6, .02, 1), '#3a3d44', [0, .04, 0])], [x, 0, z], [0, ry, 0]); }
+function fjellSegment() {
+  const p = [];
+  for (const side of [-1, 1]) {
+    // pulter med skjerm og kontorstol
+    for (const z of [-2, -6]) {
+      const x = side * 5.1;
+      p.push(P(RB(1.4, .06, .8, .02, 1), '#e8e2d6', [x, .75, z]), P(RB(.06, .75, .7, .02, 1), '#9aa3ad', [x - .65, .37, z]), P(RB(.06, .75, .7, .02, 1), '#9aa3ad', [x + .65, .37, z]),
+        P(RB(.7, .42, .05, .03, 2), '#1d1d22', [x, 1.12, z + side * .25 * 0 - .25], [1, 1, 1], [0, 0, 0]), P(RB(.62, .34, .02, .02, 1), '#6cc3ff', [x, 1.12, z - .225]), P(RB(.1, .2, .1, .02, 1), '#3a3d44', [x, .86, z - .25]),
+        ...officeChair(x, z + .6, Math.PI));
+      if (Math.random() < .6) { const skin = pick(SKINS); p.push(P(RB(.42, .55, .26, .1, 2), pick(['#2f6db5', '#ffffff', '#4a4a55', '#a874c4', '#3f6b4a']), [x, 1.0, z + .62]), P(GS, skin, [x, 1.45, z + .6], [.17, .19, .17]), P(GS, pick(HAIRS), [x, 1.52, z + .64], [.18, .14, .17])); }
+      if (Math.random() < .5) p.push(P(GC, '#ffffff', [x + .45, .82, z + .1], [.05, .1, .05]));
+    }
+    // bokhylle eller plante ved veggen
+    if (Math.random() < .5) { const x = side * 6.3; p.push(P(RB(.5, 2.4, 2.4, .03, 1), '#a77a40', [x, 1.2, -4])); for (let s = 0; s < 4; s++) for (let b = 0; b < 9; b++) p.push(P(RB(.3, .4, .2, .02, 1), pick(['#e0362c', '#0e3a5b', '#f2823a', '#1d8a4c', '#ffd23f', '#6b3a1f']), [x - side * .05, .4 + s * .55, -5.05 + b * .26])); }
+    else { const x = side * 6.0, z = -4; p.push(P(GC, '#ffffff', [x, .3, z], [.3, .6, .3]), P(GS, '#3a8d45', [x, 1.1, z], [.55, .7, .55]), P(GS, '#4fa85a', [x + .2, 1.5, z + .1], [.35, .45, .35])); }
+  }
+  return merge(p);
+}
+const FJELLS = [fjellSegment(), fjellSegment(), fjellSegment(), fjellSegment()];
+
+const segs = [];
+const dancers = [];
+for (let i = 0; i < NSEG; i++) {
+  const g = new THREE.Group(), Z = { hall: new THREE.Group(), out: new THREE.Group(), ul: new THREE.Group(), fjell: new THREE.Group() };
+  Object.values(Z).forEach(z => g.add(z)); scene.add(g);
+  const pl = (geo, mat, x, y, z, rx, ry) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); return m; };
+  const inside = (grp, fl, wall, ceil) => { grp.add(pl(new THREE.PlaneGeometry(13.2, SEG), fl, 0, 0, -SEG / 2, -Math.PI / 2, 0)); for (const s of [-1, 1]) grp.add(pl(new THREE.PlaneGeometry(SEG, 7), wall, s * HALL, 3.5, -SEG / 2, 0, -s * Math.PI / 2)); grp.add(pl(new THREE.PlaneGeometry(13.2, SEG), ceil, 0, 7, -SEG / 2, Math.PI / 2, 0)); };
+  inside(Z.hall, M_FLOOR, M_WALL, M_CEIL);
+  for (const l of [-1, 0, 1]) Z.hall.add(pl(new THREE.PlaneGeometry(1.7, SEG), M_CARPET, l * 2.2, .012, -SEG / 2, -Math.PI / 2, 0));
+  const seats = new THREE.Mesh(SEATS[0], toon); Z.hall.add(seats);
+  Z.out.add(pl(new THREE.PlaneGeometry(80, SEG), M_GRASS, 0, -.01, -SEG / 2, -Math.PI / 2, 0), pl(new THREE.PlaneGeometry(7.2, SEG), M_PATH, 0, .01, -SEG / 2, -Math.PI / 2, 0));
+  const od = new THREE.Mesh(OUTS[0], toon); Z.out.add(od);
+  Z.ul.add(pl(new THREE.PlaneGeometry(80, SEG), M_GRASS, 0, -.01, -SEG / 2, -Math.PI / 2, 0), pl(new THREE.PlaneGeometry(7.2, SEG), M_ULPATH, 0, .01, -SEG / 2, -Math.PI / 2, 0));
+  const ud = new THREE.Mesh(ULS[0], toon); Z.ul.add(ud);
+  const stage = new THREE.Mesh(G_STAGE, toon); stage.position.set(-16, 0, -4); stage.rotation.y = Math.PI / 2; Z.ul.add(stage);
+  const pairs = [];
+  for (const side of [-1, 1]) for (let j = 0; j < 2; j++) { const m = new THREE.Mesh(PAIRS[0], toon); m.position.set(side * (5.2 + j * 1.9), 0, -2 - j * 4 + rand(-.5, .5)); m.userData.ph = rand(0, 6); Z.ul.add(m); pairs.push(m); dancers.push(m); }
+  inside(Z.fjell, M_OFLOOR, M_OWALL, M_OCEIL);
+  const fd = new THREE.Mesh(FJELLS[0], toon); Z.fjell.add(fd);
+  segs.push({ g, Z, seats, od, ud, fd, stage, pairs });
+}
+function placeSeg(s, z0) {
+  s.g.position.z = z0; const t = zoneAt(z0 - SEG / 2); s.zone = t;
+  for (const k in s.Z) s.Z[k].visible = k === t;
+  if (t === 'hall') s.seats.geometry = pick(SEATS); else if (t === 'out') s.od.geometry = pick(OUTS); else if (t === 'fjell') s.fd.geometry = pick(FJELLS);
+  else if (t === 'ul') { s.ud.geometry = pick(ULS); s.stage.visible = Math.random() < .3; s.stage.position.x = Math.random() < .5 ? -16 : 16; s.stage.rotation.y = s.stage.position.x < 0 ? Math.PI / 2 : -Math.PI / 2; s.pairs.forEach(m => m.geometry = pick(PAIRS)); }
+}
+function resetSegs() { segs.forEach((s, i) => placeSeg(s, 16 - i * SEG)); }
+resetSegs();
+
+// Dørvegger (bedehuset og Fjellhaug) og porter (UL og Superblinkland). Innsiden vender mot +z.
+function makeDoorGeo(o) {
+  const p = [], inC = o.inC, outC = o.outC;
+  const pieces = [[-16.575, 26.85, 0, 7], [16.575, 26.85, 0, 7], [-1.1, .3, 0, 4.6], [1.1, .3, 0, 4.6], [0, 6.3, 4.6, 2.4]];
+  for (const [x, w, y0, y1] of pieces) { p.push(P(GB, inC, [x, (y0 + y1) / 2, .1], [w, y1 - y0, .2]), P(GB, outC, [x, (y0 + y1) / 2, -.1], [w, y1 - y0, .2])); }
+  for (const x of [-2.2, 0, 2.2]) {
+    p.push(P(RB(.14, 4.7, .5, .04, 2), o.trim, [x - 1.02, 2.35, 0]), P(RB(.14, 4.7, .5, .04, 2), o.trim, [x + 1.02, 2.35, 0]), P(RB(2.2, .16, .5, .04, 2), o.trim, [x, 4.66, 0]));
+    p.push(P(RB(.08, 4.4, .95, .03, 2), o.door, [x - .9, 2.2, -.6]), P(RB(.08, 4.4, .95, .03, 2), o.door, [x + .9, 2.2, -.6]), P(RB(.08, 4.4, .95, .03, 2), o.door, [x - .9, 2.2, .6]), P(RB(.08, 4.4, .95, .03, 2), o.door, [x + .9, 2.2, .6]));
+  }
+  for (const x of [-13, -9, -5, 5, 9, 13]) p.push(...(o.gable ? [P(RB(1.6, 2.4, .1, .05, 2), '#ffffff', [x, 3.6, -.25]), P(RB(1.4, 2.2, .1, .02, 1), '#6cc3ff', [x, 3.6, -.28]), P(RB(.08, 2.2, .1, .02, 1), '#ffffff', [x, 3.6, -.32])]
+    : [P(RB(3.4, 1.6, .1, .02, 1), '#9fd3ee', [x, 2.2, -.25]), P(RB(3.4, 1.6, .1, .02, 1), '#9fd3ee', [x, 5.0, -.25])]));
+  if (o.gable) {
+    const tri = new THREE.Shape(); tri.moveTo(-16, 0); tri.lineTo(16, 0); tri.lineTo(0, 6); tri.lineTo(-16, 0);
+    const gable = new THREE.ShapeGeometry(tri); p.push(P(gable, outC, [0, 7, -.21], [1, 1, 1], [0, Math.PI, 0]), P(gable, outC, [0, 7, -.19]));
+    const a = Math.atan2(6, 16); p.push(P(GB, '#3c4250', [-8.4, 10.1, -1.4], [18, .45, 3], [0, 0, a]), P(GB, '#3c4250', [8.4, 10.1, -1.4], [18, .45, 3], [0, 0, -a]));
+  } else p.push(P(GB, outC, [0, 8.5, -.1], [60, 3, .2]), P(GB, '#3a3d44', [0, 10.1, -.6], [60.4, .3, 1.2]), ...[-13, -9, -5, 0, 5, 9, 13].map(x => P(RB(3.4, 1.6, .1, .02, 1), '#9fd3ee', [x, 8.4, -.25])));
+  p.push(P(RB(7, .14, 1.6, .05, 2), o.step, [0, .07, -1]));
+  return merge(p);
+}
+function labelPlane(text, w, h, bg, fg, logo) {
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, map: tex(512, Math.round(512 * h / w), (x, W, H) => {
+    x.fillStyle = bg; x.fillRect(0, 0, W, H); x.fillStyle = fg; x.font = `900 ${Math.round(H * .62)}px "Big Shoulders Display", Impact, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+    let fs = Math.round(H * .62); while (x.measureText(text).width > W * .86 - (logo ? H : 0) && fs > 10) { fs -= 2; x.font = `900 ${fs}px "Big Shoulders Display", Impact, sans-serif`; }
+    x.fillText(text, W / 2 + (logo ? H * .35 : 0), H / 2 + 3); if (logo) drawLogo(x, H * .55, H / 2, H * .8, LOGO_RED);
+  }) }));
+}
+const GATE_MAKERS = {
+  hall() {
+    const g = new THREE.Group(); g.add(new THREE.Mesh(makeDoorGeo({ inC: '#f6ead2', outC: '#fbfbf7', trim: '#f2823a', door: '#2f5f8a', gable: true, step: '#d6cdb8' }), toon));
+    const s1 = labelPlane('BEDEHUSET', 5.2, 1, '#ffffff', '#0e3a5b', true); s1.position.set(0, 5.75, -.33); s1.rotation.y = Math.PI; g.add(s1);
+    const s2 = labelPlane('UTGANG', 1.4, .45, '#1d8a4c', '#ffffff'); s2.position.set(0, 5.2, .22); g.add(s2); return g;
+  },
+  fjell() {
+    const g = new THREE.Group(); g.add(new THREE.Mesh(makeDoorGeo({ inC: '#f3f5f7', outC: '#a4573a', trim: '#3a3d44', door: '#9fd3ee', gable: false, step: '#9aa3ad' }), toon));
+    const s1 = labelPlane('FJELLHAUG', 6.2, 1.1, '#0e3a5b', '#ffffff', true); s1.position.set(0, 5.8, -.33); s1.rotation.y = Math.PI; g.add(s1);
+    const s3 = labelPlane('MISJONSSAMBANDETS HOVEDKONTOR', 6, .5, '#ffffff', '#0e3a5b'); s3.position.set(0, 6.75, -.33); s3.rotation.y = Math.PI; g.add(s3);
+    const s2 = labelPlane('UTGANG', 1.4, .45, '#1d8a4c', '#ffffff'); s2.position.set(0, 5.2, .22); g.add(s2); return g;
+  },
+  ul() {
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(merge([...[-4.4, 4.4].flatMap(x => [P(RB(.6, 6, .6, .05, 1), '#9aa3ad', [x, 3, 0]), ...[1, 2.5, 4].map(y => P(RB(.62, .06, .62, .02, 1), '#5d5f66', [x, y, 0]))]),
+      P(RB(9.4, .6, .6, .05, 1), '#9aa3ad', [0, 6.1, 0]), ...[-3, -1, 1, 3].map(x => P(GC8, pick(['#ffd23f', '#ff6b6b', '#6cc3ff']), [x, 5.6, -.2], [.22, .35, .22], [.4, 0, 0]))]), toon));
+    const s = labelPlane('UL – UNGDOMSFESTIVALEN', 8.2, 1.1, '#f2823a', '#ffffff', true); s.position.set(0, 5.3, .35); g.add(s); return g;
+  }
+};
+const gates = Object.fromEntries(Object.entries(GATE_MAKERS).map(([k, f]) => [k, [f(), f()].map(g => { g.visible = false; scene.add(g); return g; })]));
+// Fjell i det fjerne når vi er ute
+const mountains = new THREE.Mesh(new THREE.PlaneGeometry(420, 70), new THREE.MeshBasicMaterial({ fog: false, transparent: true, map: tex(1024, 170, (x, w, h) => {
+  const ridge = (col, base, amp, seed) => { x.fillStyle = col; x.beginPath(); x.moveTo(0, h); for (let i = 0; i <= w; i += 8) x.lineTo(i, base - amp * (Math.sin(i * .011 + seed) * .5 + Math.sin(i * .027 + seed * 2) * .3 + Math.sin(i * .061 + seed) * .2)); x.lineTo(w, h); x.fill(); };
+  ridge('#a9c7de', 80, 60, 1); ridge('#ffffff', 82, 60, 1); ridge('#a9c7de', 92, 60, 1); ridge('#7fa6c4', 125, 40, 4); ridge('#6d9a6a', 158, 14, 7);
+}) }));
+mountains.visible = false; scene.add(mountains);
+const SKY = { hall: new THREE.Color('#f7e3c4'), out: new THREE.Color('#bfe3f7'), ul: new THREE.Color('#ffc29a'), fjell: new THREE.Color('#e6edf3') };
+function updateWorld(dt) {
+  for (const s of segs) if (s.g.position.z - SEG > Pl.z + 14) placeSeg(s, s.g.position.z - NSEG * SEG);
+  for (const k in gates) gates[k].forEach(g => g.visible = false);
+  const used = {};
+  for (const b of boundaries(-Pl.z - 20, -Pl.z + 175)) {
+    let type = null, rot = 0;
+    if (INDOOR[b.from]) type = b.from; else if (INDOOR[b.to]) { type = b.to; rot = Math.PI; } else if (b.to === 'ul') type = b.to;
+    if (!type) continue; const i = used[type] = (used[type] || 0) + 1, g = gates[type][i - 1]; if (!g) continue;
+    g.visible = true; g.position.z = -b.d; g.rotation.y = rot;
+  }
+  const z = zoneAt(camera.position.z - 2), t = performance.now() / 1000;
+  scene.background.lerp(SKY[z], Math.min(1, dt * 2.5)); scene.fog.color.copy(scene.background); scene.fog.far += ((INDOOR[z] ? 128 : 160) - scene.fog.far) * Math.min(1, dt * 2);
+  const far = zoneAt(Pl.z - 120); mountains.visible = !INDOOR[z] || !INDOOR[far]; mountains.position.set(Pl.x * .3, 22, Pl.z - 150);
+  // swingdansere
+  for (const s of segs) if (s.zone === 'ul') for (const m of s.pairs) { const ph = m.userData.ph + t * 3.2; m.rotation.y = ph; m.position.y = Math.abs(Math.sin(ph * 2)) * .12; m.rotation.z = Math.sin(ph * 2) * .08; }
+}
+
+const deco = []; // { obj, step, z }
+function recycle(obj, step, count, first, onMove) { for (let i = 0; i < count; i++) { const o = i === 0 ? obj : obj.clone(); o.position.z = first - i * step; scene.add(o); deco.push({ o, span: step * count, onMove }); onMove && onMove(o); } }
+// Bannere tvers over salen
+const bannerList = [];
+const BANNERS = [['GENERALFORSAMLING 2026', '#0e3a5b', '#ffffff', true], ['SAK 14: SWINGKURS PÅ UL?', '#f2823a', '#ffffff'], ['KIRKEKAFFE I KJELLERSALEN', '#ffffff', '#0e3a5b'], ['VELKOMMEN TIL GF!', '#ff0b4c', '#ffffff', true], ['ORDET ER FRITT (INNENFOR RIMELIGHETENS GRENSER)', '#0e3a5b', '#ffd28a'], ['TALETID: 3 MINUTTER', '#ffffff', '#ff0b4c']];
+let bannerMats = [];
+function makeBannerMats() {
+  bannerMats = BANNERS.map(([t, bg, fg, logo]) => new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, map: tex(1024, 132, (x, w, h) => {
+    x.fillStyle = bg; x.fillRect(0, 0, w, h); x.fillStyle = fg; x.fillRect(0, 6, w, 4); x.fillRect(0, h - 10, w, 4);
+    x.font = `900 ${t.length > 30 ? 64 : 84}px "Big Shoulders Display", Impact, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, w / 2 + (logo ? 40 : 0), h / 2 + 4);
+    if (logo) { x.fillStyle = bg === '#ffffff' ? LOGO_RED : '#ffffff'; drawLogo(x, 70, h / 2, 100, x.fillStyle); drawLogo(x, w - 60, h / 2, 100, x.fillStyle); }
+  }) }));
+}
+let bannerI = 0;
+function setupBanners() {
+  const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.PlaneGeometry(10.5, 1.35), bannerMats[0]); b.position.y = 5.7; b.name = 'b'; g.add(b); bannerList.push(g);
+  g.add(mesh([P(GB, '#5d5f66', [-5.2, 6.2, 0], [.02, 1.6, .02]), P(GB, '#5d5f66', [5.2, 6.2, 0], [.02, 1.6, .02])]));
+  recycle(g, 42, 4, -30, o => { o.getObjectByName('b').material = bannerMats[bannerI++ % bannerMats.length]; });
+}
+// Lamper
+{
+  const g = new THREE.Group();
+  for (const x of [-3.3, 3.3]) { g.add(mesh([P(GB, '#333', [x, 6.5, 0], [.03, 1, .03]), P(GK, '#f2823a', [x, 5.85, 0], [.45, .35, .45])])); const bulb = new THREE.Mesh(GS, new THREE.MeshBasicMaterial({ color: '#fff5c0' })); bulb.scale.setScalar(.2); bulb.position.set(x, 5.65, 0); g.add(bulb); }
+  recycle(g, 14, 10, -7);
+}
+/* ---------------- Spilltilstand ---------------- */
+const LANE = 2.2, GRAV = 40, JUMPV = Math.sqrt(2 * 40 * 3.0), JUMPV2 = Math.sqrt(2 * 40 * 4.6), AIR = 2 * JUMPV / GRAV;
+const youth = makeYouth(); scene.add(outline(youth.root));
+const lady = makeLady(); scene.add(outline(lady.root));
+const linkus = makeLinkus(); scene.add(outline(linkus.root)); linkus.root.visible = false;
+let chaser = lady;
+const pShadow = new THREE.Mesh(G_SHADOW, shadowMat), lShadow = new THREE.Mesh(G_SHADOW, shadowMat); scene.add(pShadow, lShadow);
+const pu = { kaffe: 0, vaffel: 0, salme: 0, sko: 0, brus: 0 };
+let state = 'menu', elapsed = 0, dist = 0, coinCount = 0, shake = 0, magnet = 0, nextRowZ = 0, best = 0, overShown = false, caughtT = 0;
+const Pl = { lane: 0, prev: 0, x: 0, y: 0, vy: 0, z: 0, ground: true, slide: 0, slideQ: false, inv: 0, slow: 0, ph: 0 };
+const L = { dist: 2.6, alert: 0, x: 0, ph: 0 };
+let obs = [], coins = [], items = [], plats = [];
+const laneX = l => l * LANE;
+const speed = () => Math.min(28, 16 + elapsed * .1) * (1 - .4 * clamp(Pl.slow, 0, 1)) * (pu.brus > 0 ? 1.45 : 1);
+const score = () => Math.floor(dist) + coinCount * 5;
+
+const LINES_HIT = ['Kom tilbake hit!', 'Dette skal til redaksjonskomiteen!', 'Forslaget er herved avvist!', 'Vi har aldri danset på UL, og vi skal ikke begynne nå!', 'Jeg ber om ordet!', 'Til dagsorden!', 'Hva sier vedtektene om swing?!', 'Stå stille, unge menneske!', 'Jeg har sittet i styret i 40 år!', 'Swing er bare et steg unna polka!'];
+const LINES_CAUGHT = ['Forslaget faller. Enstemmig.', 'Saken er avgjort. Nå blir det kirkekaffe og en alvorsprat.', 'Swingkurs? Over mitt lik.', 'Du får heller foreslå strikkekurs neste år.', 'Det står i protokollen nå.'];
+const LINE_START = 'Swingkurs på UL?! Over mitt lik!';
+const SCEN = {
+  gf: { game: 'spicy-gf-surfers', first: ['hall', 352], start: LINE_START, hit: LINES_HIT, caught: LINES_CAUGHT, who: 'lady', head: 2.05, near: 1.5, grab: 1.05 },
+  linkus: { game: 'spicy-gf-surfers-linkus', first: ['out', 120], who: 'linkus', head: 2.75, near: 2.5, grab: 1.45,
+    start: 'Færre leirer?! Ikke så lenge jeg har antenner!',
+    hit: ['Barna trenger leir!', 'Jeg har vært på leir siden juratiden!', 'Kom tilbake, din budsjettkutter!', 'Hvem skal grille pølsene da?', 'Leir er det beste som finnes!', 'Pensjonen min går til leirkiosken!', 'Jeg har lange bein, jeg altså!', 'Antennene mine fanger opp alt!'],
+    caught: ['Forslaget er trukket. Nå blir det tre leirer til.', 'Du får være leirsjef i sommer.', 'Ingen kutt så lenge jeg er her.', 'Neste år foreslår du flere leirer, ikke sant?'] }
+};
+let SC = SCEN.gf;
+function chooseScen(id) {
+  SC = SCEN[id]; GAME = SC.game; chaser = id === 'linkus' ? linkus : lady; lady.root.visible = chaser === lady; linkus.root.visible = chaser === linkus;
+  document.querySelectorAll('.pick').forEach(b => b.classList.toggle('on', b.dataset.sc === id));
+  if (state === 'menu' || state === 'over') reset(); loadTop();
+}
+
+let bubbleT = 0;
+function say(t, d = 2.4) { const b = $('bubble'); b.textContent = t; b.classList.add('on'); bubbleT = d; }
+
+function clearWorld() {
+  for (const o of obs) scene.remove(o.obj); for (const c of coins) scene.remove(c.obj); for (const i of items) scene.remove(i.obj);
+  obs = []; coins = []; items = []; plats = [];
+}
+
+function addObs(type, lane, z, opts = {}) {
+  const o = { type, lane, x: laneX(lane), vz: opts.vz || 0, hit: false, plat: false };
+  if (type === 'chairs') { o.obj = new THREE.Mesh(pick(G_CHAIRS), toon); o.hd = .32; o.y0 = 0; o.y1 = .9; }
+  else if (type === 'table') { o.obj = new THREE.Mesh(G_TABLE, toon); o.hd = .5; o.y0 = .75; o.y1 = 4.3; }
+  else if (type === 'stack') { o.obj = new THREE.Mesh(G_STACK, toon); o.hd = .45; o.y0 = 0; o.y1 = 4.3; }
+  else if (type === 'vest') { o.c = Math.random() < .1 ? makeTellus() : makeVest(); outline(o.c.root); o.obj = o.c.root; o.hd = .3; o.y0 = 0; o.y1 = 3.6; }
+  o.z = z; o.obj.position.set(o.x, 0, z); scene.add(o.obj); obs.push(o); return o;
+}
+function addPlat(lane, zF, len, ramp) {
+  const o = { type: 'plat', plat: true, lane, x: laneX(lane), zF, zB: zF - len - (ramp ? 4 : 0), top: 1, ramp: ramp ? 4 : 0, vz: 0, hit: false };
+  const g = new THREE.Group(); const t = new THREE.Mesh(longTable(len), toon); t.position.z = (o.zB + (zF - o.ramp)) / 2; g.add(t);
+  if (ramp) { const r = new THREE.Mesh(G_RAMP, toon); r.position.z = zF - 2; g.add(r); }
+  g.position.x = o.x; o.obj = g; scene.add(g); obs.push(o); plats.push(o);
+  o.surf = z => (o.ramp && z > o.zF - o.ramp) ? o.top * (o.zF - z) / o.ramp : o.top;
+  return o;
+}
+function addCoin(x, y, z) { const m = new THREE.Mesh(coinGeo, coinMats); m.position.set(x, y, z); scene.add(m); coins.push({ obj: m, x, y, z }); }
+function addItem(type, x, z) { const g = new THREE.Group(); g.add(new THREE.Mesh(PU_GEO[type], toon)); const ring = new THREE.Mesh(GS, glowMat); ring.scale.setScalar(.55); g.add(ring); g.scale.setScalar(1.3); g.position.set(x, 1, z); scene.add(g); items.push({ obj: g, x, z, type }); }
+
+function spawnRow(z) {
+  const t = elapsed, lanes = [-1, 0, 1];
+  const blocked = lanes.map(l => plats.some(p => p.lane === l && z < p.zF + 7 && z > p.zB - 7));
+  if (t > 5 && Math.random() < .2) {
+    const free = lanes.filter((l, i) => !blocked[i]);
+    if (free.length > 1) {
+      const l = pick(free), len = rand(12, 26), ramp = Math.random() < .55, p = addPlat(l, z, len, ramp);
+      blocked[l + 1] = true;
+      for (let cz = p.zF - p.ramp - 1.5; cz > p.zB + 1; cz -= 1.8) addCoin(laneX(l), 1.75, cz);
+    }
+  }
+  const wNone = Math.max(.22, .6 - t * .005);
+  const W = [['none', wNone], ['chairs', .22], ['table', .16], ['stack', .13], ['vest', .14]];
+  const choose = () => { let r = Math.random() * W.reduce((a, b) => a + b[1], 0); for (const [k, w] of W) { if ((r -= w) <= 0) return k; } return 'none'; };
+  const types = lanes.map((l, i) => blocked[i] ? 'blocked' : choose());
+  const tall = k => k === 'stack' || k === 'vest' || k === 'blocked';
+  if (types.every(tall)) { const i = lanes.findIndex((l, i) => !blocked[i]); types[i] = Math.random() < .5 ? 'none' : 'chairs'; }
+  types.forEach((k, i) => {
+    if (k === 'none' || k === 'blocked') return;
+    let vz = 0;
+    if (t > 12 && Math.random() < .28) vz = k === 'chairs' ? 6 : k === 'stack' ? 4.5 : k === 'vest' ? 2 : 0;
+    addObs(k, lanes[i], z - vz * 2.2, { vz });
+  });
+  // Mynter
+  if (Math.random() < .8) {
+    const ok = lanes.map((l, i) => i).filter(i => !tall(types[i]));
+    if (ok.length) {
+      const i = pick(ok), x = laneX(lanes[i]), k = types[i];
+      if (k === 'chairs' && !obs[obs.length - 1]?.vz) for (let j = -4; j <= 4; j++) addCoin(x, .8 + 2.1 * (1 - (j / 4.5) ** 2), z + j * 1.15);
+      else if (k === 'table') for (let j = -2; j <= 3; j++) addCoin(x, .45, z + j * 1.2);
+      else if (k === 'none') for (let j = 0; j < 6; j++) addCoin(x, .8, z + 2 + j * 1.5);
+    }
+  }
+  if (t > 6 && !items.length && Math.random() < .09) {
+    const free = Object.keys(pu).filter(k => pu[k] <= 0), i = types.findIndex(k => k === 'none');
+    if (free.length && i >= 0) addItem(pick(free), laneX(lanes[i]), z - 3);
+  }
+}
+
+function reset() {
+  clearWorld();
+  Object.assign(Pl, { lane: 0, prev: 0, x: 0, y: 0, vy: 0, z: 0, ground: true, slide: 0, slideQ: false, inv: 0, slow: 0, ph: 0 });
+  Object.assign(L, { dist: 2.6, alert: 0, x: 0, ph: 0 });
+  elapsed = 0; dist = 0; coinCount = 0; magnet = 0; for (const k in pu) pu[k] = 0; nextRowZ = -32; overShown = false; caughtT = 0;
+  youth.root.rotation.set(0, 0, 0); youth.fx.rotation.set(0, 0, 0); youth.sq.scale.set(1, 1, 1); setPivot(youth, .8); Pl.trick = null; Pl.air = 0; Pl.land = 0; Pl.rolling = false;
+  FIRST = SC.first; resetSegs(); podium.visible = true; bubbleOn = 'chaser'; Pl.y = .5; podLabels.forEach(l => l.visible = l.userData.k === (SC === SCEN.gf ? 'gf' : 'linkus'));
+  $('coins').textContent = 0; $('score').textContent = 0; document.querySelectorAll('.pu').forEach(e => e.hidden = true);
+  for (const d of deco) { /* stokk bannerne litt */ }
+}
+
+/* Startsekvens: på podiet med talerstol, styrebordet bak. Forfølgeren reiser seg, og du hopper ned og løper. */
+const podium = new THREE.Group(); scene.add(podium); podium.visible = false;
+podium.add(new THREE.Mesh(merge([
+  P(RB(7.2, .5, 4.2, .06, 2), '#a77a40', [0, .25, .9]), P(RB(7.3, .06, 4.3, .02, 1), '#8a5a2b', [0, .5, .9]), P(RB(7.25, .12, .05, .02, 1), '#f2823a', [0, .4, -1.18]),
+  // talerstol
+  P(RB(.8, 1.05, .5, .05, 2), '#6b4423', [0, 1.03, -.75]), P(RB(.9, .06, .62, .02, 1), '#8a5a2b', [0, 1.58, -.72], [1, 1, 1], [-.25, 0, 0]), P(RB(.5, .5, .02, .03, 1), '#ffffff', [0, 1.05, -1.01]),
+  P(GC8, '#3a3d44', [.2, 1.72, -.6], [.012, .3, .012], [.5, 0, 0]), P(GS, '#1d1d22', [.2, 1.85, -.68], [.04, .05, .04]),
+  // styrebordet bak
+  P(RB(4.2, .08, 1, .03, 2), '#ffffff', [0, 1.25, 2.5]), P(RB(4.22, .72, .04, .02, 1), '#0e3a5b', [0, .9, 2.0]), P(RB(4.22, .1, .05, .02, 1), '#f2823a', [0, 1.18, 1.99]),
+  ...[-1.4, 0, 1.4].flatMap(x => [P(GC, '#ffffff', [x, 1.36, 2.4], [.05, .14, .05]), P(RB(.3, .02, .22, .01, 1), '#f4f1ea', [x + .3, 1.3, 2.4])]),
+  P(GC, '#cfe7f3', [-.7, 1.42, 2.5], [.08, .26, .08])
+]), toon));
+const podLabels = [['Velkommen til Generalforsamlinga', 'gf'], ['Leirmøtet: budsjett for neste år', 'linkus']].map(([t, k]) => { const l = labelPlane(t, 2.6, .32, '#0e3a5b', '#ffffff', true); l.position.set(0, .88, 1.97); l.rotation.y = Math.PI; l.userData.k = k; podium.add(l); return l; });
+{ const l = labelPlane('SAK 14', .46, .2, '#ffffff', '#0e3a5b'); l.position.set(0, 1.12, -1.015); l.rotation.y = Math.PI; podium.add(l); }
+const LINE_ME = { gf: '… og derfor foreslår jeg: swingkurs på UL!', linkus: '… og derfor foreslår jeg: færre leirer!' };
+let introT = 0, bubbleOn = 'chaser', cW = { x: 1.9, y: .5, z: 1.35 };
+function start() {
+  audioInit(); reset(); state = 'intro'; introT = 0;
+  ['start', 'over', 'pause'].forEach(id => $(id).hidden = true); $('hud').hidden = true;
+  podium.visible = true; podium.position.set(0, 0, 0); Pl.y = .5; cW = { x: 1.9, y: .5, z: 1.35 }; L.dist = cW.z; L.x = cW.x;
+  bubbleOn = 'player'; say(LINE_ME[SC === SCEN.gf ? 'gf' : 'linkus'], 1.6);
+}
+function beginRun() {
+  state = 'run'; L.dist = cW.z - Pl.z; L.x = cW.x; Pl.y = 0; Pl.vy = 0; Pl.ground = true; camY = 3.2; camX = 0; $('hud').hidden = false; if (touchPad) touchPad.hidden = false;
+}
+function pause(on) {
+  if (on && state === 'run') { state = 'paused'; $('pause').hidden = false; }
+  else if (!on && state === 'paused') { state = 'run'; $('pause').hidden = true; last = performance.now(); }
+}
+
+/* ---------------- Styring ---------------- */
+function act(a) {
+  if (state === 'intro') { if (introT < 2.6) introT = 2.6; return; }
+  if (state !== 'run') return;
+  if (a === 'left' || a === 'right') {
+    const nl = Pl.lane + (a === 'left' ? -1 : 1);
+    if (nl < -1 || nl > 1) { shake = .15; return; }
+    Pl.prev = Pl.lane; Pl.lane = nl; sfx.lane();
+  } else if (a === 'up') {
+    if (Pl.ground) { Pl.vy = pu.sko > 0 ? JUMPV2 : JUMPV; Pl.ground = false; Pl.slide = 0; Pl.air = 0; Pl.trick = Math.random() < .4 ? pick(['spin', 'flip', 'spin']) : null; sfx.jump(); }
+  } else if (a === 'down') {
+    if (Pl.ground) { if (Pl.slide <= 0) sfx.slide(); Pl.slide = .7; }
+    else { Pl.vy = Math.min(Pl.vy, -20); Pl.slideQ = true; }
+  }
+}
+const KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up', Space: 'up', ArrowDown: 'down', KeyS: 'down' };
+addEventListener('keydown', e => {
+  if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.code === 'Escape' || e.code === 'KeyP') { e.preventDefault(); if (state === 'run') pause(true); else if (state === 'paused') pause(false); return; }
+  if (e.code === 'KeyM') { setMute(A.on); return; }
+  if ((e.code === 'Enter' || e.code === 'Space') && (state === 'menu' || (state === 'over' && overShown))) { e.preventDefault(); start(); return; }
+  const a = KEYS[e.code]; if (!a) return; e.preventDefault(); if (!e.repeat) act(a);
+});
+// Sveip
+let sw = null;
+canvas.addEventListener('pointerdown', e => { sw = { x: e.clientX, y: e.clientY, id: e.pointerId, done: false }; audioInit(); });
+addEventListener('pointermove', e => {
+  if (!sw || sw.done || e.pointerId !== sw.id) return;
+  const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+  if (Math.hypot(dx, dy) < 26) return;
+  sw.done = true; act(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down'));
+});
+addEventListener('pointerup', () => sw = null); addEventListener('pointercancel', () => sw = null);
+const touchPad = window.NLMTouch ? NLMTouch.pauseButton() : null; if (touchPad) touchPad.hidden = true;
+$('go').onclick = start; $('again').onclick = start; $('menu').onclick = () => { $('over').hidden = true; state = 'menu'; reset(); $('start').hidden = false; };
+document.querySelectorAll('.pick').forEach(b => b.onclick = () => chooseScen(b.dataset.sc)); $('resume').onclick = () => pause(false);
+$('restart').onclick = start; $('mute').onclick = () => setMute(A.on);
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
+
+/* ---------------- Kollisjoner ---------------- */
+function stumble() {
+  if (Pl.inv > 0 || pu.brus > 0) return;
+  if (pu.salme > 0) { pu.salme = 0; Pl.inv = 1.1; shake = .2; sfx.slide(); say('Sangboka tok smellen!', 1.6); return; }
+  sfx.hit(); Pl.inv = 1.1; Pl.slow = 1; shake = .45;
+  if (L.alert > 0) { caught(); return; }
+  L.alert = 9; say(pick(SC.hit), 2.4);
+}
+function sideBump() { const inv = Pl.inv; Pl.lane = Pl.prev; if (inv <= 0) stumble(); }
+function knock(o) { o.hit = true; o.fly = { vy: 5, vx: (Math.random() - .5) * 6, vr: rand(-8, 8) }; }
+function collide() {
+  let ground = 0; const ph = Pl.slide > 0 ? .6 : 1.6, changing = Math.abs(Pl.x - laneX(Pl.lane)) > .08;
+  for (const o of obs) {
+    if (o.hit) continue;
+    const dx = Math.abs(o.x - Pl.x); if (dx > 1.15) continue;
+    if (o.plat) {
+      if (Pl.z > o.zF + .25 || Pl.z < o.zB - .25) continue;
+      const h = o.surf(clamp(Pl.z, o.zB, o.zF));
+      if (Pl.y >= h - .42) { ground = Math.max(ground, h); continue; }
+      if (dx > .45 && changing) { sideBump(); continue; }
+      stumble(); Pl.y = h; Pl.vy = 0; ground = Math.max(ground, h); continue;
+    }
+    if (Pl.z - .25 > o.z + o.hd || Pl.z + .25 < o.z - o.hd) continue;
+    if (Pl.y + ph < o.y0 || Pl.y > o.y1) continue;
+    if (dx > .45 && changing) { sideBump(); continue; }
+    stumble(); knock(o);
+  }
+  return ground;
+}
+function caught() {
+  for (const o of obs) if (!o.hit && !o.plat && o.z > Pl.z - 7 && o.z < Pl.z + 3) knock(o);
+  coins = coins.filter(c => { if (c.z > Pl.z - 7) { scene.remove(c.obj); return false; } return true; });
+  Pl.y = Math.max(Pl.y, groundBelow(), 0); Pl.vy = 0;
+  state = 'caught'; caughtT = 0; sfx.caught(); say(pick(SC.caught), 4); Pl.slide = 0; }
+
+/* ---------------- Hovedløkke ---------------- */
+let last = performance.now(), camY = 3.3, camX = 0;
+function update(dt) {
+  elapsed += dt;
+  const v = speed();
+  Pl.slow = Math.max(0, Pl.slow - dt * 1.3); Pl.inv = Math.max(0, Pl.inv - dt);
+  Pl.z -= v * dt; dist += v * dt;
+  const tx = laneX(Pl.lane); Pl.x += clamp(tx - Pl.x, -dt * 15, dt * 15);
+  Pl.vy -= GRAV * dt; Pl.y += Pl.vy * dt;
+  const g = collide();
+  if (state !== 'run') return;
+  if (Pl.y <= g) { if (!Pl.ground) { Pl.land = .2; Pl.trick = null; if (Pl.slideQ) { Pl.slide = .7; Pl.slideQ = false; sfx.slide(); } } Pl.y = g; Pl.vy = 0; Pl.ground = true; }
+  else Pl.ground = Pl.y - g < .03 && Pl.vy <= 0;
+  Pl.slide = Math.max(0, Pl.slide - dt);
+  // nye rader
+  while (nextRowZ > Pl.z - 130) { spawnRow(nextRowZ); nextRowZ -= Math.max(13, 25 - elapsed * .06) + rand(0, 7); }
+  // flytt og rydd
+  for (const o of obs) {
+    if (o.vz) { o.z += o.vz * dt; o.obj.position.z = o.z; }
+    if (o.c) animVest(o, dt);
+    if (o.fly) { o.fly.vy -= 20 * dt; o.obj.position.y += o.fly.vy * dt; o.obj.position.x += o.fly.vx * dt; o.obj.rotation.x += o.fly.vr * dt; o.obj.position.z -= v * .5 * dt; }
+  }
+  obs = obs.filter(o => { const back = (o.plat ? o.zB : o.z) > Pl.z + 9; if (back) { scene.remove(o.obj); if (o.plat) plats.splice(plats.indexOf(o), 1); } return !back; });
+  // mynter
+  for (const k in pu) pu[k] = Math.max(0, pu[k] - dt); magnet = pu.kaffe; if (pu.brus > 0) L.alert = 0;
+  const cy = Pl.y + .8;
+  coins = coins.filter(c => {
+    if (magnet > 0 && c.z < Pl.z + 1 && c.z > Pl.z - 16) { const k = Math.min(1, dt * 9); c.x += (Pl.x - c.x) * k; c.y += (cy - c.y) * k; c.z += (Pl.z - c.z) * k * 1.4; c.obj.position.set(c.x, c.y, c.z); }
+    c.obj.rotation.y += dt * 3;
+    if (Math.abs(c.x - Pl.x) < .9 && Math.abs(c.z - Pl.z) < .85 && Math.abs(c.y - cy) < 1.15) {
+      scene.remove(c.obj); coinCount += pu.vaffel > 0 ? 2 : 1; sfx.coin(); const el = $('coins'); el.textContent = coinCount; const pl = $('coinPill'); pl.classList.remove('pop'); void pl.offsetWidth; pl.classList.add('pop'); return false;
+    }
+    if (c.z > Pl.z + 1.5) { scene.remove(c.obj); return false; } return true;
+  });
+  items = items.filter(it => {
+    it.obj.rotation.y += dt * 2; it.obj.position.y = 1 + Math.sin(elapsed * 4) * .15;
+    if (Math.abs(it.x - Pl.x) < .9 && Math.abs(it.z - Pl.z) < .9 && Pl.y < 1.8) { scene.remove(it.obj); pu[it.type] = PU_DUR[it.type]; magnet = pu.kaffe; if (it.type === 'brus') { Pl.slow = 0; L.alert = 0; } sfx.kaffe(); say(PU_SAY[it.type], 1.6); return false; }
+    if (it.z > Pl.z + 1.5) { scene.remove(it.obj); return false; } return true;
+  });
+  for (const k in pu) { const e = $('pu-' + k); e.hidden = pu[k] <= 0; if (pu[k] > 0) e.lastElementChild.textContent = Math.ceil(pu[k]); }
+  $('score').textContent = score();
+  L.alert = Math.max(0, L.alert - dt);
+}
+
+function animVest(o, dt) {
+  const c = o.c; c.ph += dt * (o.vz ? 9 : 4);
+  const near = Math.abs(o.z - Pl.z) < 8 && Math.abs(o.x - Pl.x) < 1.6, reach = near && !Pl.ground && !o.hit;
+  const w = Math.sin(c.ph * 1.6);
+  const p = o.vz ? runPose(c.ph, .65, -.12) : { ...STAND, kL: -.15, kR: -.15, bodyY: -.03 + Math.abs(Math.sin(c.ph)) * .02 };
+  if (reach) Object.assign(p, { aL: 2.9, aR: 2.9, azL: -.2, azR: .2, eL: .15, eR: .15, bodyY: .12, torsoX: .12, headX: .35 });
+  else Object.assign(p, { aL: .25, aR: .25, azL: -1.3 - w * .15, azR: 1.3 + w * .15, eL: .5 + w * .45, eR: .5 - w * .45 });
+  applyPose(c, p, 1 - Math.exp(-dt * (reach ? 14 : 10)));
+}
+function animate(dt) {
+  const v = state === 'run' ? speed() : 0, k = 1 - Math.exp(-dt * 20);
+  // ungdommen
+  if (state === 'run') {
+    Pl.ph += dt * v * .62; Pl.land = Math.max(0, Pl.land - dt);
+    let pose;
+    if (Pl.slide > 0) {
+      if (!Pl.rolling) { Pl.rolling = true; setPivot(youth, .42); }
+      const p = clamp((.7 - Pl.slide) / .5, 0, 1);
+      pose = { ...STAND, bodyY: -.46, torsoX: -.75, headX: -.5, tL: 2.1, tR: 2.0, kL: -2.5, kR: -2.4, aL: 1.4, aR: 1.3, azL: -.15, azR: .15, eL: 1.9, eR: 1.9 };
+      youth.fx.rotation.x = -Math.PI * 2 * ease(p);
+    } else {
+      if (Pl.rolling) { Pl.rolling = false; youth.fx.rotation.x = 0; setPivot(youth, .8); }
+      if (!Pl.ground) {
+        Pl.air += dt; const p = clamp(Pl.air / (AIR * .92), 0, 1);
+        if (Pl.trick === 'flip') { pose = { ...STAND, bodyY: 0, torsoX: -.6, headX: -.4, tL: 2.0, tR: 1.9, kL: -2.4, kR: -2.3, aL: 1.2, aR: 1.2, eL: 1.8, eR: 1.8 }; youth.fx.rotation.x = -Math.PI * 2 * ease(p); }
+        else {
+          pose = Pl.vy > 2 ? { ...STAND, torsoX: -.25, headX: .2, tL: 1.4, kL: -2.0, tR: -.3, kR: -.6, aL: 2.7, aR: -.5, azL: -.45, azR: .7, eL: .4, eR: 1.0 }
+            : { ...STAND, torsoX: -.08, headX: .1, tL: .55, kL: -1.0, tR: .25, kR: -.7, aL: .4, aR: .4, azL: -1.25, azR: 1.25, eL: .35, eR: .35 };
+          youth.fx.rotation.y = Pl.trick === 'spin' ? Math.PI * 2 * ease(p) : 0; youth.fx.rotation.x = 0;
+        }
+      } else {
+        youth.fx.rotation.set(0, 0, 0);
+        pose = runPose(Pl.ph);
+        if (Pl.land > 0) { const q = Pl.land / .2; pose.bodyY -= .18 * q; pose.kL -= .8 * q; pose.kR -= .8 * q; pose.tL += .4 * q; pose.tR += .4 * q; }
+      }
+    }
+    pose.bodyZ = clamp(-(laneX(Pl.lane) - Pl.x) * .3, -.45, .45);
+    if (Pl.inv > .75) { const t = 1.1 - Pl.inv; Object.assign(pose, { torsoX: .5, headX: .3, headY: Math.sin(t * 45) * .4, aL: .7, aR: .7, azL: -1.5, azR: 1.5, eL: .7, eR: .7 }); }
+    else if (Pl.inv > .2 && Pl.ground && Pl.slide <= 0) { pose.headY = 1.15; pose.torsoY = .45; }
+    applyPose(youth, pose, Pl.slide > 0 || Pl.trick === 'flip' ? Math.min(1, k * 1.6) : k);
+    // squash og strekk
+    let sx = 1, sy = 1;
+    if (Pl.land > 0) { const q = Math.sin(Pl.land / .2 * Math.PI); sx = 1 + .12 * q; sy = 1 - .16 * q; }
+    else if (!Pl.ground && Pl.vy > 0) { const q = Pl.vy / JUMPV; sx = 1 - .06 * q; sy = 1 + .12 * q; }
+    youth.sq.scale.x += (sx - youth.sq.scale.x) * .5; youth.sq.scale.z = youth.sq.scale.x; youth.sq.scale.y += (sy - youth.sq.scale.y) * .5;
+    youth.root.visible = !(Pl.inv > 0 && Math.floor(Pl.inv * 14) % 3 === 0);
+  } else if (state === 'intro') {
+    introT += dt; const t = introT;
+    if (t < 1.6 && bubbleOn === 'player' && t > .02) {}
+    if (t > 1.6 && bubbleOn === 'player') { bubbleOn = 'chaser'; say(SC.start, 2.4); }
+    let pose;
+    if (t < 1.7) { const g = Math.sin(t * 6); pose = { ...STAND, aR: 1.4 + g * .3, eR: 1.3 + g * .3, azR: .25, aL: .9, eL: 1.2, azL: -.2, headX: .1, torsoX: -.05, bodyY: 0 }; youth.root.rotation.y = 0; }
+    else if (t < 2.6) { pose = { ...STAND, headY: 1.2, torsoY: .5, aL: .4, aR: .4, azL: -.6, azR: .6, eL: .5, eR: .5, kL: -.3, kR: -.3, bodyY: -.06 }; }
+    else {
+      const u = clamp((t - 2.6) / .62, 0, 1);
+      if (u < 1) { Pl.z = -u * 2.6; Pl.y = (1 - u) * .5 + 4 * 1.3 * u * (1 - u); pose = u < .5 ? { ...STAND, torsoX: -.25, tL: 1.4, kL: -2.0, tR: -.3, kR: -.6, aL: 2.7, aR: -.5, azL: -.45, azR: .7, eL: .4, eR: 1.0 } : { ...STAND, tL: .55, kL: -1.0, tR: .25, kR: -.7, aL: .4, aR: .4, azL: -1.25, azR: 1.25, eL: .35, eR: .35 }; }
+      else { Pl.y = 0; Pl.z -= dt * Math.min(12, 6 + (t - 3.22) * 14); Pl.ph += dt * 9; pose = runPose(Pl.ph); }
+      if (t > 3.9) beginRun();
+    }
+    applyPose(youth, pose, k);
+  } else if (state === 'caught') {
+    if (Pl.rolling) { Pl.rolling = false; setPivot(youth, .8); }
+    youth.root.visible = true; youth.fx.rotation.x += (0 - youth.fx.rotation.x) * k; youth.fx.rotation.y = 0; youth.sq.scale.set(1, 1, 1);
+    applyPose(youth, { ...STAND, aL: 2.9, aR: 2.9, azL: -.35, azR: .35, eL: .35, eR: .35, kL: -.35, kR: -.35, bodyY: -.06, torsoX: .15, headX: .15 }, k);
+    youth.root.rotation.y += (Math.PI - youth.root.rotation.y) * Math.min(1, dt * 5);
+  } else if (state === 'menu') {
+    const g = Math.sin(Pl.ph * 1.2); applyPose(youth, { ...STAND, aR: 1.4 + g * .3, eR: 1.3 + g * .3, azR: .25, aL: .9, eL: 1.2, azL: -.2, headX: .1 }, k);
+  }
+  youth.root.position.set(Pl.x, Pl.y, Pl.z);
+  pShadow.position.set(Pl.x, (state === 'run' ? collideGroundCache : 0) + .02, Pl.z); pShadow.scale.setScalar(Math.max(.35, 1 - (Pl.y - collideGroundCache) * .22));
+  // damen
+  let ly = 0;
+  if (state === 'menu') { cW = { x: 1.9, y: .5, z: 1.35 }; L.dist = cW.z - Pl.z; L.x = cW.x; ly = cW.y; }
+  else if (state === 'intro') {
+    if (introT > 3.0) { const u = clamp((introT - 3.0) / .4, 0, 1); cW.y = u < 1 ? .5 + 1.2 * u * (1 - u) * 4 * .25 - .5 * u : 0; cW.z -= dt * (u < 1 ? 3 : 8.5); cW.x += (Pl.x + .95 - cW.x) * Math.min(1, dt * 2); L.ph += dt * 6; }
+    L.dist = cW.z - Pl.z; L.x = cW.x; ly = cW.y;
+  } else {
+  const target = state === 'caught' ? SC.grab : (L.alert > 0 ? SC.near : 15);
+  L.dist += (target - L.dist) * Math.min(1, dt * (target < L.dist ? 2.2 : .45));
+  const lx = state === 'caught' ? Pl.x + .35 : Pl.x + (Pl.lane < 1 ? .95 : -.95); L.x += (lx - L.x) * Math.min(1, dt * 3.5);
+  }
+  L.ph += dt * (state === 'run' ? v * .62 : state === 'caught' && caughtT < .6 ? 9 : 0);
+  chaser.root.position.set(L.x, ly, Pl.z + L.dist); chaser.root.rotation.y = state === 'menu' || (state === 'intro' && introT < 3.0) ? -.35 : 0;
+  if ((state === 'intro' && introT < 3.0) || state === 'menu') {
+    const up = introT > 1.5, g = Math.sin(introT * 14);
+    applyPose(chaser, up ? { ...STAND, aR: 2.7, eR: .3 + g * .6, azR: .2, aL: -.2, azL: -.5, eL: 1.9, torsoX: -.1, headX: .15 } : { ...STAND, aL: .9, aR: .9, eL: 1.4, eR: 1.4, headX: -.1 }, k);
+  } else if (chaser === lady) {
+    if (state === 'caught' && caughtT > .6) applyPose(lady, { ...STAND, aR: 2.6, eR: .3 + Math.sin(caughtT * 14) * .7, azR: .2, aL: -.2, azL: -.55, eL: 1.9, torsoX: -.12, headX: .15, headY: Math.sin(caughtT * 3) * .15 }, k);
+    else { const p = runPose(L.ph, .85, -.28); const g = Math.sin(L.ph * 2); Object.assign(p, { aR: 2.5 + g * .4, eR: .7 + g * .45, azR: .25, headX: .05, headY: g * .1 }); applyPose(lady, p, k); }
+  } else {
+    if (state === 'caught' && caughtT > .6) applyPose(linkus, { ...STAND, aL: .5, aR: .5, azL: -.5, azR: .5, eL: 2.0, eR: 2.0, torsoX: -.1, headX: .25, headY: Math.sin(caughtT * 5) * .35 }, k);
+    else { const p = runPose(L.ph * .8, .9, -.15); Object.assign(p, { headX: .1 + Math.sin(L.ph * 1.6) * .08, headY: Math.sin(L.ph * .8) * .15, eL: 1.6, eR: 1.6 }); applyPose(linkus, p, k); }
+  }
+  lShadow.position.set(L.x, ly + .02, Pl.z + L.dist);
+  // kamera
+  const port = camera.aspect < 1;
+  if (state === 'intro' || state === 'menu') {
+    const a = state === 'menu' ? 0 : clamp((introT - 2.75) / 1.15, 0, 1), e = a * a * (3 - 2 * a), ang = Math.PI * (1 - e), back = port ? 6.6 : 6.0;
+    const R = 4.2 + (back - 4.2) * e, H = 1.9 + (3.2 + (port ? .4 : 0) - 1.9) * e;
+    camera.position.set(Pl.x + Math.sin(ang) * R * .55 + (1 - e) * .5, H + Pl.y * .4, Pl.z + Math.cos(ang) * R);
+    const fz = e * e * e;
+    camera.lookAt(Pl.x * (1 - fz) + .5 * (1 - e), 1.35 + Pl.y * .6 - .25 * fz, Pl.z - 9 * fz);
+  } else if (state === 'caught') {
+    for (const o of obs) if (o.fly && o.obj.position.y > -3) { o.fly.vy -= 20 * dt; o.obj.position.y += o.fly.vy * dt; o.obj.position.x += o.fly.vx * dt; o.obj.rotation.x += o.fly.vr * dt; }
+    caughtT += dt; const a = Math.min(1, caughtT / 1.6), e = a * a * (3 - 2 * a), ang = e * 2.5, R = 4.6;
+    const cx = Pl.x, cz = Pl.z + .6;
+    camera.position.set(cx + Math.sin(ang) * R, 2.1 + Pl.y, cz + Math.cos(ang) * R); camera.lookAt(cx, 1.1 + Pl.y, cz);
+    if (caughtT > 2.6 && !overShown) gameOver();
+  } else {
+    camY += (3.2 + Math.min(Pl.y, 2.6) * .6 - camY) * Math.min(1, dt * 6); camX += (Pl.x * .8 - camX) * Math.min(1, dt * 8);
+    const back = port ? 6.6 : 6.0;
+    camera.position.set(camX + (Math.random() - .5) * shake, camY + (port ? .4 : 0) + (Math.random() - .5) * shake, Pl.z + back);
+    camera.lookAt(camX * .9, 1.1 + Pl.y * .5, Pl.z - 9);
+  }
+  shake = Math.max(0, shake - dt * 1.5);
+  // salen følger etter
+  updateWorld(dt);
+  for (const d of deco) { if (d.o.position.z > Pl.z + 12) { d.o.position.z -= d.span; d.onMove && d.onMove(d.o); } d.o.visible = zoneAt(d.o.position.z) === 'hall' && !(Pl.y > 1.6 && bannerList.includes(d.o) && d.o.position.z - Pl.z > -10 && d.o.position.z - Pl.z < 3); }
+  // snakkeboble
+  const b = $('bubble');
+  if (bubbleT > 0) {
+    bubbleT -= dt; if (bubbleT <= 0) b.classList.remove('on');
+    if (bubbleOn === 'player') V3.set(Pl.x, Pl.y + 2.05, Pl.z).project(camera); else V3.set(L.x, SC.head, Pl.z + L.dist).project(camera);
+    if (V3.z < 1 && V3.y < 1.1 && V3.y > -.9) { b.classList.remove('low'); b.style.left = clamp((V3.x + 1) / 2 * innerWidth, 140, innerWidth - 140) + 'px'; b.style.top = Math.max(70, (1 - V3.y) / 2 * innerHeight - 10) + 'px'; }
+    else { b.classList.add('low'); b.style.left = innerWidth / 2 + 'px'; b.style.top = (innerHeight - 30) + 'px'; }
+  }
+  $('warn').style.opacity = state === 'run' && L.alert > 0 ? (.55 + Math.sin(elapsed * 8) * .25) : 0;
+}
+let collideGroundCache = 0;
+
+function loop(t) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(.05, (t - last) / 1000); last = t;
+  if (state === 'run') { update(dt); collideGroundCache = Pl.ground ? Pl.y : groundBelow(); }
+  if (state !== 'paused') animate(state === 'menu' || state === 'over' ? dt : dt);
+  if (state === 'menu') { Pl.ph += dt * 5; }
+  renderer.render(scene, camera);
+}
+function groundBelow() { let g = 0; for (const p of plats) if (Math.abs(p.x - Pl.x) < 1 && Pl.z <= p.zF && Pl.z >= p.zB) { const h = p.surf(Pl.z); if (h <= Pl.y + .01) g = Math.max(g, h); } return g; }
+
+function resize() {
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.fov = camera.aspect < 1 ? 72 : camera.aspect < 1.4 ? 64 : 58; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+/* ---------------- Slutt, highscore og innlogging ---------------- */
+function gameOver() {
+  overShown = true; state = 'over'; $('hud').hidden = true; if (touchPad) touchPad.hidden = true;
+  const s = score(); best = Math.max(best, s);
+  $('overQuote').textContent = '«' + $('bubble').textContent + '»';
+  $('oScore').textContent = s; $('oCoins').textContent = coinCount; $('oDist').textContent = Math.floor(dist);
+  const u = window.NLM && NLM.user();
+  $('oNote').textContent = u ? 'Resultatet er lagret på highscore-lista.' : 'Logg inn for å komme på highscore-lista.';
+  if (u && s > 0) NLM.submitScore(GAME, s).then(() => loadTop()).catch(() => { $('oNote').textContent = 'Fikk ikke lagret resultatet nå.'; });
+  $('over').hidden = false; $('bubble').classList.remove('on');
+}
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+async function loadTop() {
+  if (!window.NLM || !NLM.highscores) return;
+  try {
+    const rows = await NLM.highscores(GAME, 5);
+    const html = rows && rows.length ? `<h3>Highscore</h3><ol>${rows.map(r => `<li><b>${esc(r.username)}</b> – ${esc(r.score)}</li>`).join('')}</ol>` : '<h3>Highscore</h3><p class="muted">Ingen resultater ennå. Bli den første!</p>';
+    $('top').innerHTML = html; $('top2').innerHTML = html;
+  } catch (e) { }
+}
+if (window.NLM) { NLM.loginBox($('login1')); NLM.loginBox($('login2')); loadTop(); }
+
+if (location.hash === '#test') window.SPICY = { pause, get state() { return state; }, get obs() { return obs; }, Pl, act, youth, get coins() { return coinCount; }, pu, addItem: (t, x, z) => addItem(t, x, z), get speed() { return speed(); }, jump(z) { Pl.z = z; nextRowZ = z - 30; for (const o of obs) scene.remove(o.obj); obs = []; plats = []; } };
+/* Start: vent på skriften til bannerne, så går løkka */
+(async () => {
+  try { await Promise.race([document.fonts.load('900 64px "Big Shoulders Display"'), new Promise(r => setTimeout(r, 1500))]); } catch (e) { }
+  makeBannerMats(); setupBanners();
+  reset(); state = 'menu';
+  requestAnimationFrame(t => { last = t; loop(t); });
+})();
+</script>
+</body>
+</html>

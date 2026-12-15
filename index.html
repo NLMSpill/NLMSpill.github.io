@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="nlm/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="nlm/apple-touch-icon.png">
+<meta name="description" content="Gratis nettspill med NLM-tema: Sambanditt IV, Sjøørret i Moldelva, NLM Street Fighter, Sangboken Hero, NLM-quizen og mer. Felles bruker og highscore.">
+<link rel="canonical" href="https://nlmspill.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="NLM spill">
+<meta property="og:title" content="NLM spill – Sambanditt, Sjøørret, NLM Street Fighter og flere spill">
+<meta property="og:description" content="Gratis nettspill med NLM-tema: Sambanditt IV, Sjøørret i Moldelva, NLM Street Fighter, Sangboken Hero, NLM-quizen og mer. Felles bruker og highscore.">
+<meta property="og:url" content="https://nlmspill.github.io/">
+<meta property="og:image" content="https://nlmspill.github.io/nlm/deling.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NLM spill – Sambanditt, Sjøørret, NLM Street Fighter og flere spill</title>
+<link rel="stylesheet" href="nlm/fonts/big-shoulders-display-work-sans.css">
+<style>
+/* VOICE hjemlig og stolt, som en gammel reiseplakat fra Romsdalen: rolig, varm, litt høytidelig
+   IDEA en serie norske reiseplakater: forsiden er hovedplakaten, hvert spill er en egen plakat i serien
+   PICTURE stort lagdelt fjordlandskap i solnedgang over hele bredden, med NLM-navnet i himmelen
+   COLOUR fjordblå #0e3a5b, solnedgang oransje #f2823a, snøhvit #fff, granskog #1f4d3a; om natta samme landskap i blått med måne
+   TYPE Big Shoulders Display 900 for plakatnavn + Work Sans for tekst
+   LAYOUT laptop: landskap 45% av første skjerm med tittel og innlogging i lufta, plakatrekke på fire under; mobil: landskap lavere, plakater to og to, så én */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1a2a);--ink:light-dark(#0e2236,#eef4f9);--mut:light-dark(#4c5d6e,#9fb2c4);--line:light-dark(#dfe6ec,#1f3549);--card:light-dark(#f3f6f8,#10263a);--sea:#0e3a5b;--sun:#f2823a;--sky1:light-dark(#ffb36b,#0b1f3a);--sky2:light-dark(#ffe2b0,#21486d);--m1:light-dark(#7c9cb8,#29496a);--m2:light-dark(#4f7595,#1c3a58);--m3:light-dark(#1f4d3a,#10291f);--w:light-dark(#2a6d98,#163e60)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:1.02;margin:0;letter-spacing:.005em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+/* hero */
+.hero{position:relative;min-height:clamp(380px,52vw,560px);display:grid;align-content:start;overflow:hidden;color:#0e2236}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:18px 32px}
+.hero h1{font-size:clamp(64px,11vw,148px);color:var(--sea);text-wrap:balance}
+:root[data-theme=dark] .hero h1{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1{color:#fff}:root:not([data-theme=light]) .hero .tag{color:#dbe7f2}}
+:root[data-theme=dark] .hero .tag{color:#dbe7f2}
+.hero .tag{font-size:clamp(17px,1.6vw,20px);font-weight:600;max-width:30ch;margin:8px 0 0;color:#2c3c4c}
+.nlm-box{background:#ffffffeb;color:#0e2236;padding:14px;border-radius:6px;width:min(100%,360px);box-shadow:0 10px 30px #0e3a5b33}
+.nlm-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.nlm-form b{grid-column:1/3;font-family:"Big Shoulders Display";font-size:22px;font-weight:900}
+.nlm-box input{min-height:44px;font:inherit;font-size:16px;border:1px solid #b9c6d1;border-radius:4px;padding:6px 10px;background:#fff;color:#0e2236}
+.nlm-box button{min-height:44px;font:inherit;font-weight:700;border:0;border-radius:4px;background:var(--sea);color:#fff;cursor:pointer;padding:6px 14px}
+.nlm-box .nlm-sw,.nlm-box .nlm-out{background:transparent;color:var(--sea);border:1px solid #b9c6d1}
+.nlm-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.nlm-err{grid-column:1/3;color:#b3261e;font-size:14px}
+.host{position:relative;display:flex;align-items:flex-end;justify-content:flex-end;gap:0;margin-top:auto;padding-top:20px;width:100%}
+.hero{grid-template-rows:auto 1fr}.host{align-self:end}
+.host img{flex:none;width:clamp(130px,17vw,230px);height:auto;margin-bottom:-6px;filter:drop-shadow(10px 6px 0 #0e223633)}
+.bub{position:relative;max-width:340px;background:#fff;color:#0e2236;border-radius:6px;padding:12px 16px;margin:0 6px clamp(120px,14vw,190px) 0;font-size:15px;line-height:1.45;box-shadow:0 10px 30px #0e3a5b33}
+.bub::after{content:"";position:absolute;right:-12px;bottom:18px;border:12px solid transparent;border-right:0;border-left-color:#fff}
+.bub b{font-family:"Big Shoulders Display";font-size:22px;font-weight:900;color:var(--sea)}
+.bub p{margin:2px 0 6px}.bub a{font-weight:700;color:#a83a26}
+/* plakater */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px;margin-bottom:18px}
+h2{font-size:clamp(36px,5vw,56px)}
+.head p{margin:0;color:var(--mut)}
+.series{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
+.pl{display:grid;grid-template-rows:auto 1fr;text-decoration:none;color:#fff;background:var(--c);border-radius:4px;overflow:hidden;box-shadow:0 1px 0 #0001;transition:transform .2s}
+.pl:hover,.pl:focus-visible{transform:rotate(-.6deg) translateY(-4px)}
+.pl svg{display:block;width:100%;aspect-ratio:3/3.4}
+.pl div{padding:12px 16px 16px;display:grid;gap:4px;align-content:start}
+.pl h3{font-size:clamp(30px,3vw,40px);text-transform:uppercase}
+.pl p{margin:0;font-size:15px;opacity:.92}
+.pl small{font-weight:700;font-size:13px;opacity:.85}
+/* topplister */
+.tbl{background:var(--sea);color:#fff}
+.tbl h2{color:#fff}.tbl .head p{color:#b8cde0}
+.tops{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.card{background:#ffffff12;border:1px solid #ffffff24;border-radius:4px;padding:14px 16px}
+.card h3{font-size:26px;margin-bottom:6px;color:var(--sun)}
+.card ol{list-style:none;margin:0;padding:0}
+.card li{display:grid;grid-template-columns:1.5em minmax(0,1fr) auto;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff22}
+.card li:last-child{border:0}
+.card .r{opacity:.6;font-weight:700}.card .num{font-size:22px;white-space:nowrap}
+.note{font-size:14px;color:#b8cde0;margin:16px 0 0}
+.card li.me{font-weight:700;color:var(--sun)}
+.empty{padding:24px;border:2px dashed #ffffff33;border-radius:4px;color:#b8cde0}
+.tbl a.more{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:8px 16px;background:var(--sun);color:#0e2236;font-weight:700;border-radius:4px;text-decoration:none}
+footer{background:#0a2a43;color:#b8cde0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:900px){.series{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero{min-height:0}.bub{margin-bottom:70px;font-size:14px}.host img{width:105px}.hero .in{display:grid}.nlm-box{width:100%}.pl svg{aspect-ratio:3/2}}
+@media(prefers-reduced-motion:reduce){.pl{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero band">
+  <svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky2)"/><stop offset="1" style="stop-color:var(--sky1)"/></linearGradient>
+    <linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--w)"/><stop offset="1" style="stop-color:var(--sea)"/></linearGradient></defs>
+    <rect width="1440" height="560" fill="url(#sk)"/>
+    <circle cx="1060" cy="330" r="70" fill="#ffd9a0" opacity=".9"/>
+    <path d="M0 360 110 300 210 330 330 240 420 290 520 230 640 310 760 250 880 300 1000 220 1120 290 1240 240 1340 300 1440 260V560H0Z" fill="var(--m1)"/>
+    <path d="M330 240 300 262 345 258 360 270 378 250Z M1000 220 975 242 1012 238 1030 250 1042 232Z M520 230 500 250 530 246 545 256Z" fill="#fff" opacity=".85"/>
+    <path d="M0 410 140 330 260 380 380 320 500 400 0 400Z M900 400 1050 310 1180 360 1300 300 1440 350V400Z" fill="var(--m2)"/>
+    <rect y="400" width="1440" height="160" fill="url(#wa)"/>
+    <g fill="#fff" opacity=".35"><rect x="960" y="420" width="200" height="3" rx="1.5"/><rect x="1000" y="440" width="120" height="3" rx="1.5"/><rect x="1030" y="460" width="60" height="3" rx="1.5"/></g>
+    <path d="M0 470 120 440 260 470 300 560H0Z" fill="var(--m3)"/>
+    <g id="tr" fill="var(--m3)"><path d="M0-60 14-30 7-30 20 0-20 0-7-30-14-30Z"/></g>
+    <use href="#tr" x="60" y="450"/><use href="#tr" x="110" y="440" transform="scale(1)"/><use href="#tr" x="170" y="458"/><use href="#tr" x="30" y="470"/>
+    <g transform="translate(700 470)"><path d="M-60 0h120l-16 18H-44Z" fill="#c0392b"/><rect x="-6" y="-60" width="4" height="60" fill="#3b2a20"/><path d="M-2-58 40-14H-2Z" fill="#fff"/><path d="M-6-52-40-14H-6Z" fill="#f2f2f2"/></g>
+  </svg>
+  <div class="in wrap">
+    <div><h1>NLM spill</h1></div>
+    <div id="konto"></div>
+  </div>
+  <div class="host wrap"><div class="bub"><b id="hei">Velkommen, sier Linkus</b><p>Etter mange år på Superblink er jeg pensjonist, og nå har jeg god tid til spill. Velg et spill under og prøv å slå rekordene.</p><a href="scoreboard/">Se highscore</a></div><img src="nlm/linkus.webp" width="300" height="524" alt="Linkus, en blå dinosaur med solbriller og antenner"></div>
+</header>
+<main>
+<section class="band"><div class="wrap">
+  <div class="head"><h2>Spillene</h2><p>Én plakat per spill. Trykk for å spille.</p></div>
+  <div class="series" id="ser"></div>
+</div></section>
+<section class="band tbl"><div class="wrap">
+  <div class="head"><h2>Topplister</h2><p>Beste resultat per person.</p></div>
+  <div class="tops" id="tops"></div>
+  <p class="note" id="status"></p>
+  <a class="more" href="scoreboard/">Se alle highscore-lister</a>
+</div></section>
+</main>
+<footer class="band"><div class="wrap"><span>NLM · bare fiktive poeng · <a href="personvern/">Personvern</a></span><span><a id="adm" href="admin/" hidden style="margin-right:14px">Statistikk og brukere (jury)</a> <a href="scoreboard/">Alle highscore-lister</a></span></div></footer>
+<script src="nlm/config.js"></script>
+<script src="nlm/nlm.js"></script>
+<script src="nlm/spill.js?v=20261215e"></script>
+<script>
+{
+const G=NLM_SPILL.plakater,NAMES=NLM_SPILL.resultater;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('ser').innerHTML=G.map(g=>`<a class="pl" href="${g.h}" style="--c:${g.c}"><svg viewBox="0 0 300 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${g.s}</svg><div><small>${g.t}</small><h3>${g.n}</h3><p>${g.p}</p></div></a>`).join('');
+let rows=[];
+function render(){
+  const me=NLM.user(),by={};
+  document.getElementById('adm').hidden=!(me&&me.jury);
+  document.getElementById('hei').textContent=me?`Hei igjen, ${me.username}!`:'Velkommen, sier Linkus';
+  for(const r of rows)(by[r.game]=by[r.game]||[]).push(r);
+  const g=Object.keys(by).sort((a,b)=>(NAMES[a]||a).localeCompare(NAMES[b]||b,'no'));
+  document.getElementById('tops').innerHTML=g.length?g.map(k=>`<section class="card"><h3>${esc(NAMES[k]||k)}</h3><ol>${by[k].slice(0,5).map((r,i)=>`<li${me&&r.player_id===me.id?' class="me"':''}><span class="r">${i+1}</span><span>${esc(r.username)}</span><span class="num">${(+r.score).toLocaleString('no-NO')}</span></li>`).join('')}</ol></section>`).join('')
+   :'<p class="empty">Ingen resultater ennå. Logg inn og spill, så havner du her.</p>';
+}
+NLM.loginBox(document.getElementById('konto'),{onChange:render});
+NLM.topScores(5).then(r=>{rows=r;render()}).catch(e=>{document.getElementById('status').textContent=e.message;render()});
+}
+</script>
+</body>
+</html>
