@@ -1,6 +1,6 @@
 # NLM spill: spill og felles highscore
 
-Nettsiden: https://nlmspill.github.io/
+Nettsiden: https://www.nlmspill.no/
 
 Statiske sider for GitHub Pages, med en gratis Supabase-database for brukere og highscore. Databaseskjemaet har også tabeller for NLM Betting fra originalsiden; de er ikke i bruk her. Ingen ekte penger.
 

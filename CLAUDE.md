@@ -1,6 +1,6 @@
 # NLM spill
 
-Statisk nettside på GitHub Pages (NLMSpill/NLMSpill.github.io, branch `main`, rot), https://nlmspill.github.io/. Ingen byggesteg. Kopi av hfrafjord/nlmbetting uten NLM Betting og Forstanderen.
+Statisk nettside på GitHub Pages (NLMSpill/NLMSpill.github.io, branch `main`, rot), https://www.nlmspill.no/ (eget domene, fil `CNAME`; nlmspill.github.io sender videre). Ingen byggesteg. Kopi av hfrafjord/nlmbetting uten NLM Betting og Forstanderen.
 
 - Skriv til Håv på norsk.
 - Når Håv ber om en endring i et spill: gjør endringen her i repoet, commit og push til `main`. Det er det som oppdaterer nettsiden. Repoet er hovedkilden; artifacts på claude.ai er bare gamle utkast.
