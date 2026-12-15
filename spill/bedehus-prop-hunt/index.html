@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../nlm/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../nlm/apple-touch-icon.png">
+<link rel="canonical" href="https://www.nlmspill.no/spill/bedehus-prop-hunt/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="NLM spill">
+<meta property="og:title" content="Bedehus Prop Hunt">
+<meta property="og:description" content="Gjemsel på bedehuset i 3D: forvandle deg til en termokanne, en stabelstol eller Sangboken og gjem deg for vaktmester Kåre. Eller let etter dem som gjemmer seg.">
+<meta property="og:url" content="https://www.nlmspill.no/spill/bedehus-prop-hunt/">
+<meta property="og:image" content="https://www.nlmspill.no/nlm/deling.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Bedehus Prop Hunt</title>
+<meta name="description" content="Gjemsel på bedehuset i 3D: forvandle deg til en termokanne, en stabelstol eller Sangboken og gjem deg for vaktmester Kåre. Eller let etter dem som gjemmer seg.">
+<link rel="stylesheet" href="../../nlm/fonts/big-shoulders-display-work-sans.css">
+<style>
+:root{--blue:#0e3a5b;--or:#f2823a;--ink:#1d2730;--mute:#5d6b76}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#1d2a33;color:var(--ink);font:16px/1.35 'Work Sans',system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+.disp{font-family:'Big Shoulders Display',sans-serif;font-weight:900;letter-spacing:.5px}
+canvas{position:fixed;inset:0;display:block}
+#top{position:fixed;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);display:flex;gap:8px;align-items:stretch;pointer-events:none;z-index:2}
+#top>div{background:#0e3a5bdd;color:#fff;border-radius:12px;padding:4px 12px;text-align:center;box-shadow:0 3px 0 #0004}
+#top small{display:block;font-size:11px;opacity:.75;line-height:1.1}
+#top b{font:900 24px/1.1 'Big Shoulders Display',sans-serif}
+#phase b{color:#ffd7b8}
+#me{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#fffaf2ee;border-radius:12px;padding:6px 12px;box-shadow:0 3px 0 #0004;text-align:center;pointer-events:none;font-size:14px;width:max-content;max-width:92vw;z-index:2}
+#me b{color:var(--blue)}
+#me .lvl{display:inline-block;padding:1px 7px;border-radius:6px;color:#fff;font-weight:700;margin-left:4px}
+#cross{position:fixed;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;display:none;z-index:2}
+#cross:before,#cross:after{content:'';position:absolute;background:#fff;box-shadow:0 0 2px #000}
+#cross:before{left:10px;top:2px;width:2px;height:18px}#cross:after{top:10px;left:2px;height:2px;width:18px}
+#hint{position:fixed;left:50%;bottom:max(60px,calc(env(safe-area-inset-bottom) + 60px));transform:translateX(-50%);background:#1d2730cc;color:#fff;border-radius:10px;padding:5px 12px;font-size:13px;pointer-events:none;width:max-content;max-width:94vw;text-align:center;z-index:2}
+#toast{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);background:#0e3a5bee;color:#fff;padding:10px 18px;border-radius:14px;font-size:17px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:88vw;text-align:center;z-index:3}
+#toast.on{opacity:1}
+#toast b{font:900 26px/1.1 'Big Shoulders Display',sans-serif;display:block;color:#ffd7b8}
+.bub{position:fixed;transform:translate(-50%,-100%);pointer-events:none;text-align:center;z-index:1}
+.bub .nm{display:inline-block;background:#0e3a5bdd;color:#fff;border-radius:8px;padding:1px 7px;font-size:12px;font-weight:700}
+.bub .say{display:block;background:#fffaf2;border-radius:10px;padding:4px 9px;font-size:13px;box-shadow:0 2px 0 #0003;margin-bottom:3px;max-width:220px;width:max-content}
+.note{position:fixed;transform:translate(-50%,-100%);pointer-events:none;font-size:30px;color:#ffd24a;text-shadow:0 2px 3px #000a;animation:nt 1.3s ease-out forwards;z-index:1}
+@keyframes nt{to{transform:translate(-50%,-260%);opacity:0}}
+#tag{position:fixed;transform:translate(-50%,-100%);pointer-events:none;background:#f2823a;color:#fff;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:700;display:none;z-index:1;white-space:nowrap}
+.ov{position:fixed;inset:0;background:#0e3a5bcc;display:grid;place-items:center;padding:14px;z-index:10;touch-action:auto}
+.ov[hidden]{display:none}
+.card{background:#fff;border-radius:20px;padding:0 0 18px;max-width:560px;width:100%;text-align:center;box-shadow:0 10px 0 #0003;max-height:94vh;overflow:auto}
+.card .head{background:var(--blue);color:#fff;padding:18px 18px 26px;position:relative;border-radius:20px 20px 0 0}
+.card .head:after{content:'';position:absolute;left:0;right:0;bottom:0;height:16px;background:var(--or);clip-path:polygon(0 100%,0 60%,12% 20%,22% 55%,36% 0,50% 50%,63% 15%,76% 60%,88% 25%,100% 65%,100% 100%)}
+.card h1{margin:0;font:900 44px/1 'Big Shoulders Display',sans-serif;letter-spacing:1px;text-transform:uppercase}
+.card h1 small{display:block;font-size:18px;color:#ffd7b8;letter-spacing:2px}
+.card .body{padding:12px 18px 0}
+.card p{margin:6px 0;color:var(--mute)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+.mode{border:2px solid #dfe6ec;border-radius:14px;padding:10px;text-align:left;font-size:13.5px;color:var(--mute);display:flex;flex-direction:column}
+.mode h2{margin:0 0 4px;font:900 26px/1 'Big Shoulders Display',sans-serif;color:var(--blue);text-transform:uppercase}
+.mode ul{margin:2px 0 8px;padding-left:17px;flex:1}
+.go{font:900 22px/1 'Big Shoulders Display',sans-serif;letter-spacing:1px;text-transform:uppercase;border:0;border-radius:12px;background:var(--or);color:#fff;min-height:50px;width:100%;margin-top:6px;box-shadow:0 4px 0 #b65a1f;cursor:pointer}
+.go.b{background:var(--blue);box-shadow:0 4px 0 #061d2e}
+.go.g{background:#7a8791;box-shadow:0 4px 0 #4d5860}
+.keys{font-size:12.5px;color:var(--mute);margin-top:8px}
+.big{font:900 54px/1 'Big Shoulders Display',sans-serif;color:var(--or);margin:4px 0}
+@media (max-width:520px){.modes{grid-template-columns:1fr}.card h1{font-size:36px}}
+@media (max-height:500px){.card .head{padding:10px 14px 20px}.card h1{font-size:32px}.mode ul{display:none}.modes{grid-template-columns:1fr 1fr}.big{font-size:40px}}
+</style>
+</head>
+<body>
+<div id="top" hidden><div id="phase"><small id="phL">Gjem deg</small><b id="phT">0:20</b></div><div><small>Runde</small><b id="rnd">1</b></div><div><small>Poeng</small><b id="sc">0</b></div></div>
+<div id="me" hidden></div>
+<div id="cross"></div>
+<div id="hint" hidden></div>
+<div id="toast"></div>
+<div id="tag"></div>
+<div id="bubs"></div>
+<div class="ov" id="menu"><div class="card">
+  <div class="head"><h1><small>NLM spill</small>Bedehus Prop Hunt</h1></div>
+  <div class="body">
+  <p>Det er dugnadskveld på bedehuset, og noen har funnet på gjemsel med en vri: man gjemmer seg ved å <b>bli til en gjenstand</b>. Termokanne, stabelstol, Sangboken, rollup med «Jesus er svaret» – alt som ser sykt kristent ut.</p>
+  <div class="modes">
+   <div class="mode"><h2>Gjem deg</h2><ul>
+    <li>Se på en gjenstand og trykk <b>E</b> for å bli til den.</li>
+    <li>Gjem deg blant like ting, og stå vendt samme vei. Stolen i en tom plass i raden er gull.</li>
+    <li>Ikke rør deg når noen ser på deg!</li>
+    <li><b>Mellomrom</b> = pling: +30 poeng, men de hører deg.</li>
+   </ul><button class="go" id="goHide">Gjem deg</button></div>
+   <div class="mode"><h2>Let</h2><ul>
+    <li>Noen har gjemt seg som gjenstander i salen.</li>
+    <li>Pirk på det som virker rart med <b>klikk</b> (eller F).</li>
+    <li>Lytt etter plingene, og se etter ting som står alene eller på skrå.</li>
+    <li>Feil pirk koster 3 sekunder.</li>
+   </ul><button class="go b" id="goSeek">Let</button></div>
+  </div>
+  <p class="keys">WASD/piler: gå · mus: se rundt (klikk i spillet for å låse musa) · Esc: pause</p>
+  </div>
+</div></div>
+<div class="ov" id="pause" hidden><div class="card">
+  <div class="head"><h1>Pause</h1></div>
+  <div class="body"><button class="go" id="pRes">Fortsett</button><button class="go b" id="pMenu">Til menyen</button><button class="go g" id="pHome">Tilbake til forsiden</button></div>
+</div></div>
+<div class="ov" id="end" hidden><div class="card">
+  <div class="head"><h1 id="eh">Funnet!</h1></div>
+  <div class="body"><p id="ep"></p><div class="big" id="es"></div><p id="ep2"></p>
+  <button class="go" id="eNext">Neste runde</button><button class="go b" id="eAgain">Spill igjen</button><button class="go g" id="eMenu">Til menyen</button></div>
+</div></div>
+<script src="../../nlm/vendor/three-0.128.0.min.js"></script>
+<script src="../../nlm/config.js"></script>
+<script src="../../nlm/nlm.js"></script>
+<script src="../../nlm/bar.js"></script>
+<script src="../../nlm/touch.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const TOUCH=matchMedia('(hover:none) and (pointer:coarse)').matches;
+const angDiff=(a,b)=>{let d=(a-b)%(Math.PI*2);if(d<0)d+=Math.PI*2;return Math.min(d,Math.PI*2-d)};
+
+// ================= 3D =================
+const R=new THREE.WebGLRenderer({antialias:true});
+R.setPixelRatio(Math.min(TOUCH?1.5:2,devicePixelRatio||1));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.prepend(R.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#1d2a33');
+const cam=new THREE.PerspectiveCamera(68,1,.05,80);scene.add(cam);
+scene.add(new THREE.HemisphereLight('#fff6e6','#7a5a3a',.72));
+scene.add(new THREE.AmbientLight('#ffffff',.2));
+const sun=new THREE.DirectionalLight('#fff0d8',.5);sun.position.set(5,14,6);sun.castShadow=true;sun.shadow.mapSize.set(TOUCH?1024:2048,TOUCH?1024:2048);
+Object.assign(sun.shadow.camera,{left:-13,right:13,top:11,bottom:-11,near:1,far:34});sun.shadow.bias=-.0008;scene.add(sun);
+function fit(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',fit);
+
+// Geometri: hver gjenstand slås sammen til én mesh med fargede hjørner
+const MAT=new THREE.MeshLambertMaterial({vertexColors:true});
+const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_v=new THREE.Vector3(),_s=new THREE.Vector3();
+function part(g,c,x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1){if(g.index)g=g.toNonIndexed();_m.compose(_v.set(x,y,z),_q.setFromEuler(_e.set(rx,ry,rz)),_s.set(sx,sy,sz));g.applyMatrix4(_m);g.userData.col=new THREE.Color(c);return g}
+const box=(w,h,d,c,x,y,z,rx,ry,rz)=>part(new THREE.BoxGeometry(w,h,d),c,x,y,z,rx,ry,rz);
+const cyl=(rt,rb,h,c,x,y,z,rx,ry,rz,seg=14)=>part(new THREE.CylinderGeometry(rt,rb,h,seg),c,x,y,z,rx,ry,rz);
+const ball=(r,c,x,y,z,sx=1,sy=1,sz=1)=>part(new THREE.SphereGeometry(r,12,9),c,x,y,z,0,0,0,sx,sy,sz);
+const tor=(r,t,c,x,y,z,rx=0,ry=0,rz=0,arc=Math.PI*2)=>part(new THREE.TorusGeometry(r,t,6,18,arc),c,x,y,z,rx,ry,rz);
+const cone=(r,h,c,x,y,z,rx=0,ry=0,rz=0,seg=12)=>part(new THREE.ConeGeometry(r,h,seg),c,x,y,z,rx,ry,rz);
+function merge(parts){let n=0;parts.forEach(g=>n+=g.attributes.position.count);const P=new Float32Array(n*3),N=new Float32Array(n*3),C=new Float32Array(n*3);let o=0;
+ parts.forEach(g=>{const k=g.attributes.position.count,c=g.userData.col;P.set(g.attributes.position.array,o*3);N.set(g.attributes.normal.array,o*3);for(let i=0;i<k;i++){C[(o+i)*3]=c.r;C[(o+i)*3+1]=c.g;C[(o+i)*3+2]=c.b}o+=k;g.dispose()});
+ const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(P,3));G.setAttribute('normal',new THREE.BufferAttribute(N,3));G.setAttribute('color',new THREE.BufferAttribute(C,3));G.computeBoundingSphere();return G}
+const allTex=[];
+function canvasTex(w,h,draw,pixel){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);const t=new THREE.CanvasTexture(c);allTex.push(()=>{x.clearRect(0,0,w,h);draw(x,w,h);t.needsUpdate=true});if(pixel){t.magFilter=THREE.NearestFilter;t.minFilter=THREE.NearestFilter}else t.anisotropy=4;return t}
+const texMats={};
+function texMat(key,w,h,draw,pixel,side){return texMats[key]||(texMats[key]=new THREE.MeshLambertMaterial({map:canvasTex(w,h,draw,pixel),side:side||THREE.FrontSide}))}
+function plane(w,h,mat,x,y,z,ry=0,rx=0){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(x,y,z);m.rotation.set(rx,ry,0);return m}
+const F='"Big Shoulders Display",sans-serif';
+
+// ================= Gjenstandene =================
+// n navn, a artikkel, r radius (kollisjon), h høyde, table: står vanligvis på bord, l: replikker når noen pirker på den
+const WOOD='#8a5a32',DWOOD='#5b3a1e',BRASS='#c9a43a',WHITE='#f6f3ec',CHROME='#c6cbd1';
+const TYPES={
+ stol:{n:'stabelstol',a:'en',r:.27,h:.9,b:()=>{const p=[box(.46,.06,.44,'#9a3329',0,.45,0),box(.46,.28,.05,'#9a3329',0,.76,-.21,-.08)];[[-.2,-.19],[.2,-.19],[-.2,.19],[.2,.19]].forEach(([x,z])=>p.push(cyl(.013,.013,.45,CHROME,x,.225,z)));p.push(cyl(.012,.012,.5,CHROME,-.2,.68,-.2,-.08),cyl(.012,.012,.5,CHROME,.2,.68,-.2,-.08));return p},
+  l:['Bare en stabelstol. Vond i ryggen, som de andre.','Stolen er ledig. Den har vært ledig siden 1978.','Rød ullstol. Klør på lårene.']},
+ kaffekjele:{n:'kaffekjele',a:'en',r:.2,h:.62,b:()=>[cyl(.15,.17,.05,'#333',0,.025,0),cyl(.17,.17,.5,CHROME,0,.3,0),cyl(.18,.18,.04,'#aab0b8',0,.57,0),ball(.035,'#222',0,.61,0),box(.05,.05,.09,'#222',0,.13,.2),tor(.06,.012,'#222',.18,.42,0,0,Math.PI/2,0),tor(.06,.012,'#222',-.18,.42,0,0,Math.PI/2,0)],
+  l:['Kaffekjelen. Fortsatt varm.','Her er det kaffe til hele kretsen.','Femti kopper. Minst.']},
+ termokanne:{n:'termokanne',a:'en',r:.1,h:.34,table:1,b:()=>[cyl(.07,.08,.26,'#c8202c',0,.13,0),cyl(.06,.07,.06,'#222',0,.29,0),box(.04,.03,.05,'#222',0,.3,.08),tor(.06,.015,'#222',-.09,.16,0,0,0,Math.PI/2,Math.PI)],
+  l:['Termokanne. Kaffen er lunken, som i Laodikea.','Bare en termokanne.','Rød termos. Står alltid én for mye.']},
+ kopp:{n:'kaffekopp',a:'en',r:.07,h:.09,table:1,b:()=>[cyl(.07,.07,.01,WHITE,0,.005,0),cyl(.045,.035,.075,WHITE,0,.047,0),cyl(.0455,.0455,.012,'#3f6fb5',0,.07,0),tor(.022,.006,WHITE,.05,.05,0,0,0,0)],
+  l:['En kaffekopp. Lepestift på kanten.','Kopp med blå stripe. Fra 1974.']},
+ blotkake:{n:'bløtkake',a:'en',r:.17,h:.14,table:1,b:()=>{const p=[cyl(.18,.17,.015,WHITE,0,.0075,0),cyl(.14,.14,.1,'#fff6e6',0,.065,0)];for(let i=0;i<8;i++){const a=i/8*Math.PI*2;p.push(ball(.022,'#d2202f',Math.cos(a)*.1,.125,Math.sin(a)*.1))}p.push(ball(.025,'#d2202f',0,.125,0));return p},
+  l:['Bløtkake! Hvem har tatt marsipanen?','Kake. Uten rosiner, heldigvis.']},
+ vaffeljern:{n:'vaffeljern',a:'et',r:.18,h:.13,table:1,b:()=>[box(.3,.06,.26,'#222',0,.03,0),cyl(.12,.12,.05,'#555',0,.085,0,0,0,0,5),box(.2,.03,.04,'#111',0,.07,.18),ball(.012,'#ff3b2a',.12,.065,.12)],
+  l:['Vaffeljernet. Ett hjerte blir alltid brent.','Varmt vaffeljern. Ikke rør.']},
+ kollektkurv:{n:'kollektkurv',a:'en',r:.32,h:.18,b:()=>[cyl(.015,.015,1.3,DWOOD,.25,.03,0,0,0,Math.PI/2),cyl(.13,.09,.13,'#7a1424',-.48,.08,0),tor(.13,.015,BRASS,-.48,.145,0,Math.PI/2)],
+  l:['Kollektkurven. Tom, typisk tirsdag.','Kollektkurv. Det er en knapp i den.']},
+ bosse:{n:'misjonsbøsse',a:'en',r:.1,h:.3,table:1,b:()=>[box(.14,.18,.1,'#2a5aa0',0,.09,0),box(.06,.008,.02,'#111',0,.181,0),cyl(.01,.01,.04,BRASS,0,.2,0),ball(.06,'#3a8fd0',0,.26,0),ball(.035,'#4c9a3a',.025,.27,.03)],
+  l:['Misjonsbøssa rasler. Den er ekte.','Bøssa. Tre kroner og en knapp.']},
+ salmetavle:{n:'salmetavle',a:'en',r:.3,h:1.75,b:()=>[box(.05,1.75,.05,DWOOD,-.2,.875,0),box(.05,1.75,.05,DWOOD,.2,.875,0),box(.5,.95,.05,'#6b4224',0,1.2,0),box(.5,.05,.4,DWOOD,0,.025,0)],
+  x:g=>g.add(plane(.44,.86,texMat('salme',128,256,(c,w,h)=>{c.fillStyle='#2a1a10';c.fillRect(0,0,w,h);c.font='900 54px '+F;c.textAlign='center';c.textBaseline='middle';['611','385','202','27'].forEach((s,i)=>{c.fillStyle='#111';c.fillRect(10,8+i*62,w-20,54);c.fillStyle='#f3ead6';c.fillText(s,w/2,36+i*62)})}),0,1.2,.03)),
+  l:['Salmetavla. Seks hundre og elleve, igjen.','Salmetavle. Noen har snudd et sekstall.']},
+ talerstol:{n:'talerstol',a:'en',r:.38,h:1.2,b:()=>[box(.62,1.05,.46,WOOD,0,.525,0),box(.72,.06,.52,DWOOD,0,1.1,-.02,.22),box(.08,.4,.02,BRASS,0,.6,.235),box(.26,.08,.02,BRASS,0,.7,.235),box(.5,.04,.3,'#efe7d5',0,1.15,0,.22)],
+  l:['Talerstolen. En gammel preken i hylla.','Talerstol. Det står «ti minutter!» på en lapp.']},
+ harmonium:{n:'harmonium',a:'et',r:.55,h:1.3,b:()=>[box(1.1,.75,.5,'#3d2414',0,.5,0),box(1.1,.08,.55,'#2c190d',0,.9,0),box(.9,.03,.14,WHITE,0,.86,.22),box(1.1,.4,.18,'#3d2414',0,1.12,-.15),box(.12,.12,.04,'#2c190d',-.3,.12,.27),box(.12,.12,.04,'#2c190d',.3,.12,.27),box(.08,.08,.03,WHITE,-.3,1.02,-.05),box(.08,.08,.03,WHITE,.3,1.02,-.05)],
+  l:['Harmoniet piper litt. Det gjør det alltid.','Trøorgel. Venstre pedal henger.']},
+ sangbok:{n:'bunke med Sangboken',a:'en',r:.17,h:.2,b:()=>{const p=[];for(let i=0;i<5;i++)p.push(box(.17,.036,.24,i%2?'#173a63':'#1e4a7c',0,.02+i*.038,0,0,(i*1.7%1-.5)*.25));return p},
+  l:['Sangboken. Utgaven med akkorder.','Sangbøker. Nummer 611 er slitt.']},
+ plante:{n:'fredslilje',a:'en',r:.22,h:.7,b:()=>{const p=[cyl(.15,.11,.22,'#b5603a',0,.11,0),cyl(.14,.14,.02,'#3a2a1a',0,.21,0)];for(let i=0;i<7;i++){const a=i/7*Math.PI*2;p.push(ball(.07,'#2d6a2e',Math.cos(a)*.12,.38,Math.sin(a)*.12,.5,1.8,.9))}[0,2,4].forEach(i=>{const a=i;p.push(cone(.035,.1,'#fbfbf5',Math.cos(a)*.06,.62,Math.sin(a)*.06,0,0,.3))});return p},
+  l:['Fredslilje. Ingen har vannet den siden pinse.','Potteplante. Litt støvete blader.']},
+ lysestake:{n:'adventsstake',a:'en',r:.15,h:.3,table:1,b:()=>{const p=[box(.36,.03,.08,BRASS,0,.015,0)];[-.13,-.045,.045,.13].forEach((x,i)=>{p.push(cyl(.018,.018,.16,'#f4efe2',x,.11,0),ball(.012,i<3?'#ffcf3a':'#f4efe2',x,.2,0))});p.push(ball(.02,'#2d6a2e',-.17,.04,0),ball(.02,'#c8202c',.17,.04,0));return p},
+  l:['Adventsstaken. Tre lys tent.','Messingstake fra basaren.']},
+ rollup:{n:'rollup',a:'en',r:.4,h:2.1,b:()=>[box(.84,.08,.24,'#888c92',0,.04,0),box(.82,2.0,.02,'#ddd',0,1.08,-.012),box(.02,.02,.02,'#888',0,2.08,0)],
+  x:g=>g.add(plane(.8,1.98,texMat('rollup',256,620,(c,w,h)=>{const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2a7fc7');gr.addColorStop(1,'#0e3a5b');c.fillStyle=gr;c.fillRect(0,0,w,h);c.fillStyle='#fff';c.textAlign='center';c.font='700 26px "Work Sans",sans-serif';c.fillText('Velkommen!',w/2,70);c.font='900 82px '+F;c.fillText('JESUS',w/2,240);c.fillText('ER',w/2,320);c.fillText('SVARET',w/2,400);c.strokeStyle='#f2823a';c.lineWidth=9;c.beginPath();c.moveTo(70,490);c.quadraticCurveTo(128,440,186,500);c.moveTo(70,490);c.quadraticCurveTo(128,540,186,480);c.stroke();c.font='italic 20px "Work Sans",sans-serif';c.fillText('Joh 14,6',w/2,590)}),0,1.08,.002)),
+  l:['«Jesus er svaret.» Men hvor er du?','Rollupen. Den har stått her siden landsmøtet.']},
+ trekkspill:{n:'trekkspill',a:'et',r:.26,h:.4,b:()=>{const p=[box(.1,.4,.3,'#b11f2a',-.2,.2,0),box(.1,.4,.3,'#b11f2a',.2,.2,0),box(.03,.36,.06,WHITE,-.26,.2,.1)];for(let i=0;i<6;i++)p.push(box(.05,.36,.27,i%2?'#e8e2d8':'#3a1a1a',-.125+i*.05,.2,0));return p},
+  l:['Trekkspillet. Det sukket litt.','Trekkspill. Rødt, med perlemor.']},
+ flagg:{n:'flagg på fot',a:'et',r:.28,h:2.3,b:()=>[box(.5,.05,.08,'#555',0,.025,0),box(.08,.05,.5,'#555',0,.025,0),cyl(.018,.022,2.3,WHITE,0,1.15,0),ball(.04,BRASS,0,2.32,0)],
+  x:g=>{const m=texMat('flagg',176,128,(c,w,h)=>{c.fillStyle='#ba0c2f';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.fillRect(48,0,32,h);c.fillRect(0,48,w,32);c.fillStyle='#00205b';c.fillRect(56,0,16,h);c.fillRect(0,56,w,16)},false,THREE.DoubleSide);const f=plane(.66,.48,m,.35,1.95,0);f.rotation.y=.25;g.add(f)},
+  l:['Flagget. Står til 17. mai.','Et flagg. Det henger litt.']},
+ gitar:{n:'lovsangsgitar',a:'en',r:.24,h:1.0,b:()=>[box(.3,.03,.3,'#222',0,.015,0),cyl(.01,.01,.5,'#222',0,.25,-.1,-.3),ball(.17,'#c98a3e',0,.28,.02,1,1,.4),ball(.13,'#c98a3e',0,.5,.02,1,1,.4),cyl(.045,.045,.02,'#2a1a0a',0,.44,.08,Math.PI/2),box(.05,.42,.03,DWOOD,0,.78,.03),box(.07,.12,.03,'#2a1a0a',0,1.03,.03)],
+  l:['Lovsangsgitaren. Mangler en streng.','Gitar. Det sitter en kapo på femte bånd.']},
+ flanellograf:{n:'flanellograf',a:'en',r:.45,h:1.7,b:()=>[box(.05,1.7,.05,WOOD,-.42,.85,-.1,.12),box(.05,1.7,.05,WOOD,.42,.85,-.1,.12),box(.05,1.7,.05,WOOD,0,.85,-.35,-.25),box(1.0,.05,.12,WOOD,0,.78,.04),box(1.0,.72,.04,'#3a5a8a',0,1.18,0,-.12)],
+  x:g=>g.add(plane(.94,.66,texMat('flanell',256,180,(c,w,h)=>{c.fillStyle='#2f5f9a';c.fillRect(0,0,w,h);c.fillStyle='#5a9a3a';c.beginPath();c.ellipse(70,h,140,60,0,0,7);c.fill();c.ellipse(220,h+10,120,50,0,0,7);c.fill();c.fillStyle='#8a5a32';c.fillRect(70,60,26,70);c.fillStyle='#f0c39e';c.beginPath();c.arc(83,50,14,0,7);c.fill();c.strokeStyle='#5b3a1e';c.lineWidth=5;c.beginPath();c.moveTo(105,40);c.lineTo(105,135);c.arc(115,40,10,Math.PI,0);c.stroke();c.fillStyle='#fff';[[160,130],[200,140],[140,150]].forEach(([x,y])=>{c.beginPath();c.ellipse(x,y,22,14,0,0,7);c.fill()});c.fillStyle='#ffe27a';c.font='900 22px '+F;c.fillText('DEN GODE HYRDE',8,22)}),.007,1.18,.025,0,-.12)),
+  l:['Flanellografen. Sauen faller av igjen.','Den gode hyrde. På filt.']},
+ strikkekurv:{n:'strikkekurv',a:'en',r:.2,h:.4,b:()=>[cyl(.19,.15,.22,'#b78a4a',0,.11,0),tor(.19,.02,'#8a6430',0,.22,0,Math.PI/2),ball(.07,'#c8202c',-.06,.25,.03),ball(.065,'#3f6fb5',.07,.25,-.02),ball(.06,'#f2c230',0,.27,.08),cyl(.006,.006,.36,'#bbb',.02,.35,0,.3,0,.4),cyl(.006,.006,.36,'#bbb',-.02,.35,0,.2,0,-.3)],
+  l:['Strikketøy til misjonsbasaren.','Grytekluter. Mange grytekluter.']},
+ botte:{n:'vaskebøtte',a:'en',r:.2,h:1.3,b:()=>[cyl(.15,.12,.28,'#2f6fbf',0,.14,0),tor(.13,.008,'#ccc',0,.3,0,0,0,0,Math.PI),cyl(.014,.014,1.3,'#d8d0c0',.05,.72,0,0,0,-.08),cyl(.07,.1,.12,'#ece5d0',0,.2,0)],
+  l:['Vaskebøtta mi. Den er faktisk min.','Bøtte og mopp. Lukter grønnsåpe.']},
+ juletre:{n:'juletre',a:'et',r:.55,h:2.2,b:()=>{const p=[cyl(.25,.22,.3,'#c8202c',0,.15,0),cyl(.05,.05,.3,DWOOD,0,.4,0),cone(.6,.9,'#1f5a2c',0,.9,0),cone(.46,.75,'#24682f',0,1.35,0),cone(.3,.6,'#2a7535',0,1.75,0)];[[.4,.75,.1,'#c8202c'],[-.3,.95,.25,'#f2c230'],[.1,1.3,.35,'#3f6fb5'],[-.2,1.5,-.2,'#c8202c'],[.15,1.7,.15,'#f2c230'],[0,.9,-.45,'#3f6fb5']].forEach(([x,y,z,c])=>p.push(ball(.045,c,x,y,z)));p.push(box(.04,.22,.04,BRASS,0,2.15,0),box(.14,.04,.04,BRASS,0,2.18,0));return p},
+  l:['Juletreet. Det drysser.','Juletre med kors på toppen. Klassisk.']}
+};
+const TYPEKEYS=Object.keys(TYPES);
+const geoCache={};
+function makeMesh(type){const T=TYPES[type];const g=new THREE.Group();const m=new THREE.Mesh(geoCache[type]||(geoCache[type]=merge(T.b())),MAT);m.castShadow=true;m.receiveShadow=true;g.add(m);if(T.x)T.x(g);g.children.forEach(c=>{c.castShadow=true});return g}
+const STAGE={x0:-6,x1:6,z0:-9,z1:-6.4,h:.45};
+const groundY=(x,z)=>(x>=STAGE.x0&&x<=STAGE.x1&&z<=STAGE.z1)?STAGE.h:0;
+
+// ================= Salen =================
+const W={x0:-11,x1:11,z0:-9,z1:9,h:4.2};
+const blockers=[];// statiske kollisjonsbokser {x0,x1,z0,z1}
+const rayBlock=[];// meshes som stopper pirking
+function staticBox(w,h,d,col,x,y,z,collide,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat||new THREE.MeshLambertMaterial({color:col}));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;scene.add(m);if(collide){blockers.push({x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2});rayBlock.push(m)}return m}
+{
+ const floorT=canvasTex(512,512,(c,w,h)=>{for(let i=0;i<8;i++){c.fillStyle=['#b98a5a','#b2814f','#c09262','#ad7d4c'][i%4];c.fillRect(0,i*64,w,64);c.fillStyle='#8a5f36';c.fillRect(0,i*64,w,2);const o=(i*137)%512;c.fillRect(o,i*64,2,64);c.fillRect((o+256)%512,i*64,2,64)}});
+ floorT.wrapS=floorT.wrapT=THREE.RepeatWrapping;floorT.repeat.set(11,9);
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(22,18),new THREE.MeshLambertMaterial({map:floorT}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;scene.add(fl);
+ const ceil=new THREE.Mesh(new THREE.PlaneGeometry(22,18),new THREE.MeshLambertMaterial({color:'#d9c7a6'}));ceil.rotation.x=Math.PI/2;ceil.position.y=W.h;scene.add(ceil);
+ for(let i=-10;i<=10;i+=2.5)staticBox(.15,.18,18,'#9c7a52',i,W.h-.09,0).castShadow=false;
+ const paint='#f1e6c8',panel='#8a5a32';
+ // vegger: panel nede, maling oppe
+ const wall=(len,x,z,ry)=>{const g=new THREE.Group();const a=new THREE.Mesh(new THREE.PlaneGeometry(len,W.h),new THREE.MeshLambertMaterial({color:paint}));a.position.y=W.h/2;g.add(a);const b=new THREE.Mesh(new THREE.BoxGeometry(len,1.1,.06),new THREE.MeshLambertMaterial({color:panel}));b.position.set(0,.55,.03);b.receiveShadow=true;g.add(b);const t=new THREE.Mesh(new THREE.BoxGeometry(len,.06,.1),new THREE.MeshLambertMaterial({color:DWOOD}));t.position.set(0,1.12,.05);g.add(t);g.position.set(x,0,z);g.rotation.y=ry;scene.add(g)};
+ wall(18,W.x0,0,Math.PI/2);wall(18,W.x1,0,-Math.PI/2);wall(22,0,W.z0,0);wall(22,0,W.z1,Math.PI);
+ // scenen
+ staticBox(12,STAGE.h,2.6,'#7a4e2a',0,STAGE.h/2,-7.7);staticBox(12.02,.06,.06,'#5b3a1e',0,STAGE.h,-6.4);
+ // kors og banner bak scenen
+ staticBox(.22,2.4,.12,'#6b4224',0,2.5,-8.93);staticBox(1.3,.22,.12,'#6b4224',0,3.1,-8.93);
+ scene.add(plane(1.6,1.6,texMat('banner',256,256,(c,w,h)=>{c.fillStyle='#f4ecd8';c.fillRect(0,0,w,h);c.strokeStyle='#b08a3a';c.lineWidth=10;c.strokeRect(10,10,w-20,h-20);c.fillStyle='#7a1424';c.textAlign='center';c.font='900 40px '+F;c.fillText('HERREN',w/2,90);c.fillText('ER MIN',w/2,135);c.fillText('HYRDE',w/2,180);c.font='italic 20px "Work Sans",sans-serif';c.fillText('Sal 23',w/2,220)}),-3.6,2.6,-8.96));
+ scene.add(plane(1.6,1.6,texMat('banner2',256,256,(c,w,h)=>{c.fillStyle='#0e3a5b';c.fillRect(0,0,w,h);c.strokeStyle='#f2c230';c.lineWidth=10;c.strokeRect(10,10,w-20,h-20);c.fillStyle='#fff';c.textAlign='center';c.font='900 38px '+F;c.fillText('GÅ UT I',w/2,95);c.fillText('ALL VERDEN',w/2,140);c.fillStyle='#f2c230';c.beginPath();c.arc(w/2,190,24,0,7);c.fill()}),3.6,2.6,-8.96));
+ // broderi, fotspor i sanden, misjonskart, klokke
+ scene.add(plane(1.5,.6,texMat('broderi',96,40,(c,w,h)=>{c.fillStyle='#f6eedb';c.fillRect(0,0,w,h);c.fillStyle='#b8222e';c.font='bold 9px monospace';c.textAlign='center';c.fillText('HERREN VELSIGNE',w/2,15);c.fillText('DITT HJEM',w/2,27);c.fillStyle='#2a5aa0';for(let i=2;i<w-2;i+=4){c.fillRect(i,2,2,2);c.fillRect(i,h-4,2,2)}c.fillStyle='#3a7a3a';c.fillRect(8,30,4,4);c.fillRect(w-12,30,4,4)},true),W.x0+.04,2.2,1.5,Math.PI/2));
+ staticBox(.05,.7,1.6,'#6b4224',W.x0+.01,2.2,1.5);
+ scene.add(plane(1.0,1.3,texMat('fotspor',160,208,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#f6b77a');g.addColorStop(.45,'#9fd0e8');g.addColorStop(.5,'#e8d2a0');g.addColorStop(1,'#d8bb80');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='#b8955a';for(let i=0;i<7;i++){c.beginPath();c.ellipse(60+(i%2)*26+i*4,h-20-i*14,5,8,0,0,7);c.fill()}c.fillStyle='#4a3420';c.font='italic 16px Georgia,serif';c.textAlign='center';c.fillText('Fotspor i sanden',w/2,30)}),W.x1-.04,2.2,1.5,-Math.PI/2));
+ staticBox(.05,1.42,1.12,'#c9a43a',W.x1-.01,2.2,1.5);
+ scene.add(plane(1.8,1.1,texMat('kart',256,156,(c,w,h)=>{c.fillStyle='#bfe0f2';c.fillRect(0,0,w,h);c.fillStyle='#d8c690';[[50,50,30,22],[70,100,18,30],[130,45,26,18],[135,95,22,32],[200,60,36,24],[215,115,16,10]].forEach(([x,y,a,b])=>{c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fill()});c.fillStyle='#d2202f';[[135,100],[140,85],[190,60],[75,105],[210,70]].forEach(([x,y])=>{c.beginPath();c.arc(x,y,4,0,7);c.fill()});c.fillStyle='#0e3a5b';c.font='900 18px '+F;c.fillText('VÅRE MISJONSMARKER',8,18)}),W.x1-.02,2.6,-3.6,-Math.PI/2));
+ const clock=plane(.6,.6,texMat('klokke',128,128,(c,w,h)=>{c.fillStyle='#fff';c.beginPath();c.arc(64,64,62,0,7);c.fill();c.strokeStyle='#222';c.lineWidth=5;c.stroke();for(let i=0;i<12;i++){const a=i/12*Math.PI*2;c.fillStyle='#222';c.fillRect(64+Math.cos(a)*50-2,64+Math.sin(a)*50-2,4,4)}c.lineWidth=5;c.beginPath();c.moveTo(64,64);c.lineTo(64,22);c.moveTo(64,64);c.lineTo(94,70);c.stroke()}),0,3.4,W.z1-.02,Math.PI);clock.material.transparent=true;scene.add(clock);
+ // vinduer
+ const winMat=new THREE.MeshBasicMaterial({color:'#9fc2dd'});
+ [[-6,1],[-1.2,1],[3.8,1],[-6,-1],[-1.2,-1]].forEach(([z,s])=>{const x=s>0?W.x0+.02:W.x1-.02;const w=plane(1.3,1.7,winMat,x,2.5,z,s>0?Math.PI/2:-Math.PI/2);scene.add(w);staticBox(.08,.08,1.4,'#f4f1ea',x,2.5,z);staticBox(.08,1.8,.08,'#f4f1ea',x,2.5,z);staticBox(.12,.08,1.5,'#f4f1ea',x,1.62,z);[-.8,.8].forEach(o=>staticBox(.06,2.1,.35,'#8c2a2a',x+(s>0?.05:-.05),2.4,z+o))});
+ // lamper
+ for(const x of[-5.5,0,5.5])for(const z of[-4,2]){staticBox(.02,.8,.02,'#333',x,W.h-.4,z).castShadow=false;const sh=new THREE.Mesh(new THREE.CylinderGeometry(.15,.38,.3,16,1,true),new THREE.MeshLambertMaterial({color:'#e8dcc0',side:THREE.DoubleSide}));sh.position.set(x,W.h-.9,z);scene.add(sh);const bu=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),new THREE.MeshBasicMaterial({color:'#fff4cf'}));bu.position.set(x,W.h-1,z);scene.add(bu)}
+ const pl=new THREE.PointLight('#ffe9c4',.35,18);pl.position.set(0,3.4,-1);scene.add(pl);
+ // kakebord langs venstre vegg, bokbord ved døra, kjøkkenbenk
+ const cloth=new THREE.MeshLambertMaterial({color:'#fbf8f0'});
+ staticBox(.9,.75,6.2,'#fff',-10.2,.375,0,true,cloth);staticBox(.92,.04,6.22,'#d8cdb4',-10.2,.73,0);
+ staticBox(2.4,.75,.8,'#fff',-5.8,.375,8.4,true,cloth);
+ staticBox(.9,.9,5,'#c9d3cf',10.45,.45,6,true);staticBox(.95,.05,5.05,'#6f7a78',10.45,.92,6);
+ staticBox(.04,1.2,3,'#fff',W.x1-.03,1.8,6,false,new THREE.MeshLambertMaterial({color:'#e9e2cf'}));// luke
+ // piano
+ staticBox(.55,1.2,1.45,'#1c1310',-10.4,.6,-6.6,true);staticBox(.18,.04,1.3,WHITE,-10.05,.74,-6.6);staticBox(.06,.05,1.3,'#111',-10.04,.78,-6.6);
+ // knaggrekke med kåper
+ staticBox(.12,.1,3,DWOOD,-10.93,1.75,6.5);
+ ['#3a4a5a','#6a3a2a','#2a3a2a','#8a7a6a','#3a2a4a'].forEach((c,i)=>{staticBox(.3,1.1,.45,c,-10.75,1.2,5.3+i*.6,true)});
+ // dør
+}
+const doors=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(s*1.1,0,W.z1-.03);const d=new THREE.Mesh(new THREE.BoxGeometry(1.08,2.3,.07),new THREE.MeshLambertMaterial({color:'#7a4e2a'}));d.position.set(-s*.54,1.15,0);p.add(d);const k=new THREE.Mesh(new THREE.SphereGeometry(.04),new THREE.MeshLambertMaterial({color:BRASS}));k.position.set(-s*1,1.05,-.06);p.add(k);scene.add(p);return p});
+staticBox(2.5,.12,.12,DWOOD,0,2.36,W.z1-.05);
+
+// ================= Plassering av gjenstander =================
+let props=[];// {type,g,x,z,ry,r,checked,hider,...}
+const propRoot=new THREE.Group();scene.add(propRoot);
+function addProp(type,x,z,ry=0,y){const g=makeMesh(type);const yy=y!=null?y:groundY(x,z);g.position.set(x,yy,z);g.rotation.y=ry;propRoot.add(g);const p={type,g,x,z,y:yy,ry,r:TYPES[type].r,checked:0,onTable:y!=null};g.traverse(o=>o.userData.prop=p);props.push(p);return p}
+const CHAIR_ROWS=[-4.6,-3.3,-2,-.7,.6,1.9],CHAIR_X=[];for(let i=0;i<7;i++){CHAIR_X.push(1.3+i*.58,-(1.3+i*.58))}
+let gaps=[];
+function buildProps(){
+ propRoot.clear();props=[];gaps=[];
+ const seats=[];CHAIR_ROWS.forEach(z=>CHAIR_X.forEach(x=>seats.push([x,z])));
+ // tomme plasser i radene
+ const skip=new Set();while(skip.size<11)skip.add(Math.random()*seats.length|0);
+ seats.forEach(([x,z],i)=>{if(skip.has(i))gaps.push([x,z,Math.PI]);else addProp('stol',x,z,Math.PI+rnd(-.04,.04))});
+ // stoler langs bakveggen
+ [4,4.6,5.2,6.4,7,7.6].forEach(x=>addProp('stol',x,8.45,Math.PI));gaps.push([5.8,8.45,Math.PI]);
+ [1.6,2.2].forEach(x=>addProp('stol',x,-8.3,0));// sangere på scenen
+ const T=.77,K=.95;
+ // scenen
+ addProp('talerstol',0,-7.4,0);addProp('harmonium',-4.2,-8.5,0);addProp('flagg',5.3,-8.5,0);addProp('gitar',3.4,-8.4,.3);addProp('gitar',4.1,-8.5,-.2);
+ addProp('plante',-1.1,-7.1,1);addProp('plante',1.1,-7.1,2);addProp('trekkspill',2.6,-7.2,.4);addProp('sangbok',-2.4,-7.4,.2);
+ // foran scenen
+ addProp('salmetavle',-7,-5.9,.35);addProp('salmetavle',7.1,-5.9,-.35);addProp('rollup',8.4,-6.6,-.5);addProp('juletre',9.5,-7.7,0);
+ addProp('kollektkurv',-6.6,-5.2,.15);addProp('kollektkurv',-6.4,-4.7,-.1);addProp('sangbok',6.2,-5.2,.4);addProp('sangbok',6.6,-4.8,1.1);addProp('trekkspill',-8.6,-4.6,1.3);
+ // vegger
+ addProp('plante',-10.45,-4.6,0);addProp('plante',-10.45,4.1,0);addProp('plante',10.45,-5,0);addProp('plante',10.45,1.2,0);addProp('plante',-1.7,8.5,0);addProp('plante',1.7,8.5,0);
+ addProp('flanellograf',10.1,-2.6,-Math.PI/2);addProp('strikkekurv',-5.5,3.1,0);addProp('strikkekurv',1.7,3.2,.5);addProp('strikkekurv',-7.5,-.8,1);addProp('strikkekurv',6.4,1.2,2);
+ addProp('rollup',2.6,8.3,Math.PI);addProp('sangbok',-4.1,8.5,0);addProp('sangbok',-3.6,8.55,.6);addProp('botte',9.2,3,0);addProp('salmetavle',-8.6,7.2,Math.PI*.75);
+ addProp('kaffekjele',9.1,8.4,0);addProp('kaffekjele',8.6,8.5,.4);
+ // kakebordet
+ [-2.6,.2,2.6].forEach(z=>addProp('termokanne',-10.1,z,rnd(0,6),T));[-1.2,1.6].forEach(z=>addProp('blotkake',-10.2,z,0,T));addProp('lysestake',-10.2,-.6,Math.PI/2,T);
+ [-2.9,-2.2,-1.9,-.1,.5,2.2,2.95].forEach(z=>addProp('kopp',-9.95+rnd(-.1,.05),z,rnd(0,6),T));addProp('vaffeljern',-10.2,.9,Math.PI/2,T);
+ // bokbordet ved døra
+ addProp('sangbok',-6.6,8.4,.1,T);addProp('sangbok',-6.2,8.35,-.2,T);addProp('bosse',-5.6,8.4,0,T);addProp('lysestake',-5,8.4,0,T);addProp('termokanne',-4.8,8.2,0,T);
+ // kjøkkenbenken
+ [4.1,4.8,5.5].forEach(z=>addProp('kaffekjele',10.4,z,0,K));[6.5,7.3].forEach(z=>addProp('vaffeljern',10.4,z,-Math.PI/2,K));[7.9,8.2,8.5].forEach(z=>addProp('kopp',10.3,z,rnd(0,6),K));addProp('termokanne',10.5,6,0,K);
+}
+
+// ================= Kollisjon og veifinning =================
+function collide(o,r){// o:{x,z}
+ o.x=clamp(o.x,W.x0+r,W.x1-r);o.z=clamp(o.z,W.z0+r,W.z1-r);
+ for(const b of blockers){const cx=clamp(o.x,b.x0,b.x1),cz=clamp(o.z,b.z0,b.z1);const dx=o.x-cx,dz=o.z-cz,d=Math.hypot(dx,dz);if(d<r){if(d>1e-4){o.x=cx+dx/d*r;o.z=cz+dz/d*r}else{o.x+=r}}}
+ for(const p of props){if(p.onTable||p===o.self||p.found)continue;const dx=o.x-p.x,dz=o.z-p.z,d=Math.hypot(dx,dz),m=r+p.r*.85;if(d<m&&d>1e-4){o.x=p.x+dx/d*m;o.z=p.z+dz/d*m}}
+}
+const CELL=.5,GC=Math.round((W.x1-W.x0)/CELL),GR=Math.round((W.z1-W.z0)/CELL);let grid;
+const cx2i=x=>clamp(Math.floor((x-W.x0)/CELL),0,GC-1),cz2i=z=>clamp(Math.floor((z-W.z0)/CELL),0,GR-1);
+const ci2x=i=>W.x0+(i+.5)*CELL,ci2z=j=>W.z0+(j+.5)*CELL;
+function buildGrid(){grid=new Uint8Array(GC*GR);for(let j=0;j<GR;j++)for(let i=0;i<GC;i++){const x=ci2x(i),z=ci2z(j);let bl=x<W.x0+.35||x>W.x1-.35||z<W.z0+.35||z>W.z1-.35;
+ if(!bl)for(const b of blockers)if(x>b.x0-.25&&x<b.x1+.25&&z>b.z0-.25&&z<b.z1+.25){bl=true;break}
+ if(!bl)for(const p of props){if(p.onTable)continue;if(Math.hypot(x-p.x,z-p.z)<p.r+.06){bl=true;break}}
+ // scenekanten: bare trapp i midten og på sidene
+ if(!bl&&z>STAGE.z1-.3&&z<STAGE.z1+.3&&x>STAGE.x0&&x<STAGE.x1&&Math.abs(x)>1.2&&Math.abs(x)<5)bl=true;
+ grid[j*GC+i]=bl?1:0}}
+function nearestFree(x,z){let best=null,bd=1e9;const i0=cx2i(x),j0=cz2i(z);for(let dj=-4;dj<=4;dj++)for(let di=-4;di<=4;di++){const i=i0+di,j=j0+dj;if(i<0||j<0||i>=GC||j>=GR||grid[j*GC+i])continue;const d=Math.hypot(ci2x(i)-x,ci2z(j)-z);if(d<bd){bd=d;best=[i,j]}}return best}
+function losGrid(ax,az,bx,bz){const d=Math.hypot(bx-ax,bz-az),n=Math.ceil(d/.2);for(let k=1;k<n;k++){const x=ax+(bx-ax)*k/n,z=az+(bz-az)*k/n;if(grid[cz2i(z)*GC+cx2i(x)])return false}return true}
+function findPath(sx,sz,tx,tz){const s=nearestFree(sx,sz),t=nearestFree(tx,tz);if(!s||!t)return null;const N=GC*GR,prev=new Int32Array(N).fill(-1),si=s[1]*GC+s[0],ti=t[1]*GC+t[0];prev[si]=si;const q=[si];let h=0;
+ const D=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+ while(h<q.length){const c=q[h++];if(c===ti)break;const ci=c%GC,cj=(c/GC)|0;for(const[di,dj]of D){const i=ci+di,j=cj+dj;if(i<0||j<0||i>=GC||j>=GR)continue;const n=j*GC+i;if(grid[n]||prev[n]>=0)continue;if(di&&dj&&(grid[cj*GC+i]||grid[j*GC+ci]))continue;prev[n]=c;q.push(n)}}
+ if(prev[ti]<0)return null;const pts=[];for(let c=ti;c!==si;c=prev[c])pts.push([ci2x(c%GC),ci2z((c/GC)|0)]);pts.reverse();
+ // glatt ut
+ const out=[];let ax=sx,az=sz,k=0;while(k<pts.length){let f=k;while(f+1<pts.length&&losGrid(ax,az,pts[f+1][0],pts[f+1][1]))f++;out.push(pts[f]);ax=pts[f][0];az=pts[f][1];k=f+1}return out}
+function freeSpot(x,z,r){if(x<W.x0+r+.1||x>W.x1-r-.1||z<W.z0+r+.1||z>W.z1-r-.1)return false;if(Math.abs(z-STAGE.z1)<.45&&x>STAGE.x0-.3&&x<STAGE.x1+.3)return false;
+ for(const b of blockers)if(x>b.x0-r&&x<b.x1+r&&z>b.z0-r&&z<b.z1+r)return false;for(const p of props){if(p.onTable)continue;if(Math.hypot(x-p.x,z-p.z)<r+p.r+.05)return false}return true}
+
+// ================= Figurer =================
+function person(o){const p=[cyl(.2,.26,.9,o.body,0,.75,0),ball(.17,o.skin,0,1.37,0),cyl(.06,.06,.5,o.leg,-.09,.25,0),cyl(.06,.06,.5,o.leg,.09,.25,0),ball(.03,'#111',-.06,1.4,.15),ball(.03,'#111',.06,1.4,.15)];o.hair(p);const g=new THREE.Group();const m=new THREE.Mesh(merge(p),MAT);m.castShadow=true;g.add(m);const arm=new THREE.Group();arm.position.set(.25,1.1,0);const am=new THREE.Mesh(merge([cyl(.05,.05,.5,o.body,0,-.25,0),...o.tool()]),MAT);am.castShadow=true;arm.add(am);g.add(arm);g.userData.arm=arm;return g}
+const SEEKERS={
+ kare:{n:'Vaktmester Kåre',speed:1.5,eye:1,wait:1.1,mk:()=>person({body:'#2f4f7a',skin:'#e9b896',leg:'#2a3a5a',hair:p=>{p.push(ball(.18,'#cfcfcf',0,1.42,-.03,1,.6,1),cyl(.2,.2,.05,'#2a3a5a',0,1.52,0),box(.2,.03,.1,'#2a3a5a',0,1.5,.16))},tool:()=>[cyl(.015,.015,1.2,'#c9a06a',0,-.5,.2,Math.PI/2.6),box(.3,.06,.1,'#c23a2a',0,-.5,.72,0,0,0)]}),
+  lines:['Hæ?','Den der sto ikke der i går.','Jeg har nøkkel til alt her.'],caught:['Der er du! Jeg som vasket gulvet i går.','Ha! Kåre ser alt.']},
+ gunvor:{n:'Tante Gunvor',speed:1.25,eye:1.5,wait:1.4,mk:()=>person({body:'#7a3a7a',skin:'#f0c4a4',leg:'#f0c4a4',hair:p=>{p.push(ball(.19,'#e2e2ea',0,1.45,-.02),ball(.1,'#e2e2ea',0,1.6,-.1))},tool:()=>[cyl(.02,.02,.9,'#222',0,-.4,.2,Math.PI/2.6),cone(.12,.3,'#3a1a4a',0,-.33,.25,Math.PI/2.6)]}),
+  lines:['Hmm. Det der er ikke måten man setter ting på.','Jeg ser deg nok.','Det står feil, det der.'],caught:['Der! Jeg kjenner igjen en løgnaktig termos.','Tante Gunvor tar deg alltid.']},
+ jonas:{n:'Konfirmant-Jonas',speed:2.2,eye:.75,wait:.6,mk:()=>person({body:'#e0e0e0',skin:'#e7b48e',leg:'#333',hair:p=>{p.push(ball(.18,'#6a3a1a',0,1.45,-.02,1,.7,1))},tool:()=>[box(.17,.03,.24,'#1e4a7c',0,-.5,.05)]}),
+  lines:['Er det deg?!','Bro, kom fram.','Dette er kjedeligere enn bibeltimen.'],caught:['FUNNET! Ingen slår meg.','Lett. Altfor lett.']}
+};
+const HIDERNAMES=['Olga','Arne','Kari','Halvor','Sigrid','Ingrid','Per','Lise','Bjørn','Amal','Tor','Solveig'];
+const playerFig=()=>{const p=[cyl(.16,.2,.6,'#f2823a',0,.45,0),ball(.16,'#f0c39e',0,.9,0),ball(.17,'#4a2c18',0,.95,-.03,1,.7,1),ball(.025,'#111',-.05,.92,.14),ball(.025,'#111',.05,.92,.14),cyl(.05,.05,.2,'#0e3a5b',-.07,.1,0),cyl(.05,.05,.2,'#0e3a5b',.07,.1,0)];const g=new THREE.Group();const m=new THREE.Mesh(merge(p),MAT);m.castShadow=true;g.add(m);return g};
+
+// ================= Lyd =================
+let ac;function A(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac}
+function tone(f,d,type,v,delay,dest,filt){const a=A();if(!a)return;const t=a.currentTime+(delay||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.06,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+d);let n=o;if(filt){const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=filt;o.connect(fl);n=fl}n.connect(g);g.connect(dest||a.destination);o.start(t);o.stop(t+d+.05)}
+function setPos(node,x,y,z){if(node.positionX){node.positionX.value=x;node.positionY.value=y;node.positionZ.value=z}else node.setPosition(x,y,z)}
+function updListener(){const a=ac;if(!a)return;const L=a.listener,f=new THREE.Vector3();cam.getWorldDirection(f);if(L.positionX){L.positionX.value=cam.position.x;L.positionY.value=cam.position.y;L.positionZ.value=cam.position.z;L.forwardX.value=f.x;L.forwardY.value=f.y;L.forwardZ.value=f.z;L.upX.value=0;L.upY.value=1;L.upZ.value=0}else{L.setPosition(cam.position.x,cam.position.y,cam.position.z);L.setOrientation(f.x,f.y,f.z,0,1,0)}}
+const JINGLES=[d=>[1568,2093].forEach((f,i)=>tone(f,.5,'sine',.22,i*.12,d)),d=>[261,329,392,523].forEach(f=>tone(f,.9,'sawtooth',.06,0,d,1400)),d=>[392,494,587,784].forEach((f,i)=>tone(f,.22,'triangle',.18,i*.09,d)),d=>[2400,2600,2300].forEach((f,i)=>tone(f,.07,'square',.06,i*.07,d))];
+function pling(x,y,z){const a=A();if(!a)return;updListener();const pn=a.createPanner();pn.panningModel='HRTF';pn.distanceModel='inverse';pn.refDistance=1.5;pn.rolloffFactor=1.1;setPos(pn,x,y,z);pn.connect(a.destination);pick(JINGLES)(pn)}
+const sPoke=()=>{tone(220,.08,'square',.05);tone(160,.1,'triangle',.06,.04)},sFound=()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.2,'triangle',.07,i*.07)),sBad=()=>tone(140,.3,'sawtooth',.05),sMorph=()=>{tone(300,.15,'sine',.06);tone(600,.18,'sine',.05,.06);tone(900,.2,'sine',.04,.12)},sDoor=()=>tone(90,.5,'sawtooth',.05,0,null,400),sAlert=()=>{tone(880,.12,'square',.04);tone(660,.15,'square',.04,.12)};
+
+// ================= Tilstand =================
+let mode=null,G=null,running=false,paused=false;
+const keys={};
+const look={yaw:0,pitch:-.25};
+let P=null;// spilleren
+function toast(html,ms){const t=$('toast');t.innerHTML=html;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),ms||2200)}
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function hint(t){const h=$('hint');if(!t||TOUCH){h.hidden=true;return}h.hidden=false;h.textContent=t}
+const ROUNDS_A=[{seekers:['kare'],hide:20,seek:75},{seekers:['kare','gunvor'],hide:20,seek:90},{seekers:['kare','gunvor','jonas'],hide:20,seek:100}];
+const ROUNDS_B=[{n:3,t:120},{n:4,t:120},{n:5,t:135}];
+
+// ---------- bobler ----------
+const bubs=$('bubs');
+function mkBub(name){const d=document.createElement('div');d.className='bub';d.innerHTML='<span class="say" hidden></span><span class="nm"></span>';d.lastChild.textContent=name;bubs.appendChild(d);return d}
+function say(s,text,ms){const e=s.bub.firstChild;e.hidden=false;e.textContent=text;clearTimeout(e.t);e.t=setTimeout(()=>e.hidden=true,ms||2400)}
+const _p=new THREE.Vector3();
+function toScreen(x,y,z){_p.set(x,y,z).project(cam);if(_p.z>1||Math.abs(_p.x)>1.2||Math.abs(_p.y)>1.2)return null;return[(_p.x+1)/2*innerWidth,(1-_p.y)/2*innerHeight]}
+function noteAt(x,y,z){const s=toScreen(x,y,z);if(!s)return;const d=document.createElement('div');d.className='note';d.textContent=pick(['♪','♫','♬']);d.style.left=s[0]+'px';d.style.top=s[1]+'px';bubs.appendChild(d);setTimeout(()=>d.remove(),1300)}
+
+// ================= Start / slutt =================
+function clearRound(){if(G){(G.seekers||[]).forEach(s=>{scene.remove(s.g);s.bub.remove()});if(P&&P.g)scene.remove(P.g)}bubs.innerHTML='';$('tag').style.display='none'}
+function startRun(m){A();mode=m;G={round:0,score:0};startRound()}
+function startRound(){clearRound();buildProps();doors.forEach((d,i)=>d.rotation.y=0);
+ const r=G.round;$('rnd').textContent=r+1;$('sc').textContent=G.score;$('menu').hidden=$('end').hidden=$('pause').hidden=true;$('top').hidden=false;
+ Object.assign(G,{t:0,over:false,seekers:[],found:0,hiders:[]});
+ if(mode==='hide'){const R=ROUNDS_A[r];G.cfg=R;G.phase='hide';G.left=R.hide;
+  P={x:0,z:6,y:0,ry:Math.PI,type:null,g:playerFig(),moved:0,checked:0,lastPling:-99,plings:0,survived:0,morphCd:0};scene.add(P.g);look.yaw=0;look.pitch=-.3;
+  buildGrid();
+  R.seekers.forEach((k,i)=>{const S=SEEKERS[k],g=S.mk();g.visible=false;scene.add(g);G.seekers.push({k,S,g,x:-.6+i*.6,z:W.z1-.4,ry:Math.PI,path:[],state:'out',wait:0,bub:mkBub(S.n),heard:null,alert:null,bob:0,lastMove:0})});
+  G.seekers.forEach(s=>s.bub.style.display='none');
+  $('me').hidden=false;$('cross').style.display='none';
+  hint('WASD: gå · mus: se rundt · E: bli til gjenstanden · R: snu deg · Mellomrom: pling');
+  toast('<b>Runde '+(r+1)+'</b>'+R.seekers.map(k=>SEEKERS[k].n).join(' og ')+' teller til '+R.hide+'. Gjem deg!',3000);
+ }else{const R=ROUNDS_B[r];G.cfg=R;G.phase='seek';G.left=R.t;
+  P={x:0,z:7.6,y:0,seeker:true};look.yaw=0;look.pitch=-.12;
+  placeHiders(R.n);buildGrid();
+  $('me').hidden=false;$('cross').style.display='block';
+  hint('WASD: gå · mus: se rundt · klikk/F: pirk · lytt etter pling!');
+  toast('<b>Runde '+(r+1)+'</b>'+R.n+' personer har gjemt seg i salen. Finn dem!',3000);
+ }
+ tool.visible=mode==='seek';running=true;paused=false;setPads();updMe();
+}
+function placeHiders(n){const names=HIDERNAMES.slice().sort(()=>Math.random()-.5);const floorTypes=TYPEKEYS.filter(k=>!TYPES[k].table&&k!=='juletre'&&k!=='harmonium');
+ for(let i=0;i<n;i++){let ok=null;
+  for(let tries=0;tries<80&&!ok;tries++){const roll=Math.random();
+   if(roll<.4&&gaps.length){const k=Math.random()*gaps.length|0,[x,z,ry]=gaps[k];if(freeSpot(x,z,.2)){gaps.splice(k,1);ok={type:'stol',x,z,ry:ry+(Math.random()<.35?rnd(.35,.7)*(Math.random()<.5?-1:1):rnd(-.04,.04))}}}
+   else if(roll<.8){const base=pick(props.filter(p=>!p.onTable&&!p.hider&&floorTypes.includes(p.type)));const a=rnd(0,6.28),d=rnd(.5,1.4)+base.r,x=base.x+Math.cos(a)*d,z=base.z+Math.sin(a)*d;if(freeSpot(x,z,base.r))ok={type:base.type,x,z,ry:base.ry+rnd(-.5,.5)}}
+   else{const type=pick(floorTypes),x=rnd(W.x0+1,W.x1-1),z=rnd(W.z0+1,W.z1-1);if(freeSpot(x,z,TYPES[type].r))ok={type,x,z,ry:rnd(0,6.28)}}}
+  if(!ok)continue;const p=addProp(ok.type,ok.x,ok.z,ok.ry);p.hider={name:names[i],next:rnd(6,14),hop:0};G.hiders.push(p)}}
+function endRound(win){running=false;G.over=true;releaseLock();setPads(true);
+ if(mode==='hide'){if(win){const bonus=100*(G.round+1);G.score+=bonus;$('eh').textContent='Ikke funnet!';$('ep').innerHTML='Du overlevde runde '+(G.round+1)+' som '+TYPES[P.type].a+' '+TYPES[P.type].n+'. Rundebonus: '+bonus+'.'}
+  else{$('eh').textContent='Funnet!';$('ep').innerHTML=G.caughtBy}}
+ else{if(win){const bonus=Math.round(G.left*2);G.score+=bonus;$('eh').textContent='Alle funnet!';$('ep').innerHTML='Du fant alle '+G.cfg.n+'. Tidsbonus: '+bonus+'.'}
+  else{const miss=G.hiders.filter(h=>!h.found);$('eh').textContent='Tiden er ute!';$('ep').innerHTML='Du fant '+G.found+' av '+G.cfg.n+'. '+miss.map(h=>h.hider.name+' var '+TYPES[h.type].a+' '+TYPES[h.type].n).join(', ')+'.';miss.forEach(h=>{h.g.position.y+=.3})}}
+ $('sc').textContent=G.score;
+ const last=G.round>=(mode==='hide'?ROUNDS_A:ROUNDS_B).length-1,done=!win||last;
+ $('es').textContent=G.score+' poeng';
+ $('ep2').textContent=done?(win?'Du klarte alle tre rundene!':'Spillet er over.')+(window.NLM&&NLM.user()?' Poengene er lagt inn på highscore.':' Logg inn på forsiden for å komme på highscore.'):'Runde '+(G.round+2)+' er neste.';
+ $('eNext').hidden=done;$('eAgain').hidden=!done;
+ if(done&&window.__nlm)window.__nlm(mode==='hide'?'prop-hunt-gjem':'prop-hunt-let',G.score);
+ setTimeout(()=>{$('end').hidden=false},win?400:1600)}
+$('goHide').onclick=()=>startRun('hide');$('goSeek').onclick=()=>startRun('seek');
+$('eNext').onclick=()=>{G.round++;startRound()};$('eAgain').onclick=()=>startRun(mode);
+$('eMenu').onclick=$('pMenu').onclick=()=>{running=false;clearRound();$('end').hidden=$('pause').hidden=true;$('menu').hidden=false;$('top').hidden=$('me').hidden=true;hint('');$('cross').style.display='none';tool.visible=false;setPads(true);menuCam=true};
+$('pRes').onclick=()=>setPause(false);$('pHome').onclick=()=>location.href='../../';
+function setPause(v){if(!G||G.over||!running&&!paused)return;paused=v;$('pause').hidden=!v;if(v){releaseLock();setPads(true)}else setPads();last=performance.now()}
+
+// ================= Kontroller =================
+let lockPauseT=0;
+addEventListener('keydown',e=>{const c=e.code;if(c==='Escape'){if(performance.now()-lockPauseT<400)return;if(G&&!G.over&&running)setPause(!paused);return}
+ if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(c))e.preventDefault();
+ if(!keys[c]){keys[c]=true;if(running&&!paused)press(c)}});
+addEventListener('keyup',e=>{keys[e.code]=false});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
+const cv=R.domElement;let locked=false;
+document.addEventListener('pointerlockchange',()=>{const was=locked;locked=document.pointerLockElement===cv;if(was&&!locked&&running&&!paused&&!G.over){lockPauseT=performance.now();setPause(true)}});
+function releaseLock(){if(document.pointerLockElement)document.exitPointerLock()}
+let drag=null;
+cv.addEventListener('pointerdown',e=>{if(!running||paused)return;if(e.pointerType==='mouse'&&!TOUCH){if(!locked&&cv.requestPointerLock){try{const r=cv.requestPointerLock();r&&r.catch&&r.catch(()=>{})}catch(err){}}else if(locked&&mode==='seek')poke();if(!locked)drag={id:e.pointerId,x:e.clientX,y:e.clientY};return}
+ if(!drag){drag={id:e.pointerId,x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)}});
+cv.addEventListener('pointermove',e=>{if(locked){turn(e.movementX,e.movementY,.0022);return}if(drag&&e.pointerId===drag.id){turn(e.clientX-drag.x,e.clientY-drag.y,TOUCH?.006:.004);drag.x=e.clientX;drag.y=e.clientY}});
+const endDrag=e=>{if(drag&&e.pointerId===drag.id)drag=null};cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+function turn(dx,dy,k){look.yaw-=dx*k;look.pitch=clamp(look.pitch-dy*k,mode==='seek'?-1.3:-1.1,mode==='seek'?1.2:.35)}
+let padHide=null,padSeek=null;
+if(window.NLMTouch&&NLMTouch.isTouch()){const st={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD'};
+ padHide=NLMTouch.pad({stick:st,buttons:[{label:'Pling',code:'Space'},{label:'Snu',code:'KeyR'},{label:'Bli til',code:'KeyE'}]});
+ padSeek=NLMTouch.pad({stick:st,buttons:[{label:'Pirk',code:'KeyF'}]});
+ NLMTouch.pauseButton();NLMTouch.rotateHint('Snu telefonen sidelengs for å spille Bedehus Prop Hunt.')}
+function setPads(off){if(padHide)padHide.show(!off&&running&&mode==='hide');if(padSeek)padSeek.show(!off&&running&&mode==='seek')}
+setPads(true);
+function press(c){
+ if(mode==='hide'){if(c==='KeyE')morph();else if(c==='KeyR'&&P.type){P.ry+=Math.PI/4;P.moved=G.t;sMorph()}else if(c==='Space')doPling()}
+ else if(c==='KeyF'||c==='Enter')poke()}
+
+// ---------- gjem deg ----------
+let target=null;
+function findTarget(){const fx=-Math.sin(look.yaw),fz=-Math.cos(look.yaw);let best=null,bs=1e9;for(const p of props){const dx=p.x-P.x,dz=p.z-P.z,d=Math.hypot(dx,dz);if(d>2.6||d<.01)continue;const dot=(dx*fx+dz*fz)/d;if(dot<.35)continue;const s=d*(1.6-dot);if(s<bs){bs=s;best=p}}return best}
+function morph(){if(!target||G.t<P.morphCd)return;P.morphCd=G.t+.8;const T=TYPES[target.type];scene.remove(P.g);P.type=target.type;P.g=makeMesh(P.type);P.ry=target.ry;scene.add(P.g);P.moved=G.t;sMorph();toast('Du er nå '+T.a+' <b>'+T.n+'</b>',1600);updMe()}
+function playerSus(){if(!P.type)return{v:9,why:'Du er ikke forvandlet ennå'};const T=TYPES[P.type];let near=1e9,np=null;for(const p of props){if(p.type!==P.type)continue;const d=Math.hypot(p.x-P.x,p.z-P.z);if(d<near){near=d;np=p}}
+ let v,why;if(near<1.1){v=.25;why='Gjemt blant like gjenstander'}else if(near<3.2){v=.7;why='Like gjenstander i nærheten'}else{v=2.6;why='Står helt alene her'}
+ if(T.table&&!(near<1.1&&!np.onTable)){v=Math.max(v,1)*2;why='Hører hjemme på et bord, ikke på gulvet'}
+ if(P.type==='stol'&&np&&near<1.1&&angDiff(P.ry,np.ry)>.3){v+=1.2;why='Står på skrå'}
+ if(Math.abs(P.z-STAGE.z1)<.5&&P.x>STAGE.x0&&P.x<STAGE.x1){v+=1;why='Står midt på scenekanten'}
+ if(G.t-P.lastPling<8){v+=1.5;why='Du plinget nettopp'}
+ return{v,why}}
+function updMe(){if(!G)return;const me=$('me');
+ if(mode==='hide'){const s=playerSus();const lv=s.v<.5?['Lav','#2f9a62']:s.v<1.6?['Middels','#d49a1a']:['Høy','#c8202c'];
+  me.innerHTML=(P.type?'Du er '+TYPES[P.type].a+' <b>'+TYPES[P.type].n+'</b>':'Finn noe å bli til')+' · Mistanke: <span class="lvl" style="background:'+lv[1]+'">'+lv[0]+'</span><br><small>'+s.why+'</small>'}
+ else me.innerHTML='Funnet: <b>'+G.found+' av '+G.cfg.n+'</b>'}
+function doPling(){if(G.phase!=='seek'||!P.type)return;if(G.t-P.lastPling<5){toast('Vent litt før neste pling',900);return}P.lastPling=G.t;P.plings++;G.score+=30;$('sc').textContent=G.score;pling(P.x,P.y+.5,P.z);noteAt(P.x,P.y+TYPES[P.type].h+.2,P.z);
+ G.seekers.forEach(s=>{if(s.state==='out')return;const d=Math.hypot(s.x-P.x,s.z-P.z);if(d<15){s.heard={x:P.x+rnd(-1.5,1.5),z:P.z+rnd(-1.5,1.5),until:G.t+10};if(!s.alert){s.target=null;s.path=[];s.state='walk';s.wait=0}if(Math.random()<.6)say(s,pick(['Hørte du det?','Hva var det for en lyd?','Noen plinget der borte.']))}})}
+function caught(s){if(G.over)return;sBad();const S=s.S;say(s,pick(S.caught),4000);G.caughtBy=S.n+' fant deg etter '+Math.floor(P.survived)+' sekunder. «'+pick(S.caught)+'»';P.g.position.y+=.4;endRound(false)}
+function seekerPick(s){const now=G.t;const heard=s.heard&&s.heard.until>now?s.heard:null;const ox=heard?heard.x:s.x,oz=heard?heard.z:s.z,rad=heard?3.5:7;const c=[];let tw=0;
+ for(const p of props){if(p.checked>now)continue;const d=Math.hypot(p.x-ox,p.z-oz);if(d<rad){const w=1/(1+d*d*.25);c.push([p,w]);tw+=w}}
+ if(P.type&&P.checked<=now){const d=Math.hypot(P.x-ox,P.z-oz);if(d<rad){const w=playerSus().v*s.S.eye*(heard?2:1)*(G.left<25?1.5:1)/(1+d*d*.25);c.push([P,w]);tw+=w}}
+ if(!c.length||Math.random()<.08&&!heard)return null;let r=Math.random()*tw;for(const[p,w]of c){if((r-=w)<=0)return p}return c[c.length-1][0]}
+function seekerGo(s,x,z){const path=findPath(s.x,s.z,x,z);s.path=path||[];return!!path}
+function seekerUpdate(s,dt){const S=s.S;
+ if(s.state==='out')return;
+ if(s.state==='enter'){s.wait-=dt;if(s.wait<=0){s.state='walk';s.g.visible=true;s.bub.style.display=''}return}
+ // ser bevegelse?
+ if(P.type&&G.t-P.moved<.5&&!s.alert){const dx=P.x-s.x,dz=P.z-s.z,d=Math.hypot(dx,dz);const fx=Math.sin(s.ry),fz=Math.cos(s.ry);const range=(3.5+9*Math.min(1,TYPES[P.type].h))*S.eye;
+  if(d<range&&(dx*fx+dz*fz)/d>.4){s.alert={x:P.x,z:P.z};s.target=null;s.state='walk';seekerGo(s,P.x,P.z);sAlert();say(s,pick(['Hæ? Beveget '+TYPES[P.type].n+'n seg?','Den '+TYPES[P.type].n+'n rørte på seg!','Vent litt …']),2200)}}
+ if(s.state==='poke'){s.wait-=dt;const arm=s.g.userData.arm;arm.rotation.x=-Math.sin(clamp(1-s.wait/.8,0,1)*Math.PI)*1.3;
+  if(!s.hit&&s.wait<.4){s.hit=true;sPoke();const t=s.target;
+   if(t===P){if(Math.hypot(P.x-s.x,P.z-s.z)<1.2+TYPES[P.type].r+.4){caught(s);return}else{P.checked=G.t+8;say(s,'Hm? Var det ikke noe her?')}}
+   else if(t){t.checked=G.t+30;t.shake=.4;say(s,pick(TYPES[t.type].l))}}
+  if(s.wait<=0){s.state='walk';s.target=null;s.alert=null;s.wait=S.wait*rnd(.6,1.4);arm.rotation.x=0}return}
+ if(s.wait>0){s.wait-=dt;return}
+ if(!s.path.length){
+  if(s.alert){// framme der den så noe
+   const a=s.alert;if(P.type&&Math.hypot(P.x-a.x,P.z-a.z)<1.3){s.target=P}else{let b=null,bd=2;for(const p of props){const d=Math.hypot(p.x-a.x,p.z-a.z);if(d<bd){bd=d;b=p}}s.target=b;if(!b){s.alert=null;return}}
+   s.alert=null;return startPoke(s)}
+  if(s.target){const t=s.target,tx=t===P?P.x:t.x,tz=t===P?P.z:t.z;if(Math.hypot(tx-s.x,tz-s.z)<1.3+(t===P?TYPES[P.type].r:t.r)+.5)return startPoke(s);s.target=null;return}
+  const t=seekerPick(s);if(t){const tx=t===P?P.x:t.x,tz=t===P?P.z:t.z;if(seekerGo(s,tx,tz)){s.target=t;if(Math.random()<.12)say(s,pick(S.lines))}else s.wait=.3}
+  else{for(let k=0;k<10;k++){const x=rnd(-9.5,9.5),z=rnd(-8,8);if(seekerGo(s,x,z))break}s.heard=null}
+  return}
+ // gå
+ const [wx,wz]=s.path[0];const dx=wx-s.x,dz=wz-s.z,d=Math.hypot(dx,dz),sp=S.speed*(s.alert?1.35:1)*(G.left<25?1.15:1);
+ if(d<.12){s.path.shift();return}
+ const st=Math.min(d,sp*dt);s.x+=dx/d*st;s.z+=dz/d*st;const want=Math.atan2(dx,dz);let da=want-s.ry;da=Math.atan2(Math.sin(da),Math.cos(da));s.ry+=da*Math.min(1,dt*8);s.bob+=dt*sp*6;
+ if(P.type&&Math.hypot(P.x-s.x,P.z-s.z)<.3+TYPES[P.type].r){say(s,'Au! Hva var det jeg gikk inn i?');s.target=P;s.path=[];startPoke(s)}}
+function startPoke(s){const t=s.target;const tx=t===P?P.x:t.x,tz=t===P?P.z:t.z;s.ry=Math.atan2(tx-s.x,tz-s.z);s.state='poke';s.wait=.8;s.hit=false}
+
+// ---------- let ----------
+const tool=new THREE.Group();{const m=new THREE.Mesh(merge([cyl(.012,.014,1.1,'#c9a06a',0,0,0,Math.PI/2),cyl(.02,.02,.06,'#222',0,0,-.56,Math.PI/2),cyl(.09,.06,.1,'#7a1424',0,-.04,.62,0),tor(.09,.01,BRASS,0,.01,.62,Math.PI/2)]),MAT);tool.add(m)}
+tool.position.set(.3,-.32,-.6);tool.rotation.set(.1,Math.PI+.12,0);tool.visible=false;cam.add(tool);let pokeT=0;
+const ray=new THREE.Raycaster();
+function poke(){if(!running||paused||mode!=='seek'||pokeT>0)return;pokeT=.35;ray.setFromCamera({x:0,y:0},cam);ray.far=3.6;
+ const hits=ray.intersectObjects([propRoot,...rayBlock],true);const h=hits[0];sPoke();
+ if(!h||!h.object.userData.prop)return;const p=h.object.userData.prop;if(p.found)return;
+ if(p.hider){p.found=true;G.found++;G.score+=100;$('sc').textContent=G.score;sFound();toast('<b>Du fant '+p.hider.name+'!</b>'+p.hider.name+' var '+TYPES[p.type].a+' '+TYPES[p.type].n+'. +100',2000);p.reveal=1;
+  const f=playerFig();f.position.set(p.x,p.y,p.z);f.rotation.y=Math.atan2(P.x-p.x,P.z-p.z);scene.add(f);p.fig=f;updMe();if(G.found>=G.cfg.n)setTimeout(()=>{if(!G.over)endRound(true)},900)}
+ else{p.shake=.4;sBad();G.left=Math.max(0,G.left-3);G.score=Math.max(0,G.score-10);$('sc').textContent=G.score;toast('Bare '+TYPES[p.type].a+' '+TYPES[p.type].n+'. −3 sek',1100)}}
+
+// ================= Løkka =================
+let last=performance.now(),menuCam=true,menuT=0;
+function loop(now){requestAnimationFrame(loop);let dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!running||paused){if(menuCam&&!running){menuT+=dt*.08;cam.position.set(Math.sin(menuT)*7,3.2,4+Math.cos(menuT)*3);cam.lookAt(0,1,-4)}R.render(scene,cam);return}
+ menuCam=false;G.t+=dt;G.left-=dt;
+ // bevegelse
+ let mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),mz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);
+ if(mode==='hide'&&!G.over){
+  const sp=P.type?2.4:3.4;if(mx||mz){const l=Math.hypot(mx,mz);mx/=l;mz/=l;const c=Math.cos(look.yaw),s=Math.sin(look.yaw);const vx=mx*c+mz*s,vz=-mx*s+mz*c;const o={x:P.x+vx*sp*dt,z:P.z+vz*sp*dt};collide(o,P.type?TYPES[P.type].r*.85:.25);if(Math.hypot(o.x-P.x,o.z-P.z)>.002)P.moved=G.t;P.x=o.x;P.z=o.z;if(!P.type)P.ry=Math.atan2(vx,vz)}
+  P.y+=(groundY(P.x,P.z)-P.y)*Math.min(1,dt*12);P.g.position.set(P.x,P.y,P.z);P.g.rotation.y=P.ry;
+  // fase
+  if(G.phase==='hide'&&G.left<=0){G.phase='seek';G.left=G.cfg.seek;doors.forEach((d,i)=>d.userData.open=1);sDoor();
+   if(!P.type){let b=null,bd=1e9;for(const p of props){if(p.onTable)continue;const d=Math.hypot(p.x-P.x,p.z-P.z);if(d<bd){bd=d;b=p}}target=b;P.morphCd=0;morph();toast('I siste liten ble du '+TYPES[P.type].a+' '+TYPES[P.type].n+'!',2200)}
+   else toast('<b>Klar eller ikke, her kommer vi!</b>',2000);
+   G.seekers.forEach((s,i)=>{s.state='enter';s.wait=.4+i*1.2})}
+  if(G.phase==='seek'){P.survived+=dt;G.acc=(G.acc||0)+dt;if(G.acc>=1){G.acc-=1;G.score+=1;$('sc').textContent=G.score}
+   G.seekers.forEach(s=>{seekerUpdate(s,dt);s.g.position.set(s.x,groundY(s.x,s.z)+Math.abs(Math.sin(s.bob))*.04,s.z);s.g.rotation.y=s.ry});
+   if(!G.over&&G.left<=0)endRound(true)}
+  doors.forEach((d,i)=>{const want=d.userData.open?(i?-1.4:1.4):0;d.rotation.y+=(want-d.rotation.y)*Math.min(1,dt*3)});
+  // mål for forvandling
+  target=G.over?null:findTarget();const tag=$('tag');if(target&&target.type!==P.type||target&&!P.type){const sc=toScreen(target.x,target.y+TYPES[target.type].h+.25,target.z);if(sc){tag.style.display='block';tag.style.left=sc[0]+'px';tag.style.top=sc[1]+'px';tag.textContent=(TOUCH?'Bli til ':'E: bli til ')+TYPES[target.type].n}else tag.style.display='none'}else tag.style.display='none';
+  // kamera bak spilleren
+  const h=P.type?Math.max(.6,TYPES[P.type].h*.8):.9,dist=P.type?Math.max(2.6,TYPES[P.type].h*2.4):3;const tx=P.x,ty=P.y+h,tz=P.z;let cx=tx+Math.sin(look.yaw)*Math.cos(look.pitch)*dist,cy=ty-Math.sin(look.pitch)*dist,cz=tz+Math.cos(look.yaw)*Math.cos(look.pitch)*dist;
+  cam.position.set(clamp(cx,W.x0+.2,W.x1-.2),clamp(cy,.25,W.h-.2),clamp(cz,W.z0+.2,W.z1-.2));cam.lookAt(tx,ty,tz);
+  if((G.tick=(G.tick||0)+1)%10===0)updMe();
+ }else if(mode==='seek'&&!G.over){
+  if(mx||mz){const l=Math.hypot(mx,mz);mx/=l;mz/=l;const c=Math.cos(look.yaw),s=Math.sin(look.yaw);const o={x:P.x+(mx*c+mz*s)*3.4*dt,z:P.z+(-mx*s+mz*c)*3.4*dt};collide(o,.28);P.x=o.x;P.z=o.z}
+  P.y+=(groundY(P.x,P.z)-P.y)*Math.min(1,dt*12);
+  cam.position.set(P.x,P.y+1.55,P.z);cam.rotation.set(0,0,0);cam.rotation.order='YXZ';cam.rotation.y=look.yaw;cam.rotation.x=look.pitch;
+  // gjemte plinger
+  G.hiders.forEach(h=>{if(h.found)return;const H=h.hider;H.next-=dt;if(H.next<=0){H.next=G.left<30?rnd(7,11):rnd(12,20);pling(h.x,h.y+.4,h.z);noteAt(h.x,h.y+TYPES[h.type].h+.1,h.z);H.hop=.35}
+   if(H.hop>0){H.hop-=dt;h.g.position.y=h.y+Math.sin((.35-H.hop)/.35*Math.PI)*.12}});
+  if(G.left<=0){G.left=0;endRound(false)}
+ }
+ if(pokeT>0){pokeT-=dt;tool.position.z=-.6-Math.sin(clamp(1-pokeT/.35,0,1)*Math.PI)*.45}
+ // ristende og avslørte gjenstander
+ for(const p of props){if(p.shake>0){p.shake-=dt;p.g.rotation.z=Math.sin(p.shake*40)*.08*p.shake/.4;if(p.shake<=0)p.g.rotation.z=0}
+  if(p.reveal>0){p.reveal-=dt*1.5;const k=Math.max(0,p.reveal);p.g.scale.setScalar(k);p.g.rotation.y+=dt*10;if(p.fig)p.fig.position.y=p.y+(1-k)*.2;if(k<=0){propRoot.remove(p.g);p.reveal=0}}}
+ // bobler
+ if(G&&G.seekers)G.seekers.forEach(s=>{if(!s.g.visible)return;const sc=toScreen(s.x,groundY(s.x,s.z)+1.8,s.z);if(sc){s.bub.style.display='';s.bub.style.left=sc[0]+'px';s.bub.style.top=sc[1]+'px'}else s.bub.style.display='none'});
+ $('phL').textContent=mode==='hide'?(G.phase==='hide'?'Gjem deg':'De leter'):'Tid igjen';$('phT').textContent=fmt(G.left);
+ updListener();R.render(scene,cam)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!paused)setPause(true)});
+buildProps();fit();requestAnimationFrame(loop);
+if(document.fonts)Promise.all([document.fonts.load('900 40px "Big Shoulders Display"'),document.fonts.load('700 20px "Work Sans"')]).then(()=>allTex.forEach(f=>f())).catch(()=>{});
+}
+</script>
+<script>
+/* Highscore: sendes til NLM bare for innloggede. */
+window.__nlm=function(game,score){try{if(window.NLM&&NLM.user()&&score>0)NLM.submitScore(game,score).catch(()=>{})}catch(e){}};
+</script>
+</body>
+</html>
