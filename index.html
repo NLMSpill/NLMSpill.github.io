@@ -131,17 +131,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <footer class="band"><div class="wrap"><span>NLM · bare fiktive poeng · <a href="personvern/">Personvern</a></span><span><a id="adm" href="admin/" hidden style="margin-right:14px">Statistikk og brukere (jury)</a> <a href="scoreboard/">Alle highscore-lister</a></span></div><div class="wrap disc">NLM spill er et uoffisielt hobbyprosjekt. Siden er ikke laget av, drevet av eller tilknyttet Norsk Luthersk Misjonssamband (NLM).</div></footer>
 <script src="nlm/config.js"></script>
 <script src="nlm/nlm.js?v=20261217pop"></script>
-<script src="nlm/spill.js?v=20261217haydom"></script>
+<script src="nlm/spill.js?v=20261217ny"></script>
 <script>
 {
 const G=NLM_SPILL.plakater,NAMES=NLM_SPILL.resultater;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-/* Plakatene sorteres etter hvor mange som har spilt spillet de siste 30 dagene (mest spilt først).
+/* Plakatene sorteres etter hvor mange som har spilt spillet de siste 30 dagene (mest spilt først). Helt nye spill står på femteplass.
    Spill med like mange (eller ingen tall ennå) beholder rekkefølgen fra nlm/spill.js. */
 const ser=document.getElementById('ser'),key=g=>g.h.split('?')[0];
 let shown=false;
 function plakater(pop){
   const order=G.map((g,i)=>({g,i,v:pop[key(g)]||0})).sort((a,b)=>b.v-a.v||a.i-b.i).map(x=>x.g);
+  // helt nye spill (ny: dato de siste 2 dagene) settes på femteplass, nyeste først, hvis de ikke alt ligger høyere
+  const now=Date.now(),nye=order.filter((g,i)=>i>=4&&g.ny&&now-new Date(g.ny+'T00:00:00')<2*864e5).sort((a,b)=>b.ny.localeCompare(a.ny));
+  for(const g of nye)order.splice(order.indexOf(g),1);
+  order.splice(4,0,...nye);
   ser.innerHTML=order.map(g=>`<a class="pl" href="${g.h}" style="--c:${g.c}"><svg viewBox="0 0 300 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${g.s}</svg><div><small>${g.t}</small><h3${g.n.split(' ').some(w=>w.length>13)?' class="lang"':''}>${g.n}</h3><p>${g.p}</p></div></a>`).join('');
   shown=true;
 }
