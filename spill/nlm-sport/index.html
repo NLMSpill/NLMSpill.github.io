@@ -9,13 +9,13 @@
 <meta property="og:locale" content="nb_NO">
 <meta property="og:site_name" content="NLM spill">
 <meta property="og:title" content="NLM Sport">
-<meta property="og:description" content="NLM Sport: tolv sportsgrener med kjente folk fra Misjonssambandet. Bowling, skihopp, volleyball, baseball, dart og mer. Spill mot datamaskinen eller en venn.">
+<meta property="og:description" content="NLM Sport: tolv sportsgrener med kjente folk fra Misjonssambandet. Bowling, skihopp, volleyball, baseball, dart og mer. Spill mot datamaskinen, en venn ved siden av deg eller online.">
 <meta property="og:url" content="https://nlmspill.no/spill/nlm-sport/">
 <meta property="og:image" content="https://nlmspill.no/nlm/deling.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="NLM Sport: tolv sportsgrener med kjente folk fra Misjonssambandet. Bowling, skihopp, volleyball, baseball, dart og mer. Spill mot datamaskinen eller en venn.">
+<meta name="description" content="NLM Sport: tolv sportsgrener med kjente folk fra Misjonssambandet. Bowling, skihopp, volleyball, baseball, dart og mer. Spill mot datamaskinen, en venn ved siden av deg eller online.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>NLM Sport</title>
 <style>
@@ -35,6 +35,19 @@ body.touch.inplay #touch{display:block}
 #tP{right:max(3vw,env(safe-area-inset-right));top:2vh;width:44px;height:36px;border-radius:9px;font-size:15px}
 #rot{display:none;position:fixed;inset:0;background:#0b0b14;color:#ffd84a;font:bold 22px system-ui,sans-serif;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:9}
 @media (orientation:portrait){body.touch #rot{display:flex}}
+#netbox{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:50;background:rgba(6,8,20,.55);font-family:system-ui,sans-serif}
+#netbox[hidden]{display:none}
+#netbox .nbx{background:#141a30;color:#fff;border:2px solid #ffd84a;border-radius:16px;padding:22px 26px;max-width:min(92vw,420px);text-align:center;box-shadow:0 10px 40px #000a}
+#netbox h2{margin:0 0 8px;color:#ffd84a;font:900 26px/1.1 "Arial Black",system-ui,sans-serif}
+#netbox p{margin:8px 0;line-height:1.4}
+#netbox .nb{font:700 16px system-ui,sans-serif;background:#fe074a;color:#fff;border:0;border-radius:10px;padding:10px 18px;margin:6px;cursor:pointer}
+#netbox .nb.big{font-size:19px;padding:13px 26px}
+#netbox .nb.ghost{background:transparent;border:1px solid #fff6;font-weight:600}
+#netbox .or{opacity:.7;margin:10px 0 4px;font-size:14px}
+#netbox input{font:900 24px "Arial Black",system-ui,sans-serif;width:120px;text-align:center;letter-spacing:6px;text-transform:uppercase;border-radius:10px;border:2px solid #ffd84a;padding:6px;background:#0a0c14;color:#ffd84a;-webkit-user-select:text;user-select:text}
+#netbox .code{font:900 52px/1 "Arial Black",system-ui,sans-serif;letter-spacing:10px;color:#ffd84a;margin:10px 0;-webkit-user-select:text;user-select:text}
+#netbox .err{color:#ff8a8a}
+#netbox .wait{opacity:.85}
 </style>
 </head>
 <body>
@@ -55,6 +68,7 @@ let RES=1;
 function fit(){const s=Math.min(innerWidth/W,innerHeight/H);cv.style.width=(W*s)+'px';cv.style.height=(H*s)+'px';RES=Math.max(1,Math.min(2.5,s*(window.devicePixelRatio||1)));const w=Math.round(W*RES),h=Math.round(H*RES);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}}
 addEventListener('resize',fit);fit();cv.focus();
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const _MR=Math.random.bind(Math);
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const lerp=(a,b,t)=>a+(b-a)*t;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -73,7 +87,7 @@ function logo(k,x,y,w,alpha,col){const i=col?tinted(k,col):IMG[k];if(!i||!(i.wid
 let AC=null,soundOn=true,musicOn=true;
 function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
 function tone(f,d,type,v,slide,delay){if(!soundOn)return;const a=ac();if(!a)return;const t0=a.currentTime+(delay||0);const o=a.createOscillator(),g=a.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t0);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),t0+d);g.gain.setValueAtTime(v||0.06,t0);g.gain.exponentialRampToValueAtTime(0.0001,t0+d);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+d+0.02);}
-function noise(d,v,freq,type){if(!soundOn)return;const a=ac();if(!a)return;const n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource();s.buffer=b;const fl=a.createBiquadFilter();fl.type=type||'bandpass';fl.frequency.value=freq||1000;const g=a.createGain();g.gain.value=v||0.2;s.connect(fl);fl.connect(g);g.connect(a.destination);s.start();}
+function noise(d,v,freq,type){if(!soundOn)return;const a=ac();if(!a)return;const n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(_MR()*2-1)*(1-i/n);const s=a.createBufferSource();s.buffer=b;const fl=a.createBiquadFilter();fl.type=type||'bandpass';fl.frequency.value=freq||1000;const g=a.createGain();g.gain.value=v||0.2;s.connect(fl);fl.connect(g);g.connect(a.destination);s.start();}
 const SFX={
  menu(){tone(660,0.05,'square',0.04);},
  ok(){tone(523,0.08,'square',0.05);tone(784,0.14,'square',0.05,0,0.07);},
@@ -99,7 +113,7 @@ const SFX={
 // ================== MUSIKK (egenkomponert med Web Audio) ==================
 const MUS={track:null,step:0,next:0,gain:null,noise:null};
 function musInit(){const a=ac();if(!a)return null;if(!MUS.gain){MUS.gain=a.createGain();MUS.gain.gain.value=0.5;const comp=a.createDynamicsCompressor();MUS.gain.connect(comp);comp.connect(a.destination);
- const n=a.sampleRate*0.5,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;MUS.noise=b;}return a;}
+ const n=a.sampleRate*0.5,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=_MR()*2-1;MUS.noise=b;}return a;}
 const mf=n=>440*Math.pow(2,n/12);
 function mNote(a,t,n,dur,type,vol,det){const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(mf(n),t);if(det)o.detune.value=det;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+0.008);g.gain.setValueAtTime(vol,t+dur*0.6);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(MUS.gain);o.start(t);o.stop(t+dur+0.02);}
 function mKick(a,t,v){const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(45,t+0.12);g.gain.setValueAtTime(v||0.8,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.18);o.connect(g);g.connect(MUS.gain);o.start(t);o.stop(t+0.2);}
@@ -144,9 +158,9 @@ addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
 const KM=[{l:['KeyA'],r:['KeyD'],u:['KeyW'],d:['KeyS'],a:['KeyF','Space','KeyE','KeyG']},
           {l:['ArrowLeft'],r:['ArrowRight'],u:['ArrowUp'],d:['ArrowDown'],a:['Enter','KeyL','KeyK','Comma','Period','Numpad0','ShiftRight','Minus']}];
 const anyK=(arr,o)=>arr.some(k=>o[k]);
-function humans(){return G.pl.filter(p=>!p.cpu).length;}
+function humans(){if(typeof NET!=='undefined'&&NET.on)return 1;return G.pl.filter(p=>!p.cpu).length;}
 // input for player i (in 1-player mode the human can use all keys)
-function inp(i){const maps=humans()===2?[KM[i]]:KM;const r={};
+function inp(i){if(typeof NET!=='undefined'&&NET.play)return netInp(i);const maps=humans()===2?[KM[i]]:KM;const r={};
  for(const k of['l','r','u','d','a']){r[k]=maps.some(m=>anyK(m[k],keys));r['p'+k]=maps.some(m=>anyK(m[k],pressed));}return r;}
 const P=(...c)=>c.some(k=>pressed[k]);
 const CONFIRM=['Enter','Space','KeyF','KeyE','KeyL'],BACK=['Escape','Backspace'];
@@ -1540,6 +1554,7 @@ function drwTitle(){
 function menuItems(){return[
  {label:'🏆  Sportsfest – alle '+SPORTS.length+' grener',fn:()=>{G.mode='fest';startSelect();}},
  {label:'🎯  Velg én gren',fn:()=>{G.mode='one';startSelect();}},
+ ...(netAvail()?[{label:'🌐  Spill online mot en venn',fn:()=>{netHome();}}]:[]),
  {label:'Spillere:  ◀ '+(G.np===1?'1 (mot CPU)':'2 (samme tastatur)')+' ▶',fn:()=>{G.np=3-G.np;},side:()=>{G.np=3-G.np;}},
  {label:'Vanskelighetsgrad:  ◀ '+DIFFS[G.diff]+' ▶',fn:()=>{G.diff=(G.diff+1)%3;},side:d=>{G.diff=(G.diff+3+d)%3;}},
  {label:'Lyd: '+(soundOn?'PÅ':'AV')+'     Musikk: '+(musicOn?'PÅ':'AV'),fn:()=>{if(soundOn&&musicOn)musicOn=false;else if(soundOn){soundOn=false;}else{soundOn=true;musicOn=true;}}},
@@ -1548,7 +1563,7 @@ function updMenu(){if(G.showHelp){if(P(...CONFIRM,...BACK)){G.showHelp=false;SFX
 function drwMenu(){
  bg('#1a0a20','#3a0a18');rays(480,-100,'rgba(255,216,74,0.03)');
  logo('nyfull',480,48,200,1,'#ffffff');txt('NLM SPORT',480,98,40,'#ffd84a');
- listDraw(menuItems(),250,134,460,46,10,19);
+ listDraw(menuItems(),250,128,460,42,8,18);
  ptxt(IS_TOUCH?'Trykk på et valg':'▲ ▼ velg · ◀ ▶ endre · ENTER bekreft · ESC tilbake',480,522,13,'#99a');
  logo('gammel',70,460,60,0.5,'#ffffff');
  if(G.showHelp){HITS=[];panel(60,40,840,460,'rgba(6,8,20,0.96)','#ffd84a');txt('SLIK SPILLER DU',480,78,30,'#ffd84a');
@@ -1608,7 +1623,7 @@ function drwPick(){bg('#0e2030','#1a3020');txt('VELG GREN',480,44,34,'#ffd84a');
  ptxt(IS_TOUCH?'Trykk på en gren':'Piltaster + ENTER · ESC: bytt utøvere',480,528,13,'#99a');}
 // ---------- intro ----------
 function startIntro(S){G.sport=S;setScene('intro');}
-function updIntro(){if(G.t>20&&P(...CONFIRM)){SFX.ok();startPlay();}if(P(...BACK)){SFX.back();if(G.mode==='fest')setScene('menu');else setScene('pick');}}
+function updIntro(){if(NET.on){if(G.t>=150)netStartPlay();return;}if(G.t>20&&P(...CONFIRM)){SFX.ok();startPlay();}if(P(...BACK)){SFX.back();if(G.mode==='fest')setScene('menu');else setScene('pick');}}
 function drwIntro(){const S=G.sport;bg('#14102a','#2a0e1a');rays(480,120,'rgba(254,7,74,0.05)');
  if(G.mode==='fest')ptxt('SPORTSFEST · GREN '+(G.festIdx+1)+' AV '+SPORTS.length,480,30,14,'#c9b08a','center','bold');
  ctx.fillStyle='#000';ctx.font='60px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(S.icon,480,82);
@@ -1617,25 +1632,28 @@ function drwIntro(){const S=G.sport;bg('#14102a','#2a0e1a');rays(480,120,'rgba(2
  for(let i=0;i<2;i++){const ch=chOf(i);ctx.save();ctx.translate(i?850:110,450);ctx.scale((i?-1:1)*1.3,1.3);drawFig(ctx,ch,{st:'idle',walk:0,t:G.t+i*20,smile:true});ctx.restore();txt(ch.name,i?850:110,478,14,PCOL[i]);ptxt(G.pl[i].cpu?'CPU · '+DIFFS[G.diff]:'Spiller '+(i+1),i?850:110,498,12,'#ccd','center');}
  txt('VS',480,450,40,'#fff');
  if(G.mode==='fest'&&G.festIdx>0)ptxt('Stillingen: '+G.festPts[0]+' – '+G.festPts[1],480,492,15,'#ffd84a','center','bold');
+ if(NET.on){txt('Starter om '+Math.max(1,Math.ceil((150-G.t)/60))+' …',480,522,20,'#ffd84a','center',false);return;}
  if(G.t%60<42)txt(IS_TOUCH?'Trykk for å starte':'ENTER / MELLOMROM: start',480,522,18,'#fff','center',false);
  hit(0,0,W,H,()=>{if(G.t>20){SFX.ok();startPlay();}});}
 // ---------- spill ----------
 function startPlay(){G.parts=[];G.banner=null;G.paused=false;setScene('play');G.sport.init();}
 function updPlay(){
+ if(NET.on){if(NET.play)updNetPlay();return;}
  if(G.paused){const it=pauseItems();listNav(it);if(P(...BACK)&&G.t>2){G.paused=false;}return;}
  if(P('Escape','KeyP')){G.paused=true;G.menuIdx=0;return;}
  G.sport.update();
  if(G.sport.done)finishSport();}
 function pauseItems(){return[{label:'Fortsett',fn:()=>{G.paused=false;}},{label:'Start grenen på nytt',fn:()=>{startPlay();}},{label:'Avslutt til menyen',fn:()=>{setScene('menu');}}];}
 function drwPlay(){G.sport.draw();drawParts();drawBanner();
- if(G.paused){HITS=[];ctx.fillStyle='rgba(0,0,0,0.7)';ctx.fillRect(0,0,W,H);txt('PAUSE',480,150,60,'#ffd84a');listDraw(pauseItems(),330,210,300,50,14,20);}}
+ if(NET.on&&(NET.wait||(NET.play&&G.sport.done)))txt(NET.wait?'Venter på vennen din …':'',480,270,30,'#fff');
+ if(G.paused){HITS=[];ctx.fillStyle='rgba(0,0,0,0.7)';ctx.fillRect(0,0,W,H);txt(NET.on?'MENY':'PAUSE',480,150,60,'#ffd84a');if(NET.on)ptxt('Spillet går videre for vennen din.',480,190,15,'#fff','center');listDraw(NET.on?netPauseItems():pauseItems(),330,210,300,50,14,20);}}
 // ---------- resultat for en gren ----------
 function finishSport(){const S=G.sport,a=S.score[0],b=S.score[1];let w=a===b?-1:(S.lower?(a<b?0:1):(a>b?0:1));G.result={w,sc:[a,b]};
  if(G.mode==='fest'){if(w<0){G.festPts[0]++;G.festPts[1]++;}else G.festPts[w]+=3;G.festLog.push({S,w,sc:[a,b]});}
  setScene('sres');MUS.track=null;musicTrack('win');if(w>=0)confetti(w?700:260,200,70);}
-function sresItems(){if(G.mode==='fest'){const last=G.festIdx>=SPORTS.length-1;return[{label:last?'Se sluttresultatet':'Neste gren ▶',fn:()=>{if(last){setScene('festend');if(!G.pl[0].cpu&&G.pl[1].cpu&&window.__nlm)window.__nlm('nlm-sport',G.festPts[0]);}else{G.festIdx++;startIntro(SPORTS[G.festIdx]);}}},{label:'Avslutt sportsfesten',fn:()=>setScene('menu')}];}
+function sresItems(){if(NET.on)return netSresItems();if(G.mode==='fest'){const last=G.festIdx>=SPORTS.length-1;return[{label:last?'Se sluttresultatet':'Neste gren ▶',fn:()=>{if(last){setScene('festend');if(!G.pl[0].cpu&&G.pl[1].cpu&&window.__nlm)window.__nlm('nlm-sport',G.festPts[0]);}else{G.festIdx++;startIntro(SPORTS[G.festIdx]);}}},{label:'Avslutt sportsfesten',fn:()=>setScene('menu')}];}
  return[{label:'Spill igjen',fn:()=>startIntro(G.sport)},{label:'Velg en annen gren',fn:()=>setScene('pick')},{label:'Hovedmeny',fn:()=>setScene('menu')}];}
-function updSres(){if(G.t<30)return;listNav(sresItems());}
+function updSres(){if(G.t<30)return;const it=sresItems();if(it.length)listNav(it);}
 function drwSres(){const S=G.sport,r=G.result;bg('#101a30','#2a1030');rays(r.w<0?480:r.w?720:240,300,'rgba(255,216,74,0.05)');
  ctx.fillStyle='#000';ctx.font='40px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(S.icon,480,40);txt(S.name.toUpperCase(),480,84,30,'#ffd84a');
  for(let i=0;i<2;i++){const ch=chOf(i),x=i?720:240,won=r.w===i;ctx.save();ctx.translate(x,392);ctx.scale((i?-1:1)*1.2,1.2);drawFig(ctx,ch,{st:won?'win':r.w<0?'idle':'sad',walk:0,t:G.t,smile:won});ctx.restore();
@@ -1643,7 +1661,8 @@ function drwSres(){const S=G.sport,r=G.result;bg('#101a30','#2a1030');rays(r.w<0
  if(r.w<0)txt('UAVGJORT!',480,140,40,'#fff');
  else{const ch=chOf(r.w);panel(330,180,300,110,'rgba(255,255,255,0.08)');wrap('«'+ch.quote+'»',480,210,270,15,'#fff');}
  if(G.mode==='fest')ptxt('Sportsfest-stilling: '+G.festPts[0]+' – '+G.festPts[1],480,310,16,'#ffd84a','center','bold');
- if(G.t>=30)listDraw(sresItems(),360,340,240,42,8,17);}
+ if(G.t>=30)listDraw(sresItems(),360,340,240,42,8,17);
+ if(NET.on&&NET.me!==0)ptxt('Verten velger hva dere gjør nå …',480,360,16,'#fff','center','bold');}
 // ---------- slutten på sportsfesten ----------
 function festItems(){return[{label:'Ny sportsfest',fn:()=>{G.mode='fest';startSelect();}},{label:'Hovedmeny',fn:()=>setScene('menu')}];}
 function updFest(){if(G.t<40)return;listNav(festItems());}
@@ -1669,7 +1688,7 @@ function vset(code,v){if(v&&!keys[code])pressed[code]=true;keys[code]=v;}
   b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.classList.add('on');try{b.setPointerCapture(e.pointerId);}catch(_){}ac();vset(k,true);});
   b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);}
  document.addEventListener('contextmenu',e=>e.preventDefault());
- const stop=e=>{if(e.cancelable)e.preventDefault();};
+ const stop=e=>{if(e.target&&e.target.closest&&e.target.closest('#netbox'))return;if(e.cancelable)e.preventDefault();};
  for(const ev of['touchstart','touchmove','touchend','touchcancel'])document.addEventListener(ev,stop,{passive:false});
  for(const ev of['gesturestart','gesturechange','gestureend','dblclick','selectstart'])document.addEventListener(ev,stop,{passive:false});
 })();
@@ -1680,7 +1699,7 @@ cv.addEventListener('pointerdown',e=>{ac();cv.focus();const r=cv.getBoundingClie
 addEventListener('pointerup',()=>{if(canvasHold){vset('Space',false);canvasHold=false;}});
 
 // ================== HOVEDLØKKE ==================
-const SCENES={title:[updTitle,drwTitle],menu:[updMenu,drwMenu],select:[updSelect,drwSelect],pick:[updPick,drwPick],intro:[updIntro,drwIntro],play:[updPlay,drwPlay],sres:[updSres,drwSres],festend:[updFest,drwFest]};
+const SCENES={online:[updOnline,drwOnline],nsel:[updNSel,drwNSel],npick:[updNPick,drwNPick],title:[updTitle,drwTitle],menu:[updMenu,drwMenu],select:[updSelect,drwSelect],pick:[updPick,drwPick],intro:[updIntro,drwIntro],play:[updPlay,drwPlay],sres:[updSres,drwSres],festend:[updFest,drwFest]};
 function step(){G.t++;
  const sc=G.scene;SCENES[sc][0]();
  if(P('KeyM'))musicOn=!musicOn;
@@ -1694,10 +1713,164 @@ let last=performance.now(),acc=0;
 function loop(now){acc+=Math.min(100,now-last);last=now;let n=0;while(acc>=1000/60&&n<4){step();acc-=1000/60;n++;}if(acc>1000/60)acc=0;draw();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 window.__G=G;window.__step=step;window.__draw=draw;window.__SPORTS=SPORTS;
+
+// ================== ONLINE MOT EN VENN ==================
+// Den ene lager et rom og deler koden, den andre blir med. Begge maskinene regner ut grenen likt:
+// samme startfrø for tilfeldighetene og samme knappetrykk. Vi sender bare ENDRINGER i knappene,
+// merket med bildenummer, samlet i små pakker, pluss livstegn. Kommer motstanderens trykk litt sent,
+// spoles grenen tilbake og regnes ut på nytt («rollback»), så det føles raskt på begge sider.
+const NET_D=2,NET_SN=256,NET_STALL=150,NET_ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ';
+const MR=Math.random.bind(Math);
+const NET={on:false};
+function netAvail(){return !!(window.NLMRealtime||/[?&]lokal/.test(location.search));}
+function netCode(){let s='';for(let i=0;i<4;i++)s+=NET_ALPH[Math.floor(MR()*NET_ALPH.length)];return s;}
+function netLink(code){return location.origin+location.pathname+'#rom='+code;}
+// lokal test-transport (to faner i samme nettleser), med kunstig forsinkelse: ?lokal=80
+function netLocalJoin(name,opts){const bc=new BroadcastChannel(name),lag=+(/[?&]lokal=(\d+)/.exec(location.search)||[0,0])[1];let open=true;
+ const q=[];let tl=0;const drain=()=>{const now=performance.now();while(q.length&&q[0].at<=now){const d=q.shift();if(open)opts.onMessage(d.ev,d.p);}if(q.length)setTimeout(drain,Math.max(1,q[0].at-now));};bc.onmessage=e=>{if(!open)return;const now=performance.now();tl=Math.max(tl,now+lag+MR()*lag*0.3);q.push({...e.data,at:tl});if(q.length===1)setTimeout(drain,tl-now);};setTimeout(()=>opts.onStatus('joined'),30);
+ return{get joined(){return open;},send(ev,p){if(!open)return false;bc.postMessage({ev,p});return true;},leave(){open=false;bc.close();}};}
+// ---------- seeded tilfeldighet ----------
+function netRand(){let t=(NET.rs=(NET.rs+0x6D2B79F5)>>>0);t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;}
+function netWithRand(fn){const o=Math.random;Math.random=netRand;try{return fn();}finally{Math.random=o;}}
+// ---------- dyp kopi av tilstand ----------
+function dc(v){if(v===null||typeof v!=='object')return v;if(Array.isArray(v))return v.map(dc);const o={};for(const k in v){const x=v[k];if(typeof x!=='function')o[k]=dc(x);}return o;}
+function netSnap(){const S=G.sport,o={};for(const k of Object.keys(S))if(typeof S[k]!=='function')o[k]=dc(S[k]);return{s:o,b:dc(G.banner),rs:NET.rs,t:G.t};}
+function netLoad(sn){const S=G.sport;for(const k of Object.keys(S))if(typeof S[k]!=='function')delete S[k];for(const k in sn.s)S[k]=dc(sn.s[k]);G.banner=dc(sn.b);NET.rs=sn.rs;G.t=sn.t;}
+// ---------- knapper ----------
+function netLocalBits(){let b=0;const m=['l','r','u','d','a'];m.forEach((k,i)=>{if(KM.some(M=>anyK(M[k],keys)||anyK(M[k],pressed)))b|=1<<i;});return b;}
+function netBits(i,f){if(f<0)return 0;if(i===NET.me){const v=NET.loc[f];return v==null?0:v;}return netRemote(f);}
+function netRemote(f){const rc=NET.rc;let b=0;for(let k=rc.length-1;k>=0;k--){if(rc[k][0]<=f){b=rc[k][1];break;}}return b;}
+function netInp(i){const f=NET.cur,b=netBits(i,f),p=netBits(i,f-1),r={};['l','r','u','d','a'].forEach((k,j)=>{r[k]=!!(b&(1<<j));r['p'+k]=!!(b&(1<<j))&&!(p&(1<<j));});return r;}
+// ---------- forbindelse ----------
+function netShow(html){let el=document.getElementById('netbox');if(!el){el=document.createElement('div');el.id='netbox';document.body.appendChild(el);}
+ el.hidden=!html;if(html)el.innerHTML='<div class="nbx">'+html+'</div>';}
+function netHome(err){G.paused=false;setScene('online');
+ netShow(`<h2>Spill online</h2><p>Spill mot en venn på en annen maskin eller mobil. Den ene lager et rom og sender koden til den andre.</p>
+  <button class="nb big" id="nbNew">Lag rom</button><div class="or">eller skriv inn koden du har fått</div>
+  <form id="nbJoinF"><input id="nbCode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KODE" aria-label="Romkode"><button class="nb">Bli med</button></form>
+  ${err?`<p class="err" role="alert">${err}</p>`:''}<button class="nb ghost" id="nbBack">Tilbake</button>`);
+ document.getElementById('nbNew').onclick=()=>{ac();netConnect(netCode(),0);};
+ document.getElementById('nbJoinF').onsubmit=e=>{e.preventDefault();ac();const c=document.getElementById('nbCode').value.toUpperCase().replace(/[^A-Z]/g,'');if(c.length!==4)return;netConnect(c,1);};
+ document.getElementById('nbBack').onclick=()=>netLeave();}
+function netConnect(code,me){netClose();
+ Object.assign(NET,{on:true,code,me,peer:false,phase:'lobby',n:0,lastRecv:performance.now(),sel:[{c:me?4:0,ready:false},{c:me?0:4,ready:false}]});
+ netShow(`<p>Kobler til…</p><button class="nb ghost" id="nbBack">Avbryt</button>`);document.getElementById('nbBack').onclick=()=>netLeave();
+ const opts={onMessage:(ev,p)=>{if(NET.on&&NET.code===code)netMsg(ev,p);},onStatus:(s,info)=>{if(NET.on&&NET.code===code)netStatus(s,info);}};
+ NET.room=window.NLMRealtime&&!/[?&]lokal/.test(location.search)?NLMRealtime.join('nlmsport-'+code,opts):netLocalJoin('nlmsport-'+code,opts);}
+function netStatus(s,info){
+ if(s==='joined'){NET.room.send('hi',{me:NET.me});
+  if(NET.me===0){const link=netLink(NET.code);
+   netShow(`<h2>Rommet er klart</h2><p>Send koden eller lenken til vennen din:</p><div class="code">${NET.code}</div>
+    <div class="row"><button class="nb" id="nbCopy">Kopier lenke</button>${navigator.share?'<button class="nb" id="nbShare">Del …</button>':''}</div>
+    <p class="wait">Venter på vennen din …</p><button class="nb ghost" id="nbBack">Avbryt</button>`);
+   document.getElementById('nbCopy').onclick=e=>{try{navigator.clipboard.writeText(link);e.target.textContent='Kopiert!';}catch(_){} };
+   if(navigator.share)document.getElementById('nbShare').onclick=()=>navigator.share({title:'NLM Sport',text:'Bli med meg i NLM Sport! Kode: '+NET.code,url:link}).catch(()=>{});
+  } else netShow(`<p class="wait">Venter på verten …</p><button class="nb ghost" id="nbBack">Avbryt</button>`);
+  document.getElementById('nbBack').onclick=()=>netLeave();}
+ else if(s==='error'){netClose();netHome(info||'Fikk ikke kontakt.');}
+ else if(s==='closed'&&NET.on){netLost('Forbindelsen ble brutt.');}}
+function netMsg(ev,p){NET.lastRecv=performance.now();
+ if(ev==='hi'){if(p.me===NET.me){netClose();netHome(NET.me?'Fant ikke verten. Sjekk koden.':'Rommet var opptatt. Prøv igjen.');return;}
+  if(!NET.peer){NET.peer=true;NET.room.send('hi',{me:NET.me});netShow('');G.mode='one';G.pl=[{ci:NET.sel[0].c,cpu:false},{ci:NET.sel[1].c,cpu:false}];setScene('nsel');if(window.NLMRealtime&&NLMRealtime.countMatch)NLMRealtime.countMatch();}
+  return;}
+ if(ev==='sel'){const o=1-NET.me;NET.sel[o].c=p.c;NET.sel[o].ready=p.r;return;}
+ if(ev==='go'){if(NET.me===1)netGo(p);return;}
+ if(ev==='scene'){if(NET.me===1){if(p.s==='nsel'){NET.sel.forEach(s=>s.ready=false);}setScene(p.s);}return;}
+ if(ev==='i'){if(p.n!==NET.n)return;netRecvInputs(p);return;}
+ if(ev==='bye'){netLost('Vennen din forlot spillet.');return;}}
+function netSend(ev,p){if(NET.room)NET.room.send(ev,p);}
+function netClose(){if(NET.room){try{NET.room.send('bye',{});}catch(_){}try{NET.room.leave();}catch(_){}}NET.room=null;NET.on=false;NET.play=false;}
+function netLeave(){netClose();netShow('');setScene('menu');}
+function netLost(msg){netClose();netHome(msg);}
+// ---------- utøvervalg ----------
+function updNSel(){const me=NET.me,s=NET.sel[me];
+ if(!s.ready){let ch=false;const n=CHARS.length;
+  if(P(...NAV.left)){s.c=(s.c+n-1)%n;ch=true;}if(P(...NAV.right)){s.c=(s.c+1)%n;ch=true;}
+  if(P(...NAV.up)){s.c=(s.c+n-COLS)%n;ch=true;}if(P(...NAV.down)){s.c=(s.c+COLS)%n;ch=true;}
+  if(ch){SFX.menu();netSend('sel',{c:s.c,r:false});}
+  if(P(...CONFIRM)){s.ready=true;SFX.ok();netSend('sel',{c:s.c,r:true});}}
+ else if(P(...BACK)){s.ready=false;SFX.back();netSend('sel',{c:s.c,r:false});}
+ if(!s.ready&&P(...BACK)&&G.t>5){netLeave();return;}
+ G.pl[0].ci=NET.sel[0].c;G.pl[1].ci=NET.sel[1].c;
+ if(NET.me===0&&NET.sel[0].ready&&NET.sel[1].ready&&G.t>10){setScene('npick');netSend('scene',{s:'npick'});}}
+function drwNSel(){bg('#101a30','#2a1030');txt('ONLINE: VELG UTØVER',480,36,28,'#ffd84a');
+ const n=CHARS.length;
+ for(let i=0;i<n;i++){const x=GX0+(i%COLS)*TW,y=GYY+Math.floor(i/COLS)*TH;
+  const gg=ctx.createLinearGradient(0,y,0,y+TH);gg.addColorStop(0,'#3a4a7a');gg.addColorStop(1,'#1a1a30');ctx.fillStyle=gg;ctx.fillRect(x+3,y+3,TW-6,TH-6);
+  ctx.save();ctx.beginPath();ctx.rect(x+3,y+3,TW-6,TH-22);ctx.clip();ctx.translate(x+TW/2,y+10+164*1.45);ctx.scale(1.45,1.45);drawFig(ctx,CHARS[i],{st:'idle',walk:0,t:0,smile:true});ctx.restore();
+  ctx.fillStyle='rgba(0,0,0,0.7)';ctx.fillRect(x+3,y+TH-21,TW-6,18);ptxt(shortName(CHARS[i]),x+TW/2,y+TH-12,11,'#fff','center','bold');
+  hit(x,y,TW,TH,()=>{const s=NET.sel[NET.me];if(s.ready)return;if(s.c===i){s.ready=true;SFX.ok();}else{s.c=i;SFX.menu();}netSend('sel',{c:s.c,r:s.ready});});}
+ for(let p=0;p<2;p++){const c=NET.sel[p].c,x=GX0+(c%COLS)*TW,y=GYY+Math.floor(c/COLS)*TH;ctx.strokeStyle=PCOL[p];ctx.lineWidth=NET.sel[p].ready?6:(G.t%20<10?5:3);ctx.strokeRect(x+2+p*4,y+2+p*4,TW-4-p*8,TH-4-p*8);txt(p===NET.me?'DEG':'VENN',x+(p?TW-20:20),y+14,11,PCOL[p]);}
+ for(let p=0;p<2;p++){const px=p?W-232:12,c=NET.sel[p].c,ch=CHARS[c];panel(px,64,220,460,'rgba(0,0,0,0.4)',NET.sel[p].ready?PCOL[p]:false);
+  ctx.save();ctx.translate(px+110,300);ctx.scale((p?-1:1)*1.2,1.2);drawFig(ctx,ch,{st:NET.sel[p].ready?'win':'idle',walk:0,t:G.t,smile:true});ctx.restore();
+  txt(ch.name,px+110,322,ch.name.length>17?14:17,PCOL[p]);ptxt(p===NET.me?'Deg':'Vennen din',px+110,342,12,'#ccd','center');
+  statBar('Fart',ch.spd,px+18,366);statBar('Kraft',ch.pow,px+18,386);statBar('Presisjon',ch.pre,px+18,406);
+  txt(NET.sel[p].ready?'KLAR!':'velger …',px+110,86,22,NET.sel[p].ready?'#7dff8a':'#889');}
+ ptxt(NET.sel[NET.me].ready?'Venter på vennen din … (ESC: velg på nytt)':IS_TOUCH?'Trykk på en utøver – trykk igjen for å velge':'Piltaster/WASD + ENTER · ESC forlat rommet',480,527,13,'#99a');}
+// ---------- grenvalg (verten bestemmer) ----------
+function npickItems(){return[{fest:true},...SPORTS.map((S,i)=>({i}))];}
+function updNPick(){if(NET.me!==0){return;}
+ const n=SPORTS.length+1;if(P(...NAV.left)){G.menuIdx=(G.menuIdx+n-1)%n;SFX.menu();}if(P(...NAV.right)){G.menuIdx=(G.menuIdx+1)%n;SFX.menu();}
+ if(P(...NAV.up)){G.menuIdx=G.menuIdx===0?0:Math.max(0,G.menuIdx-4);SFX.menu();}if(P(...NAV.down)){G.menuIdx=G.menuIdx===0?1:Math.min(n-1,G.menuIdx+4);SFX.menu();}
+ if(P(...CONFIRM)){SFX.ok();netHostStart(G.menuIdx===0?'fest':'one',G.menuIdx===0?0:G.menuIdx-1);}
+ if(P(...BACK)){SFX.back();NET.sel.forEach(s=>s.ready=false);setScene('nsel');netSend('scene',{s:'nsel'});}}
+function drwNPick(){bg('#0e2030','#1a3020');txt('VELG GREN',480,30,28,'#ffd84a');
+ const host=NET.me===0;
+ {const sel=G.menuIdx===0&&host;panel(250,52,460,40,sel?'rgba(254,7,74,0.75)':'rgba(255,255,255,0.08)',sel?'#fff':'rgba(255,255,255,0.25)');txt('🏆 Sportsfest – alle '+SPORTS.length+' grener',480,72,18,'#fff','center',false);if(host)hit(250,52,460,40,()=>{if(G.menuIdx===0||IS_TOUCH)netHostStart('fest',0);else G.menuIdx=0;});}
+ SPORTS.forEach((S,i)=>{const x=34+(i%4)*226,y=104+Math.floor(i/4)*130,sel=host&&i+1===G.menuIdx;panel(x,y,214,120,sel?'rgba(254,7,74,0.75)':'rgba(255,255,255,0.08)',sel?'#fff':'rgba(255,255,255,0.25)');
+  ctx.fillStyle='#000';ctx.font='40px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(S.icon,x+107,y+38);txt(S.name,x+107,y+82,S.name.length>15?15:18,'#fff','center',false);ptxt(S.place,x+107,y+104,12,'#dde','center');
+  if(host)hit(x,y,214,120,()=>{if(G.menuIdx===i+1||IS_TOUCH)netHostStart('one',i);else G.menuIdx=i+1;});});
+ if(!host){ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(0,0,W,H);txt('Verten velger gren …',480,270,32,'#fff');}
+ ptxt(host?(IS_TOUCH?'Trykk på en gren':'Piltaster + ENTER · ESC: bytt utøvere'):'',480,528,13,'#99a');}
+function netHostStart(mode,i){const p={n:(NET.n||0)+1,diff:G.diff,mode,sport:i,seed:(MR()*4294967296)>>>0,ci:[NET.sel[0].c,NET.sel[1].c],fp:mode==='fest'&&i===0?[0,0]:G.festPts.slice(),fl:mode==='fest'&&i===0};netSend('go',p);netGo(p);}
+function netGo(p){NET.n=p.n;G.mode=p.mode;G.pl=[{ci:p.ci[0],cpu:false},{ci:p.ci[1],cpu:false}];
+ if(p.mode==='fest'){G.festIdx=p.sport;if(p.fl)G.festLog=[];G.festPts=p.fp.slice();}
+ NET.seed=p.seed;G.diff=p.diff==null?1:p.diff;G.sport=SPORTS[p.sport];setScene('intro');netReset();
+ if(window.NLMRealtime&&NLMRealtime.countMatch&&!/[?&]lokal/.test(location.search))NLMRealtime.countMatch();}
+// ---------- selve grenen ----------
+function netReset(){Object.assign(NET,{play:false,F:0,cur:0,loc:[],rc:[],rKnown:-1,used:[],snaps:new Array(NET_SN),rollTo:null,tick:0,lastSendT:-99,out:[],rF:0,rAdv:0,myAdv:0,wait:false,skipT:0,rs:NET.seed});for(let f=0;f<NET_D;f++)NET.loc[f]=0;}
+function netStartPlay(){G.parts=[];G.banner=null;G.paused=false;setScene('play');NET.play=true;NET.rs=NET.seed;
+ netWithRand(()=>G.sport.init());}
+function netSim(f,replay){G.t=f;NET.snaps[f%NET_SN]=netSnap();NET.cur=f;NET.used[f]=netRemote(f);
+ const so=soundOn,po=G.parts;if(replay){soundOn=false;G.parts=[];}
+ try{netWithRand(()=>G.sport.update());}finally{if(replay){soundOn=so;G.parts=po;}}}
+function netRecvInputs(p){const old=NET.rKnown;
+ for(const c of p.c)if(c[0]>old){const rc=NET.rc;if(!rc.length||rc[rc.length-1][1]!==c[1])rc.push(c);}
+ if(p.u>NET.rKnown)NET.rKnown=p.u;NET.rF=p.f;NET.rAdv=p.a;NET.myAdv=NET.F-p.f;
+ const hi=Math.min(NET.rKnown,NET.F-1);
+ for(let f=old+1;f<=hi;f++){if(NET.used[f]!==netRemote(f)){NET.rollTo=NET.rollTo==null?f:Math.min(NET.rollTo,f);break;}}}
+function netFlush(force){const lu=NET.F+NET_D-1;if(!force&&!NET.out.length&&NET.tick-NET.lastSendT<30)return;if(!force&&NET.out.length&&NET.tick-NET.lastSendT<5)return;
+ netSend('i',{n:NET.n,c:NET.out,u:lu,f:NET.F,a:NET.F-NET.rF});NET.out=[];NET.lastSendT=NET.tick;}
+function updNetPlay(){NET.tick++;
+ if(P('Escape','KeyP'))G.paused=!G.paused;
+ if(G.paused){const it=netPauseItems();listNav(it);}
+ // egne knapper inn for bilde F+D
+ const fN=NET.F+NET_D;if(NET.loc[fN]==null){const b=G.paused?0:netLocalBits();NET.loc[fN]=b;if(b!==NET.loc[fN-1])NET.out.push([fN,b]);}
+ netFlush(false);
+ if(performance.now()-NET.lastRecv>12000){netLost('Mistet kontakten med vennen din.');return;}
+ // rull tilbake ved feil gjetning
+ if(NET.rollTo!=null&&NET.rollTo<NET.F){const f0=Math.max(NET.rollTo,NET.F-NET_SN+1);netLoad(NET.snaps[f0%NET_SN]);for(let f=f0;f<NET.F;f++)netSim(f,true);G.t=NET.F;}
+ NET.rollTo=null;
+ // ferdig? vent til alt er bekreftet
+ if(G.sport.done){if(NET.rKnown>=NET.F-1){netFlush(true);NET.play=false;finishSport();if(G.mode==='fest'&&G.festIdx>=SPORTS.length-1){}}return;}
+ NET.wait=NET.F-NET.rKnown>NET_STALL;if(NET.wait)return;
+ // tidssynk: er vi for langt foran, står vi over et bilde nå og da
+ if(NET.F>30&&NET.myAdv-NET.rAdv>4&&NET.tick-NET.skipT>3){NET.skipT=NET.tick;NET.myAdv--;return;}
+ netSim(NET.F,false);NET.F++;G.t=NET.F;}
+function netPauseItems(){return[{label:'Fortsett',fn:()=>{G.paused=false;}},{label:'Forlat rommet',fn:()=>{netLeave();}}];}
+// verten styrer videre etter en gren
+function netSresItems(){if(NET.me!==0)return[];
+ if(G.mode==='fest'){const last=G.festIdx>=SPORTS.length-1;return last?[{label:'Ny sportsfest',fn:()=>netHostStart('fest',0)},{label:'Velg gren',fn:()=>{setScene('npick');netSend('scene',{s:'npick'});}},{label:'Forlat rommet',fn:()=>netLeave()}]:
+  [{label:'Neste gren ▶',fn:()=>netHostStart('fest',G.festIdx+1)},{label:'Velg gren',fn:()=>{setScene('npick');netSend('scene',{s:'npick'});}},{label:'Forlat rommet',fn:()=>netLeave()}];}
+ return[{label:'Spill igjen',fn:()=>netHostStart('one',SPORTS.indexOf(G.sport))},{label:'Velg en annen gren',fn:()=>{setScene('npick');netSend('scene',{s:'npick'});}},{label:'Bytt utøvere',fn:()=>{NET.sel.forEach(s=>s.ready=false);setScene('nsel');netSend('scene',{s:'nsel'});}},{label:'Forlat rommet',fn:()=>netLeave()}];}
+function updOnline(){if(P(...BACK)&&!NET.on)setScene('menu');}
+function drwOnline(){bg('#101a30','#2a1030');rays(480,-100,'rgba(255,216,74,0.03)');logo('nyfull',480,48,200,1,'#ffffff');txt('NLM SPORT ONLINE',480,98,36,'#ffd84a');}
+addEventListener('load',()=>{const m=/^#rom=([A-Za-z]{4})/.exec(location.hash);if(m&&netAvail()){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{setScene('online');netConnect(m[1].toUpperCase(),1);},80);}});
 </script>
 <script src="../../nlm/config.js"></script>
 <script src="../../nlm/nlm.js"></script>
 <script src="../../nlm/bar.js"></script>
+<script src="../../nlm/realtime.js"></script>
 <script>window.__nlm=function(game,score){try{if(window.NLM&&NLM.user()&&score>0)NLM.submitScore(game,score).catch(()=>{})}catch(e){}};</script>
 </body>
 </html>
