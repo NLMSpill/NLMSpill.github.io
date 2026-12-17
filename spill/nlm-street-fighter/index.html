@@ -229,6 +229,15 @@ const CHARS=[
  {name:'Trygve Bjerkrheim',title:'Sangskribenten',skin:'#f0c8a4',hair:'#ececec',hs:'side',glasses:true,suit:'#3a2f3f',pants:'#2a222e',tie:'#3a6a9a',spd:0.95,pow:1.05,
   sp:{type:'beam',name:'Sangskatten',color:'#ffd6f0',text:'♪ «DET ER MAKT I DE FOLDEDE HENDER» ♪'},
   bio:'Sangskribent som har gitt kristen-Norge en hel skatt av sanger. Når han setter i gang, synger hele salen.',quote:'Det var siste vers. Nå kan du sette deg.'},
+ {name:'Gustav Løge Fosse',title:'Talltrollmannen',skin:'#efc2a0',hair:'#8f8c86',hs:'short',suit:'#d9a034',pants:'#2e3442',tie:'#b8cce0',casual:true,shirt:'#b8cce0',sweater:true,spd:0.95,pow:1.15,
+  sp:{type:'projectile',name:'Talltrylleriet',color:'#ffe08a',glyph:'➗',glyphs:['➕','➗','📈'],count:3,size:32},
+  bio:'Rektor ved Lundeneset videregående skole og en ekte trollmann med tall. Budsjettet går alltid i pluss – og motstanderen i minus.',quote:'Jeg har regnet på det. Du tapte med god margin.'},
+ {name:'Gjermund Viste',title:'Rektoren på Tryggheim',skin:'#eec0a0',hair:'#3a2c22',hs:'side',suit:'#9aa2b2',pants:'#2a2f3a',tie:'#2a3a5a',casual:true,shirt:'#9aa2b2',check:true,spd:0.95,pow:1.15,
+  sp:{type:'shield',name:'Trygghetsnettet',color:'#9fd8ff',glyph:'🛡️'},
+  bio:'Rektor ved Tryggheim videregående skole. Står like trygt som navnet på skolen – og slår tilbake.',quote:'Her på Tryggheim er alle trygge. Nesten alle.'},
+ {name:'Andreas Furnes',title:'Lederen for NLM Ung',skin:'#f0c6a2',hair:'#6a4630',hs:'short',beard:'trim',suit:'#1f2a44',pants:'#2a3440',tie:'#111',casual:true,shirt:'#14161c',sweater:true,spd:1.1,pow:1.05,
+  sp:{type:'projectile',name:'Leirbålet',color:'#ffb060',glyph:'🔥',glyphs:['⛺','🔥','🎸'],count:3,size:32},
+  bio:'Leder for NLM Ung. Har energi som en hel ungdomsleir – og gir seg aldri før siste kveldsmøte.',quote:'Det var bare oppvarmingen før leiren!'},
  {name:'Hans Nielsen Hauge',title:'Gjestekjemper',skin:'#efc6a0',hair:'#8a6a3a',hs:'long',suit:'#5a4026',pants:'#3a2a18',tie:'#e8dcc0',coat:true,spd:1.1,pow:1.0,
   sp:{type:'dash',name:'Vandringen',color:'#e8d29a',glyph:'🥾'},
   bio:'Bonus: lekpredikanten (1771–1824) som gikk Norge på langs og la grunnlaget for lekmannsbevegelsen.',quote:'Jeg har gått fra Tune til Trondheim. Dette var en spasertur.'},
@@ -569,6 +578,7 @@ function drawFig(c,ch,P){
   poly(c,[-bw,shY+2,bw,shY+2,bw+1,hipY+6,-bw-1,hipY+6],tg);
   c.fillStyle='rgba(0,0,0,0.18)';c.fillRect(-bw,hipY-2,bw*2+1,8);
   if(!ch.sweater){c.strokeStyle='rgba(0,0,0,0.45)';c.lineWidth=1.6;c.beginPath();c.moveTo(-9,shY+3);c.lineTo(-3,shY+32);c.lineTo(-1,hipY+4);c.moveTo(9,shY+3);c.lineTo(3,shY+32);c.stroke();c.fillStyle='rgba(0,0,0,0.5)';c.beginPath();c.arc(1,shY+40,1.6,0,7);c.arc(1,shY+50,1.6,0,7);c.fill();}
+  if(ch.check){c.save();c.beginPath();c.rect(-bw,shY+2,bw*2,hipY+4-shY);c.clip();c.globalAlpha=0.55;c.fillStyle='#2a3a5a';for(let xx=-bw+2;xx<bw;xx+=11)c.fillRect(xx,shY,4,hipY-shY+8);for(let yy=shY+6;yy<hipY+6;yy+=11)c.fillRect(-bw,yy,bw*2,4);c.globalAlpha=0.5;c.fillStyle='#f2f2f2';for(let xx=-bw+8;xx<bw;xx+=11)c.fillRect(xx,shY,2,hipY-shY+8);for(let yy=shY+12;yy<hipY+6;yy+=11)c.fillRect(-bw,yy,bw*2,2);c.restore();}
   if(ch.sweater){c.strokeStyle='rgba(255,255,255,0.18)';c.lineWidth=1.5;c.beginPath();for(let yy=shY+14;yy<hipY;yy+=12){for(let xx=-14;xx<14;xx+=10){c.moveTo(xx,yy);c.lineTo(xx+5,yy-6);c.lineTo(xx+10,yy);c.lineTo(xx+5,yy+6);c.closePath();}}c.stroke();}
  }
  // skjorte / slips
@@ -598,6 +608,7 @@ function drawFig(c,ch,P){
  c.stroke();
  if(P.sp==='quake'&&ch.sp.blow&&P.t<24){c.fillStyle=ch.skin;c.beginPath();c.arc(14,hy+5,7,0,Math.PI*2);c.fill();c.strokeStyle='#0d0d14';c.lineWidth=2;c.stroke();c.fillStyle='#5a3a2a';c.beginPath();c.arc(20,hy+6,2.5,0,Math.PI*2);c.fill();}
  if(ch.glasses){c.strokeStyle='#111';c.lineWidth=ch.glasses==='thick'?3.2:1.8;c.beginPath();c.arc(10,hy-3,5,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(5,hy-4);c.lineTo(-6,hy-6);c.stroke();}
+ if(ch.beard==='trim'){c.fillStyle=ch.hair;c.globalAlpha=0.92;c.beginPath();c.moveTo(-4,hy+1);c.quadraticCurveTo(-2,hy+15,9,hy+17);c.quadraticCurveTo(17,hy+16,18,hy+7);c.lineTo(15,hy+8);c.quadraticCurveTo(11,hy+12,5,hy+7);c.quadraticCurveTo(2,hy+3,1,hy);c.closePath();c.fill();c.beginPath();c.ellipse(13,hy+4.5,5.5,1.8,0.1,0,Math.PI*2);c.fill();c.globalAlpha=1;}
  if(ch.beard==='full'){c.fillStyle=ch.hair;c.beginPath();c.moveTo(-6,hy+2);c.quadraticCurveTo(-2,hy+22,10,hy+20);c.quadraticCurveTo(20,hy+16,19,hy+4);c.lineTo(15,hy+5);c.quadraticCurveTo(10,hy+12,4,hy+6);c.closePath();c.fill();c.strokeStyle='#0d0d14';c.lineWidth=1.5;c.stroke();}
  if(ch.beard==='mustache'){c.fillStyle=ch.hair;c.beginPath();c.ellipse(13,hy+5,6,2.5,0,0,Math.PI*2);c.fill();}
  if(ch.beard==='bigmustache'){c.fillStyle=ch.hair;c.strokeStyle='#0d0d14';c.lineWidth=1.2;c.beginPath();c.ellipse(13,hy+5,9,3.5,0.15,0,Math.PI*2);c.fill();c.stroke();}
@@ -999,7 +1010,7 @@ function drawControls(){
  tips.forEach((s,i)=>txt(s,480,430+i*22,13,'#bbc','center',false));
 }
 // ---------- velg kjemper ----------
-const COLS=6,TW=82,TH=96,GX0=480-COLS*TW/2,GYY=96;
+const COLS=7,TW=70,TH=96,GX0=480-COLS*TW/2,GYY=96;
 function initSelect(){G.sel={c:[0,4],done:[false,false],step:0};}
 function moveCursor(i,dx,dy){const n=CHARS.length+1;let c=G.sel.c[i];let col=c%COLS,row=Math.floor(c/COLS);col=(col+dx+COLS)%COLS;row+=dy;const rows=Math.ceil(n/COLS);row=(row+rows)%rows;let nc=row*COLS+col;if(nc>=n)nc=dy!==0?(dy>0?col:n-1):n-1;G.sel.c[i]=nc;SFX.menu();}
 function confirmPick(i){let c=G.sel.c[i];if(c===RANDOM_IDX)c=Math.floor(Math.random()*CHARS.length);G.chars[i]=c;G.sel.c[i]=c;G.sel.done[i]=true;SFX.ok();}
