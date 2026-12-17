@@ -63,6 +63,12 @@
       const rows = await select('highscores', 'select=game,player_id,username,score&order=score.desc'), n = {};
       return rows.filter(r => (n[r.game] = (n[r.game] || 0) + 1) <= limit);
     },
+    /* Antall besøkende per spill-side siste p_days dager (supabase/popularitet.sql), som {sti: antall}.
+       Tomt objekt hvis funksjonen ikke finnes ennå. */
+    async popular(days) {
+      try { const r = await rpc('nlm_popular', { p_days: days || 30 }), o = {}; for (const x of r || []) o[x.path] = +x.visitors; return o; }
+      catch (e) { return {}; }
+    },
     /* Kaller onChange(endret) når noe i databasen er endret. endret er et Set med deler fra nlm_stamp
        (t handler, m markeder, a tildelinger, c krav, p spillere, j jury, s highscore), eller null når
        vi ikke vet (da må alt hentes på nytt). Spør bare mens siden vises. */
