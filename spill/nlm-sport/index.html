@@ -9,13 +9,13 @@
 <meta property="og:locale" content="nb_NO">
 <meta property="og:site_name" content="NLM spill">
 <meta property="og:title" content="NLM Sport">
-<meta property="og:description" content="NLM Sport: tolv sportsgrener med kjente folk fra Misjonssambandet. Bowling, skihopp, volleyball, baseball, dart og mer. Spill mot datamaskinen, en venn ved siden av deg eller online.">
+<meta property="og:description" content="NLM Sport: femten sportsgrener med kjente folk fra Misjonssambandet. Bowling, skiskyting, curling, kubb, sekkeløp og mer. Dagens utfordring, turnering, medaljer og online mot en venn.">
 <meta property="og:url" content="https://nlmspill.no/spill/nlm-sport/">
 <meta property="og:image" content="https://nlmspill.no/nlm/deling.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="NLM Sport: tolv sportsgrener med kjente folk fra Misjonssambandet. Bowling, skihopp, volleyball, baseball, dart og mer. Spill mot datamaskinen, en venn ved siden av deg eller online.">
+<meta name="description" content="NLM Sport: femten sportsgrener med kjente folk fra Misjonssambandet. Bowling, skiskyting, curling, kubb, sekkeløp og mer. Dagens utfordring, turnering, medaljer og online mot en venn.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>NLM Sport</title>
 <style>
@@ -234,7 +234,11 @@ const CHARS=[
  {name:'Tellus',title:'Den nyeste maskoten',mascot:'tellus',skin:'#26304f',arm:'#46b83a',hair:'#46b83a',hs:'bald',suit:'#46b83a',pants:'#26304f',tie:'#46b83a',wide:true,spd:1.12,pow:0.98,pre:1.02,
   bio:'NLMs nyeste maskot, i grønn hettegenser og med et smil som når rundt hele jorda. Kjapp på beina og alltid klar for neste gren.',quote:'Tommel opp for en god kamp! 👍'},
  {name:'Hans Nielsen Hauge',title:'Gjesteutøver',skin:'#efc6a0',hair:'#8a6a3a',hs:'long',coat:true,suit:'#5a4026',pants:'#3a2a18',tie:'#e8dcc0',spd:1.12,pow:1.04,pre:0.96,
-  bio:'Bonus: lekpredikanten (1771–1824) som gikk Norge på langs og la grunnlaget for lekmannsbevegelsen.',quote:'Jeg har gått fra Tune til Trondheim. Dette var oppvarming.'}
+  bio:'Bonus: lekpredikanten (1771–1824) som gikk Norge på langs og la grunnlaget for lekmannsbevegelsen.',quote:'Jeg har gått fra Tune til Trondheim. Dette var oppvarming.'},
+ {name:'Leirsjefen',title:'Hemmelig utøver',lock:'leir',skin:'#eab48e',hair:'#5a3a24',hs:'short',suit:'#3d6b3a',pants:'#3a3a2a',tie:'#e8d44a',casual:true,shirt:'#3d6b3a',sweater:true,crew:true,plain:true,spd:1.1,pow:1.1,pre:1.06,
+  bio:'Har ledet flere sommerleirer enn noen kan telle. Har fløyta rundt halsen, timeplanen i hodet og ser alt som skjer på leirplassen.',quote:'Alle mann til flaggstanga – vi har vunnet!'},
+ {name:'Kjøkkensjefen',title:'Hemmelig utøver',lock:'kjokken',female:true,skin:'#f0c8a8',hair:'#b8b0a8',hs:'bun',suit:'#f4f4f4',pants:'#2d3a5a',tie:'#c0392b',casual:true,shirt:'#f4f4f4',sweater:true,plain:true,spd:1.02,pow:1.16,pre:1.14,
+  bio:'Styrer leirkjøkkenet med jernhånd og vaffeljern. Har aldri bommet på et kast med oppvaskkluten.',quote:'Middagen er klar – og det er gullet også.'}
 ];
 const RANDOM_IDX=CHARS.length;
 function shortName(ch){const p=ch.name.split(' '),l=p[p.length-1];return CHARS.filter(c=>c.name.endsWith(' '+l)).length>1?p[0][0]+'. '+l:l;}
@@ -508,7 +512,7 @@ function drawFront(c,ch,o){
 // ================== FELLES FOR GRENENE ==================
 const NOIN={l:false,r:false,u:false,d:false,a:false,pl:false,pr:false,pu:false,pd:false,pa:false};
 const SK=()=>[0.35,0.62,0.88][G.diff];
-const chOf=i=>CHARS[G.pl[i].ci];
+const chOf=i=>{const c=CHARS[G.pl[i].ci],f=G.pl[i].fit;return f&&!(typeof NET!=='undefined'&&NET.on)?dressed(c,f):c;};
 function headIcon(ch,x,y,s,flip){ctx.save();ctx.beginPath();ctx.arc(x,y,24*s,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,0.12)';ctx.fill();ctx.clip();ctx.translate(x,y+150*s);ctx.scale(s*(flip?-1:1),s);drawFig(ctx,ch,{st:'idle',walk:0,t:0,smile:true});ctx.restore();}
 // toppfelt med begge spillerne
 function sportHud(S,active,sub){
@@ -1126,7 +1130,7 @@ function vbSolve(bx,by,tx,apexY){// gir vx,vy som treffer bakken i tx via toppun
 const VB={id:'vb',short:'Volleyball',name:'Sandvolleyball',icon:'🏐',place:'Stranda ved leirstedet',lower:false,
  howto:['◀ ▶ flytter deg, ▲ hopper.','TRYKK på bakken = bagger. Du kan ta tre touch på din side: bagg opp til deg selv, og send over på tredje (eller hold mot nettet for å sende over med én gang).','TRYKK i lufta = SMASH! Hopp når ballen er høy nær nettet og slå den ned.','Server: TRYKK for å kaste opp ballen, TRYKK igjen når den er ved hånda. Ut, i nettet eller fire touch gir poeng til motstanderen. Først til 7, vinn med to.'],
  fmt:v=>v+' p',
- init(){this.done=false;this.score=[0,0];this.pl=[0,1].map(i=>({x:i?720:240,y:0,vx:0,vy:0,sw:0,swk:'',hit:false}));this.trail=[];this.serve(Math.random()<0.5?0:1);},
+ init(){this.done=false;this.stk=0;this.score=[0,0];this.pl=[0,1].map(i=>({x:i?720:240,y:0,vx:0,vy:0,sw:0,swk:'',hit:false}));this.trail=[];this.serve(Math.random()<0.5?0:1);},
  dir(i){return i?-1:1;},
  serve(s){this.server=s;this.ph='serve';this.t=0;this.tossed=false;this.touch={side:s,n:0};this.last=s;this.cd=[0,0];this.trail=[];
   this.pl.forEach((p,i)=>{p.x=i?(i===s?W-80:720):(i===s?80:240);p.y=0;p.vx=0;p.vy=0;p.sw=0;p.hit=false;});
@@ -1199,9 +1203,11 @@ const VB={id:'vb',short:'Volleyball',name:'Sandvolleyball',icon:'🏐',place:'St
   else if(this.ph==='play'){
    b.vy+=VG;b.x+=b.vx;b.y+=b.vy;
    if(Math.hypot(b.vx,b.vy)>9){this.trail.push([b.x,b.y]);if(this.trail.length>10)this.trail.shift();}else if(this.trail.length)this.trail.shift();
+   // ballen sitter fast ved nettet: poeng til den andre siden
+   if(Math.abs(b.x-VNET)<VR+30&&b.y>VNTOP-VR-4){this.stk=(this.stk||0)+1;if(this.stk>120){this.stk=0;rallyPoint(this,b.x<VNET?1:0,'I NETTET!');return;}}else this.stk=0;
    // nett
    if(Math.abs(b.x-VNET)<4+VR&&b.y>VNTOP-VR){
-    if(b.y<VNTOP&&b.vy>0){b.y=VNTOP-VR;b.vy=-Math.abs(b.vy)*0.45;b.vx*=0.6;tone(180,0.08,'sine',0.1);}
+    if(b.y<VNTOP&&b.vy>0){b.y=VNTOP-VR;b.vy=-Math.max(1.6,Math.abs(b.vy)*0.45);b.vx*=0.6;if(Math.abs(b.vx)<0.8)b.vx=(b.x<VNET?-1:1)*0.8;tone(180,0.08,'sine',0.1);}
     else{b.x=b.x<VNET?VNET-4-VR:VNET+4+VR;b.vx=-b.vx*0.25;b.vy*=0.5;if(!this.netT){this.netT=1;tone(120,0.1,'sine',0.12);}}}
    else this.netT=0;
    // ny side: nullstill touch
@@ -1547,11 +1553,224 @@ const BASE={id:'base',short:'Baseball',name:'Baseball',icon:'⚾',place:'Løkka 
  }
 };
 
-const SPORTS=[BOWL,PEN,SKI,LANG,SPR,GOLF,ARCH,VB,TEN,BASK,DART,BASE];
+
+// ================== 13. CURLING ==================
+const CU={Y0:206,Y1:446,YC:326,X0:24,X1:936,HACK:96,HX:790,HR:80,HOG:520,R:12,FR:0.034,FS:0.021,VMIN:4.5,VMAX:9};
+function cuStop(s){return Math.max(0,s.x+(s.vx/Math.max(0.001,Math.hypot(s.vx,s.vy)))*(s.vx*s.vx+s.vy*s.vy)/(2*CU.FR));}
+const CURL={id:'curl',short:'Curling',name:'Curling',icon:'🥌',place:'Isbanen ved leirstedet',lower:false,
+ howto:['▲ ▼ sikter. Trykk for å starte kraftmåleren, og trykk igjen for å skyve steinen.','Mens steinen glir: HOLD knappen inne for å koste. Da glir den lenger.','Den som har steinen nærmest midten av huset, får ett poeng for hver stein som er nærmere enn motstanderens beste.','To omganger med tre steiner hver. Slå gjerne ut motstanderens steiner!'],
+ fmt:v=>v+' p',
+ init(){this.done=false;this.score=[0,0];this.end=0;this.start=0;this.stones=[];this.k=0;this.msg=null;this.newShot();},
+ newShot(){this.p=(this.start+this.k)%2;this.ph='aim';this.t=0;this.aim=0;this.m=0;this.md=1;this.sweep=false;this.ai=-1;
+  if(G.pl[this.p].cpu)this.cpuPlan();},
+ cpuPlan(){const p=this.p,ins=this.stones.filter(s=>!s.out&&Math.hypot(s.x-CU.HX,s.y-CU.YC)<CU.HR+CU.R).sort((a,b)=>Math.hypot(a.x-CU.HX,a.y-CU.YC)-Math.hypot(b.x-CU.HX,b.y-CU.YC));
+  let tx=CU.HX+rnd(-14,10),ty=CU.YC+rnd(-18,18),extra=0;
+  if(ins.length&&ins[0].p!==p&&Math.random()<0.75){tx=ins[0].x;ty=ins[0].y;extra=170;}
+  const d=Math.hypot(tx-CU.HACK,ty-CU.YC),v=Math.sqrt(2*CU.FR*(d+extra)),e=1-SK();
+  this.cpuA=clamp((ty-CU.YC)/(tx-CU.HACK)/0.17+gauss()*e*0.09,-1,1);this.cpuM=clamp((v-CU.VMIN)/(CU.VMAX-CU.VMIN)+gauss()*e*0.045+gauss()*0.008,0,1);this.cpuTx=tx+extra;this.cpuW=rnd(30,60);},
+ angle(){return Math.atan(this.aim*0.17);},
+ throwStone(){const v=CU.VMIN+this.m*(CU.VMAX-CU.VMIN),a=this.angle(),s={x:CU.HACK,y:CU.YC,vx:v*Math.cos(a),vy:v*Math.sin(a),p:this.p,out:false,fade:0};
+  this.stones.push(s);this.ai=this.stones.length-1;this.ph='slide';this.t=0;SFX.whoosh();},
+ moving(){return this.stones.some(s=>!s.out&&(Math.abs(s.vx)>0.01||Math.abs(s.vy)>0.01));},
+ update(){this.t++;const p=this.p,cpu=G.pl[p].cpu,I=cpu?NOIN:inp(p);
+  for(const s of this.stones)if(s.out&&s.fade<30)s.fade++;
+  if(this.ph==='aim'){
+   if(cpu){this.aim+=clamp(this.cpuA-this.aim,-0.02,0.02);if(this.t>this.cpuW&&Math.abs(this.cpuA-this.aim)<0.01){this.ph='power';this.t=0;}}
+   else{if(I.u||I.l)this.aim=clamp(this.aim-0.012,-1,1);if(I.d||I.r)this.aim=clamp(this.aim+0.012,-1,1);if(I.pa&&this.t>8){this.ph='power';this.t=0;SFX.menu();}}
+  } else if(this.ph==='power'){this.m+=this.md*0.011;if(this.m>=1){this.m=1;this.md=-1;}if(this.m<=0){this.m=0;this.md=1;}
+   if(G.t%6===0)tone(300+this.m*400,0.03,'sine',0.03);
+   if(cpu?(this.md>0&&this.m>=this.cpuM):(I.pa&&this.t>4))this.throwStone();
+  } else if(this.ph==='slide'||this.ph==='settle'){
+   const A=this.stones[this.ai];
+   if(this.ph==='slide'&&A&&!A.out){if(cpu)this.sweep=Math.hypot(A.vx,A.vy)>0.3&&cuStop(A)<this.cpuTx-4;else this.sweep=I.a;}else this.sweep=false;
+   if(this.sweep&&G.t%5===0)noise(0.05,0.07,2500,'highpass');
+   for(let st=0;st<2;st++){
+    for(const s of this.stones){if(s.out)continue;const sp=Math.hypot(s.vx,s.vy);if(sp<=0)continue;const dec=(s===A&&this.sweep?CU.FS:CU.FR)/2,ns=Math.max(0,sp-dec);s.vx*=ns/sp;s.vy*=ns/sp;s.x+=s.vx/2;s.y+=s.vy/2;
+     if(s.x>CU.HX+CU.HR+CU.R*2+20||s.y<CU.Y0+CU.R||s.y>CU.Y1-CU.R){s.out=true;s.vx=s.vy=0;}}
+    for(let i=0;i<this.stones.length;i++)for(let j=i+1;j<this.stones.length;j++){const a=this.stones[i],b=this.stones[j];if(a.out||b.out)continue;
+     const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<CU.R*2&&d>0){const nx=dx/d,ny=dy/d,ov=CU.R*2-d;a.x-=nx*ov/2;a.y-=ny*ov/2;b.x+=nx*ov/2;b.y+=ny*ov/2;
+      const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){const j2=-(1+0.9)*rv/2;a.vx-=j2*nx;a.vy-=j2*ny;b.vx+=j2*nx;b.vy+=j2*ny;noise(0.06,0.4,900);tone(220,0.06,'triangle',0.08);}}}}
+   if(this.ph==='slide'&&!this.moving()){
+    if(A&&!A.out&&A.x<CU.HOG){A.out=true;banner('Over ikke hoglinja!','#9ab',34,50);}
+    this.ph='settle';this.t=0;}
+   if(this.ph==='settle'&&this.t>40){this.k++;if(this.k>=6)this.scoreEnd();else this.newShot();}
+  } else if(this.ph==='endres'){if(this.t>150){this.end++;if(this.end>=2){this.done=true;return;}this.stones=[];this.k=0;this.start=1-this.start;banner('OMGANG 2','#fff',48,60);this.newShot();}}
+ },
+ scoreEnd(){const ins=this.stones.filter(s=>!s.out).map(s=>({p:s.p,d:Math.hypot(s.x-CU.HX,s.y-CU.YC)})).filter(s=>s.d<CU.HR+CU.R).sort((a,b)=>a.d-b.d);
+  this.ph='endres';this.t=0;
+  if(!ins.length){banner('Ingen i huset – 0 poeng','#fff',36,120);return;}
+  const w=ins[0].p,ob=ins.find(s=>s.p!==w),n=ins.filter(s=>s.p===w&&(!ob||s.d<ob.d)).length;this.score[w]+=n;
+  banner(shortName(chOf(w)).toUpperCase()+' TAR '+n+(n===1?' POENG':' POENG'),PCOL[w],44,120);SFX.cheer();confetti(CU.HX,CU.YC-60,20+n*10);},
+ draw(){const c=ctx;
+  bg('#1d2a3a','#0f1622');
+  // tribune og vegg
+  c.fillStyle='#2a3a52';c.fillRect(0,70,W,120);for(let k=0;k<40;k++){const x=12+k*24,y=150-(k%3)*22,j=this.ph==='endres'?Math.abs(Math.sin(G.t*0.3+k))*4:0;c.fillStyle=['#c0392b','#2a6ad8','#27ae60','#f39c12','#8e44ad'][k%5];c.fillRect(x-6,y-j,12,14);c.fillStyle='#efc6a0';c.beginPath();c.arc(x,y-6-j,6,0,7);c.fill();}
+  c.fillStyle='#fff';c.fillRect(0,176,W,26);for(let k=0;k<6;k++){if(k%2)logo('nyfull',80+k*160,189,120);else txt('NLM SPORT',80+k*160,190,15,NLMRED,'center',false);}
+  // isen
+  const ig=c.createLinearGradient(0,CU.Y0,0,CU.Y1);ig.addColorStop(0,'#eef6ff');ig.addColorStop(1,'#d8e8f8');c.fillStyle=ig;c.fillRect(CU.X0,CU.Y0,CU.X1-CU.X0,CU.Y1-CU.Y0);
+  c.strokeStyle='#8aa';c.lineWidth=3;c.strokeRect(CU.X0,CU.Y0,CU.X1-CU.X0,CU.Y1-CU.Y0);
+  for(const [r,col] of [[CU.HR,'#2a6ad8'],[CU.HR*0.68,'#fff'],[CU.HR*0.4,NLMRED],[CU.HR*0.13,'#fff']]){c.fillStyle=col;c.beginPath();c.arc(CU.HX,CU.YC,r,0,7);c.fill();}
+  c.strokeStyle='rgba(40,60,90,0.5)';c.lineWidth=1.5;c.beginPath();c.moveTo(CU.X0,CU.YC);c.lineTo(CU.X1,CU.YC);c.moveTo(CU.HX,CU.Y0);c.lineTo(CU.HX,CU.Y1);c.moveTo(CU.HX+CU.HR,CU.Y0);c.lineTo(CU.HX+CU.HR,CU.Y1);c.stroke();
+  c.strokeStyle='#d33';c.lineWidth=4;c.beginPath();c.moveTo(CU.HOG,CU.Y0);c.lineTo(CU.HOG,CU.Y1);c.stroke();
+  c.fillStyle='#333';c.fillRect(CU.HACK-34,CU.YC-12,12,24);
+  // siktelinje
+  if(this.ph==='aim'||this.ph==='power'){const a=this.angle();c.save();c.setLineDash([8,8]);c.strokeStyle=PCOL[this.p];c.lineWidth=2;c.beginPath();c.moveTo(CU.HACK,CU.YC);c.lineTo(CU.HACK+Math.cos(a)*720,CU.YC+Math.sin(a)*720);c.stroke();c.restore();}
+  // steinene
+  const st=s=>{if(s.out&&s.fade>=30)return;c.save();c.globalAlpha=s.out?1-s.fade/30:1;c.fillStyle='rgba(0,0,0,0.2)';c.beginPath();c.arc(s.x+2,s.y+3,CU.R,0,7);c.fill();c.fillStyle='#8c8f96';c.strokeStyle='#222';c.lineWidth=2;c.beginPath();c.arc(s.x,s.y,CU.R,0,7);c.fill();c.stroke();
+   c.fillStyle=PCOL[s.p];c.beginPath();c.arc(s.x,s.y,CU.R*0.62,0,7);c.fill();c.fillStyle='#fff';c.fillRect(s.x-2,s.y-CU.R*0.5,4,CU.R);c.restore();};
+  this.stones.forEach(st);
+  if(this.ph==='aim'||this.ph==='power')st({x:CU.HACK,y:CU.YC,p:this.p,out:false});
+  // kosting
+  const A=this.stones[this.ai];if(this.sweep&&A&&!A.out){c.strokeStyle='rgba(255,255,255,0.9)';c.lineWidth=3;for(let k=0;k<2;k++){const ox=A.x+26+k*10+Math.sin(G.t*0.9+k)*6,oy=A.y+(k?10:-10);c.beginPath();c.moveTo(ox-6,oy-6);c.lineTo(ox+6,oy+6);c.stroke();}
+   c.fillStyle='rgba(255,255,255,0.5)';for(let k=0;k<4;k++){c.fillRect(A.x+20+((G.t*3+k*9)%30),A.y-14+k*8,3,2);}}
+  // utøverne langs isen
+  for(let i=0;i<2;i++){const ch=chOf(i),me=i===this.p,x=me?(A&&!A.out&&this.ph==='slide'?clamp(A.x+30,80,880):70):(i?900:60),y=me?CU.Y0-2:CU.Y1+92;
+   if(!me&&y>H)continue;
+   c.save();c.translate(x,y);c.scale(me?-0.5:0.5,0.5);
+   const sw=this.sweep&&me?Math.sin(G.t*0.9)*10:0;
+   drawFig(c,ch,{st:me&&this.ph==='slide'?'walk':'idle',walk:G.t*0.2,t:G.t,smile:true,crouch:me&&this.ph==='power',arms:me&&this.ph==='slide'?sh=>({ba:[0,sh+10,16,sh+30,30+sw,sh+56],fa:[4,sh+10,22,sh+32,36+sw,sh+58]}):null});
+   if(me&&this.ph==='slide'){c.strokeStyle='#6a4a2a';c.lineWidth=5;c.beginPath();c.moveTo(20+sw,-100);c.lineTo(56+sw,6);c.stroke();c.fillStyle='#c33';c.fillRect(46+sw,0,24,8);}
+   c.restore();}
+  // kraftmåler
+  if(this.ph==='power'||this.ph==='aim'){const mx=26,my=230,mh=190;panel(mx-6,my-6,30,mh+12,'rgba(8,10,24,0.8)');const g=c.createLinearGradient(0,my+mh,0,my);g.addColorStop(0,'#3ab0ff');g.addColorStop(0.55,'#7dff8a');g.addColorStop(1,'#ff4a4a');c.fillStyle=g;c.fillRect(mx,my+mh*(1-this.m),18,mh*this.m);
+   const hm=(Math.sqrt(2*CU.FR*(CU.HX-CU.HACK))-CU.VMIN)/(CU.VMAX-CU.VMIN);c.fillStyle='#fff';c.fillRect(mx-6,my+mh*(1-hm)-1,30,2);ptxt('hus',mx+34,my+mh*(1-hm),10,'#fff','left','bold');}
+  // steiner igjen
+  for(let i=0;i<2;i++){const left=3-Math.floor((this.k+(i===((this.start+1)%2)?0:1))/2)-(0);let n=0;for(let k=this.k;k<6;k++)if((this.start+k)%2===i)n++;
+   for(let k=0;k<n;k++){c.fillStyle=PCOL[i];c.beginPath();c.arc(i?W-330-k*18:330+k*18,40,6,0,7);c.fill();}}
+  sportHud(this,this.ph==='endres'?-1:this.p);
+  ptxt('Omgang '+Math.min(2,this.end+1)+' av 2',480,24,14,'#fff','center','bold');
+  if(!G.pl[this.p].cpu&&this.ph!=='endres'){const hm=humans()===2;
+   if(this.ph==='aim')hint('▲ ▼ sikt · trykk for å starte kraften',520);else if(this.ph==='power')hint('Trykk når kraften er riktig!',520);else if(this.ph==='slide')hint('HOLD knappen inne for å koste',520);}
+ }
+};
+
+// ================== 14. KUBB ==================
+const KB={GY:452,SX:150,SY:376,G:0.32,VMIN:5,VMAX:16};
+const KUBB={id:'kubb',short:'Kubb',name:'Kubb på leirplassen',icon:'🪵',place:'Plenen foran leirstedet',lower:false,
+ howto:['▲ ▼ endrer vinkelen. HOLD for å lade kraften, og SLIPP for å kaste pinnen.','Velt kubbene bakerst på banen. Hver kubb gir 1 poeng.','Når alle fem er nede, kan du velte kongen for 5 bonuspoeng.','Men treffer du kongen før kubbene er nede, mister du 2 poeng! Seks pinner hver.'],
+ fmt:v=>v+' p',
+ init(){this.done=false;this.score=[0,0];this.p=0;this.n=0;this.ang=[40,40];this.setup();this.newThrow();},
+ setup(){this.kubbs=[0,1,2,3,4].map(k=>({x:600+k*70,w:18,h:32,down:false,rot:0}));this.king={x:440,w:26,h:64,down:false,rot:0,wob:0};},
+ newThrow(){this.ph='aim';this.t=0;this.m=0;this.md=1;this.held=false;this.bat=null;this.hitAny=false;if(G.pl[this.p].cpu)this.cpuPlan();},
+ target(){const k=this.kubbs.find(k=>!k.down);return k||this.king;},
+ cpuPlan(){const T=this.target(),a=clamp(40+rnd(-4,6),15,65),r=a*Math.PI/180,dx=T.x-KB.SX,ty=KB.GY-T.h*0.45,up=KB.SY-ty,den=2*Math.cos(r)*Math.cos(r)*(dx*Math.tan(r)-up);
+  const v=den>0?Math.sqrt(KB.G*dx*dx/den):KB.VMAX,e=1-SK();this.cpuAng=a;this.cpuM=clamp((v-KB.VMIN)/(KB.VMAX-KB.VMIN)+gauss()*e*0.07+gauss()*0.03,0,1);this.cpuW=rnd(25,50);},
+ update(){this.t++;const p=this.p,cpu=G.pl[p].cpu,I=cpu?NOIN:inp(p);
+  if(this.king.wob>0)this.king.wob--;
+  for(const k of this.kubbs)if(k.down&&k.rot<1.5)k.rot+=0.12;if(this.king.down&&this.king.rot<1.5)this.king.rot+=0.08;
+  if(this.ph==='aim'){
+   let hold=false,rel=false;
+   if(cpu){this.ang[p]+=clamp(this.cpuAng-this.ang[p],-0.6,0.6);if(this.t>this.cpuW&&Math.abs(this.cpuAng-this.ang[p])<0.7){hold=true;if(this.md>0&&this.m>=this.cpuM)rel=true;}}
+   else{if(!this.held){if(I.u)this.ang[p]=Math.min(65,this.ang[p]+0.5);if(I.d)this.ang[p]=Math.max(10,this.ang[p]-0.5);}hold=I.a;if(this.held&&!I.a)rel=true;}
+   if(hold&&!rel){this.held=true;this.m+=this.md*0.015;if(this.m>=1){this.m=1;this.md=-1;}if(this.m<=0){this.m=0;this.md=1;}if(G.t%6===0)tone(300+this.m*500,0.03,'sine',0.03);}
+   if(rel&&this.held){const v=(KB.VMIN+this.m*(KB.VMAX-KB.VMIN))*(1+gauss()*(1.22-chOf(p).pre)*0.01),r=this.ang[p]*Math.PI/180;
+    this.bat={x:KB.SX,y:KB.SY,vx:v*Math.cos(r),vy:-v*Math.sin(r),rot:0,slide:false,gr:false};this.lastM=this.m;this.ph='fly';this.t=0;SFX.whoosh();}
+  } else if(this.ph==='fly'){const b=this.bat;
+   for(let s=0;s<2;s++){
+    if(!b.slide){b.vy+=KB.G/2;b.x+=b.vx/2;b.y+=b.vy/2;b.rot+=0.16;}else{b.vx*=0.95;b.x+=b.vx/2;}
+    const tg=[...this.kubbs.filter(k=>!k.down),...(this.king.down?[]:[this.king])];
+    for(const k of tg){if(!b.gr&&Math.abs(b.x-k.x)<k.w/2+5&&b.y>KB.GY-k.h-4&&Math.sign(b.vx)>0){
+     if(k===this.king){if(this.kubbs.every(q=>q.down)){k.down=true;this.score[p]+=5;banner('KONGEN FALT! +5','#ffd84a',56,90);SFX.cheer();confetti(k.x,KB.GY-80,60);this.n=5;}
+      else{k.wob=40;this.score[p]-=2;banner('Au! Kongen er hellig … −2','#ff8a8a',38,80);SFX.groan();}}
+     else{k.down=true;this.score[p]++;banner('KUBB! +1',PCOL[p],48,50);SFX.thunk();if(this.kubbs.every(q=>q.down))banner('ALLE KUBBENE NEDE! Ta kongen!','#ffd84a',36,80);}
+     b.vx=-b.vx*0.25;b.vy=-2;b.slide=false;this.hitAny=true;break;}}
+    if(b.y>=KB.GY-4&&!b.slide){b.y=KB.GY-4;b.gr=true;if(b.vy>2.5){b.vy=-b.vy*0.25;b.vx*=0.55;SFX.thud();}else{b.vy=0;b.slide=true;b.rot=Math.round(b.rot/Math.PI)*Math.PI;}}}
+   if((b.slide&&Math.abs(b.vx)<0.25)||b.x>W+40||b.x<-40||this.t>220){if(!this.hitAny)SFX.groan();this.ph='next';this.t=0;}
+  } else if(this.ph==='next'){if(this.t>40){this.n++;if(this.n>=6){if(this.p===0){this.p=1;this.n=0;this.setup();banner(shortName(chOf(1)).toUpperCase()+' KASTER','#fff',40,60);}else{this.done=true;return;}}this.newThrow();}}
+ },
+ draw(){const c=ctx,p=this.p,ch=chOf(p);
+  const sk=c.createLinearGradient(0,0,0,KB.GY);sk.addColorStop(0,'#6ab4f0');sk.addColorStop(1,'#d8eefc');c.fillStyle=sk;c.fillRect(0,0,W,KB.GY);
+  c.fillStyle='#fff8';for(let k=0;k<4;k++){const x=((k*260+G.t*0.2)%1200)-120;c.beginPath();c.ellipse(x,70+k*18,60,16,0,0,7);c.fill();}
+  // leirstedet i bakgrunnen
+  c.fillStyle='#7a9a6a';c.beginPath();c.moveTo(0,330);c.quadraticCurveTo(300,250,620,320);c.quadraticCurveTo(820,280,W,310);c.lineTo(W,KB.GY);c.lineTo(0,KB.GY);c.fill();
+  c.fillStyle='#b84a3a';c.fillRect(560,250,190,90);c.fillStyle='#6a2a22';c.beginPath();c.moveTo(550,252);c.lineTo(655,200);c.lineTo(760,252);c.fill();c.fillStyle='#fff';for(let k=0;k<4;k++)c.fillRect(578+k*44,272,22,26);c.fillRect(640,300,24,40);
+  c.fillStyle='#fff';c.fillRect(600,214,110,24);logo('nyfull',655,226,100);
+  for(let k=0;k<9;k++){const x=30+k*60+(k%2)*20,y=330+(k%3)*6;c.fillStyle='#2f6a3a';c.beginPath();c.moveTo(x,y-80);c.lineTo(x-24,y);c.lineTo(x+24,y);c.fill();}
+  c.fillStyle='#4f9a3a';c.fillRect(0,KB.GY-30,W,H);c.fillStyle='#5aa844';c.fillRect(0,KB.GY,W,H-KB.GY);
+  c.strokeStyle='rgba(255,255,255,0.7)';c.lineWidth=3;for(const x of [KB.SX+20,this.king.x,890]){c.beginPath();c.moveTo(x-10,KB.GY+24);c.lineTo(x+10,KB.GY-12);c.stroke();}
+  // kubbene og kongen
+  const block=(k,crown)=>{c.save();c.translate(k.x+(k.wob?Math.sin(k.wob*0.8)*k.wob*0.12:0),KB.GY);c.rotate(k.rot);c.fillStyle=crown?'#d8b070':'#c9a06a';c.strokeStyle='#5a3a1a';c.lineWidth=2;c.fillRect(-k.w/2,-k.h,k.w,k.h);c.strokeRect(-k.w/2,-k.h,k.w,k.h);
+   c.strokeStyle='rgba(90,58,26,0.4)';c.lineWidth=1;for(let y=-k.h+6;y<0;y+=7){c.beginPath();c.moveTo(-k.w/2+2,y);c.lineTo(k.w/2-2,y);c.stroke();}
+   if(crown){c.fillStyle='#ffd84a';c.strokeStyle='#5a3a1a';c.lineWidth=1.5;c.beginPath();c.moveTo(-k.w/2,-k.h);for(let i=0;i<=4;i++)c.lineTo(-k.w/2+i*k.w/4,-k.h-(i%2?4:12));c.lineTo(k.w/2,-k.h);c.closePath();c.fill();c.stroke();}
+   c.restore();};
+  this.kubbs.forEach(k=>block(k,false));block(this.king,true);
+  // kasteren
+  c.save();c.translate(KB.SX-24,KB.GY);c.scale(0.8,0.8);const after=this.ph!=='aim',hold=this.ph==='aim'&&this.held;
+  drawFig(c,ch,{st:'idle',walk:0,t:G.t,smile:true,crouch:hold&&this.m>0.6,arms:after&&this.t<24?sh=>({ba:[0,sh+10,18,sh-14,34,sh-40],fa:[4,sh+10,24,sh-16,40,sh-42]}):hold?sh=>({ba:[0,sh+10,-14,sh+30,-30,sh+50],fa:[4,sh+10,-10,sh+32,-26,sh+52]}):null});c.restore();
+  // pinnen
+  const stick=(x,y,r)=>{c.save();c.translate(x,y);c.rotate(r);c.fillStyle='#e8d0a0';c.strokeStyle='#5a3a1a';c.lineWidth=1.5;c.fillRect(-15,-3,30,6);c.strokeRect(-15,-3,30,6);c.restore();};
+  if(this.ph==='aim'){const r=this.ang[p]*Math.PI/180;c.save();c.setLineDash([6,6]);c.strokeStyle=PCOL[p];c.lineWidth=3;c.beginPath();c.moveTo(KB.SX,KB.SY);c.lineTo(KB.SX+Math.cos(r)*80,KB.SY-Math.sin(r)*80);c.stroke();c.restore();ptxt(Math.round(this.ang[p])+'°',KB.SX+Math.cos(r)*96,KB.SY-Math.sin(r)*96,13,'#fff','center','bold');stick(KB.SX-8,KB.SY+(this.held?6:0),-r);}
+  else if(this.bat)stick(this.bat.x,this.bat.y,this.bat.rot);
+  for(let k=0;k<6-this.n-(this.ph==='aim'?1:0);k++)stick(40+k*12,KB.GY+30,Math.PI/2);
+  // kraftmåler
+  {const mx=KB.SX+70,my=250,mh=150;panel(mx-6,my-6,30,mh+12,'rgba(8,10,24,0.8)');const g=c.createLinearGradient(0,my+mh,0,my);g.addColorStop(0,'#3ab0ff');g.addColorStop(0.6,'#7dff8a');g.addColorStop(1,'#ff4a4a');c.fillStyle=g;const m=this.ph==='aim'?this.m:(this.lastM||0);c.fillRect(mx,my+mh*(1-m),18,mh*m);}
+  sportHud(this,p);ptxt('Pinne '+Math.min(6,this.n+1)+' av 6 · kubber nede: '+this.kubbs.filter(k=>k.down).length+' av 5',480,78,14,'#fff','center','bold');
+  if(this.ph==='aim'&&!G.pl[p].cpu&&this.t<300)hint(this.held?'SLIPP for å kaste!':'▲ ▼ vinkel · HOLD for kraft, SLIPP for å kaste',520);
+ }
+};
+
+// ================== 15. SEKKELØP ==================
+const SKLEN=50,SKHD=26,SKBUF=8;
+const SEKK={id:'sekk',short:'Sekkeløp',name:'Sekkeløp – 50 m',icon:'🥔',place:'Leirplassen på 17. mai',lower:true,
+ howto:['Trykk når sekken treffer bakken, så hopper du videre. Finn rytmen!','Trykker du midt i et hopp, snubler du og faller.','Treffer du landingen perfekt, øker farten. Venter du for lenge, mister du fart.','To spillere: Spiller 1 hopper med F, spiller 2 med Enter.'],
+ fmt:v=>v>=99?'–':v.toFixed(2).replace('.',',')+' s',
+ init(){this.done=false;this.score=[99,99];this.r=[0,1].map(()=>({x:0,air:0,spd:1.0,combo:0,fall:0,fin:null,buf:false,gt:0,hd:0,perf:0,cpuP:-1}));this.ph='set';this.t=0;this.clock=0;this.goT=150+Math.floor(rnd(0,40));},
+ hop(R,i){const ch=chOf(i);R.air=SKHD;R.hd=R.spd*(0.94+0.06*ch.spd);R.gt=0;R.buf=false;tone(200+R.combo*30,0.05,'triangle',0.05);},
+ update(){this.t++;
+  if(this.ph==='set'){if(this.t===20)banner('Klar …','#fff',48,50);if(this.t===85){banner('Ferdig …','#fff',48,50);SFX.beep();}if(this.t===this.goT){banner('HOPP!','#7dff8a',96,50);SFX.go();this.ph='run';this.clock=0;}return;}
+  this.clock+=1/60;
+  for(let i=0;i<2;i++){const R=this.r[i],cpu=G.pl[i].cpu;if(R.perf>0)R.perf--;
+   if(R.fin!=null||this.ph!=='run'){if(R.air>0){R.air--;R.x+=R.hd/SKHD;}continue;}
+   if(R.fall>0){R.fall--;if(R.fall===0){R.spd=0.9;R.combo=0;}continue;}
+   let press=false;
+   if(cpu){if(R.cpuP<0){const perf=Math.random()<0.5+0.45*SK();R.cpuP=perf?SKHD-Math.floor(rnd(1,SKBUF)):SKHD+Math.floor(rnd(2,12));if(Math.random()<(1-SK())*0.07)R.cpuP=Math.floor(rnd(4,12));}
+    const el=R.air>0?SKHD-R.air:SKHD+R.gt;if(el>=R.cpuP){press=true;R.cpuP=-1;}}
+   else press=inp(i).pa;
+   if(R.air>0){
+    if(press){if(R.air<=SKBUF)R.buf=true;else{R.fall=50;R.air=0;R.combo=0;R.buf=false;noise(0.2,0.4,400);if(!cpu||humans()===0)banner(shortName(chOf(i)).toUpperCase()+' SNUBLET!',PCOL[i],36,50);}}
+    if(R.air>0){R.air--;R.x+=R.hd/SKHD;
+     if(R.air===0){SFX.step();if(R.buf){R.combo=Math.min(8,R.combo+1);R.spd=Math.min(2.15,1.0+R.combo*0.15);R.perf=20;this.hop(R,i);}}}
+   } else {R.gt++;if(R.gt>4)R.spd=Math.max(0.9,R.spd-0.025);if(R.gt>10)R.combo=0;if(press)this.hop(R,i);}
+   if(R.x>=SKLEN&&R.fin==null){R.fin=Math.round(this.clock*100)/100;this.score[i]=R.fin;SFX.cheer();}}
+  if(this.ph==='run'&&(this.r.every(R=>R.fin!=null)||this.clock>60)){this.ph='end';this.t=0;const w=this.score[0]<this.score[1]?0:this.score[1]<this.score[0]?1:-1;banner(w<0?'Dødt løp!':shortName(chOf(w)).toUpperCase()+' VANT!','#ffd84a',52,140);if(w>=0)confetti(480,180,50);}
+  if(this.ph==='end'&&this.t>170)this.done=true;
+ },
+ draw(){const c=ctx,S=17,lead=Math.max(this.r[0].x,this.r[1].x),camx=clamp(lead-12,-4,SKLEN-30);const sx=x=>150+(x-camx)*S;
+  const sk=c.createLinearGradient(0,0,0,260);sk.addColorStop(0,'#5aa8ee');sk.addColorStop(1,'#cfe8ff');c.fillStyle=sk;c.fillRect(0,0,W,260);
+  // flagg og folk
+  const px=camx*S*0.4;
+  for(let k=-1;k<14;k++){const x=((k*90-px)%1260+1260)%1260-120;c.strokeStyle='#666';c.lineWidth=1;c.beginPath();c.moveTo(x,40);c.quadraticCurveTo(x+45,62,x+90,40);c.stroke();
+   for(let j=0;j<4;j++){const fx=x+12+j*20,fy=46+Math.sin((j+0.5)/4*Math.PI)*14;c.fillStyle=['#ba0c2f','#fff','#00205b','#fff'][j];c.beginPath();c.moveTo(fx-6,fy);c.lineTo(fx+6,fy);c.lineTo(fx,fy+14);c.fill();}}
+  c.fillStyle='#8ab870';c.fillRect(0,200,W,70);
+  for(let k=0;k<40;k++){const x=((k*31-camx*S*0.7)%1240+1240)%1240-140,y=226+(k%3)*12,b=Math.abs(Math.sin(G.t*0.12+k))*(this.ph==='end'?5:2);c.fillStyle=['#ba0c2f','#fff','#00205b','#f39c12','#27ae60'][k%5];c.fillRect(x-6,y-b,12,16);c.fillStyle='#efc6a0';c.beginPath();c.arc(x,y-6-b,6,0,7);c.fill();if(k%4===0){c.strokeStyle='#555';c.beginPath();c.moveTo(x+6,y-b);c.lineTo(x+10,y-24-b);c.stroke();c.fillStyle='#ba0c2f';c.fillRect(x+10,y-30-b,12,8);c.fillStyle='#fff';c.fillRect(x+13,y-30-b,2,8);c.fillRect(x+10,y-27-b,12,2);}}
+  c.fillStyle='#5fae4a';c.fillRect(0,270,W,H-270);
+  c.strokeStyle='#fff';c.lineWidth=3;for(const y of[290,400,510]){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
+  for(let m=0;m<=SKLEN;m+=10){const X=sx(m);if(X<-30||X>W+30)continue;c.lineWidth=m===0||m===SKLEN?6:2;c.strokeStyle='rgba(255,255,255,0.8)';c.beginPath();c.moveTo(X,290);c.lineTo(X-18,510);c.stroke();ptxt(m+' m',X-18,528,13,'#fff','center','bold');}
+  {const X=sx(SKLEN);if(X>-100&&X<W+100){c.fillStyle='#ddd';c.fillRect(X-4,150,8,142);c.fillRect(X+140,150,8,142);c.fillStyle=NLMRED;c.fillRect(X-4,140,152,30);txt('MÅL',X+72,156,18,'#fff','center',false);}}
+  // hopperne
+  for(let i=0;i<2;i++){const R=this.r[i],ch=chOf(i),base=i?496:386,hop=R.air>0?Math.sin(Math.PI*(1-R.air/SKHD))*(30+R.hd*10):0;
+   c.fillStyle='rgba(0,0,0,0.25)';c.beginPath();c.ellipse(sx(R.x),base+2,26-hop*0.2,6,0,0,7);c.fill();
+   c.save();c.translate(sx(R.x),base-hop);c.scale(0.62,0.62);if(R.fall>0)c.rotate(-1.35);else if(R.air>0)c.rotate(0.12);
+   drawFig(c,ch,{st:this.ph==='end'&&R.fin!=null&&R.fin<=Math.min(...this.score)?'win':'idle',air:R.air>0,walk:0,t:G.t,smile:R.perf>0,arms:sh=>({ba:[0,sh+10,-6,sh+36,8,sh+58],fa:[4,sh+10,10,sh+36,16,sh+58]})});
+   c.fillStyle='#c8a46a';c.strokeStyle='#5a3a1a';c.lineWidth=3;c.beginPath();c.moveTo(-26,-66);c.lineTo(28,-66);c.lineTo(32,2);c.lineTo(-30,2);c.closePath();c.fill();c.stroke();
+   c.fillStyle='rgba(90,58,26,0.35)';c.fillRect(-20,-50,44,3);c.fillRect(-22,-30,48,3);ptxt('POTET',2,-16,12,'#5a3a1a','center','bold');
+   c.restore();
+   if(R.perf>0)txt('PERFEKT!',sx(R.x),base-hop-130,14,'#ffd84a');
+   if(R.fin!=null)txt(R.fin.toFixed(2).replace('.',',')+' s',sx(R.x)+60,base-110,18,PCOL[i]);
+   // rytmemåler
+   if(!G.pl[i].cpu&&this.ph==='run'&&R.fin==null){const bx=sx(R.x)-30,by=base-150;c.fillStyle='rgba(8,10,24,0.7)';c.fillRect(bx-2,by-2,64,12);c.fillStyle='rgba(125,255,138,0.6)';c.fillRect(bx+60*(1-SKBUF/SKHD),by,60*SKBUF/SKHD,8);
+    const f=R.air>0?1-R.air/SKHD:1;c.fillStyle=R.air>0?'#fff':'#ffd84a';c.fillRect(bx+60*f-2,by-3,4,14);}}
+  panel(330,70,300,26,'rgba(8,10,24,0.7)',false);c.fillStyle='rgba(255,255,255,0.3)';c.fillRect(345,82,270,2);for(let i=0;i<2;i++){c.fillStyle=PCOL[i];c.beginPath();c.arc(345+270*clamp(this.r[i].x/SKLEN,0,1),83,7,0,7);c.fill();}
+  sportHud(this,-1);txt(this.clock.toFixed(2).replace('.',','),480,34,24,'#fff');
+  if(this.ph!=='end'){const hm=humans();if(hm===2)hint('Spiller 1: F når sekken lander · Spiller 2: Enter',H-62);else if(hm===1)hint('Trykk når sekken lander (grønt felt) – ikke midt i hoppet!',H-62);}
+ }
+};
+
+const SPORTS=[BOWL,PEN,SKI,LANG,SPR,GOLF,ARCH,VB,TEN,BASK,DART,BASE,CURL,KUBB,SEKK];
 // ================== SPILLTILSTAND ==================
 const G={scene:'title',t:0,pl:[{ci:0,cpu:false},{ci:4,cpu:true}],np:1,diff:1,mode:'fest',sport:null,festIdx:0,festPts:[0,0],festLog:[],menuIdx:0,parts:[],banner:null,paused:false,pauseIdx:0,sel:null,showHelp:false,result:null};
 const DIFFS=['Lett','Middels','Vanskelig'];
-function setScene(s){G.scene=s;G.t=0;G.menuIdx=0;G.banner=null;}
+function setScene(s){if(s==='menu'&&G.prevDiff!=null){G.diff=G.prevDiff;G.prevDiff=null;}G.scene=s;G.t=0;G.menuIdx=0;G.banner=null;}
 function bg(c1,c2){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
 function rays(x,y,col){for(let i=0;i<16;i++){ctx.save();ctx.translate(x,y);ctx.rotate(G.t*0.003+i*Math.PI/8);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(900,-70);ctx.lineTo(900,70);ctx.fill();ctx.restore();}}
 
@@ -1582,18 +1801,21 @@ function drwTitle(){
 function menuItems(){return[
  {label:'🏆  Sportsfest – alle '+SPORTS.length+' grener',fn:()=>{G.mode='fest';startSelect();}},
  {label:'🎯  Velg én gren',fn:()=>{G.mode='one';startSelect();}},
+ {label:'📅  Dagens utfordring',fn:()=>{dagFetch();setScene('daily');}},
+ {label:'🏟️  Turnering (3–8 spillere)',fn:()=>setScene('tset')},
  ...(netAvail()?[{label:'🌐  Spill online mot en venn',fn:()=>{netHome();}}]:[]),
- {label:'Spillere:  ◀ '+(G.np===1?'1 (mot CPU)':'2 (samme tastatur)')+' ▶',fn:()=>{G.np=3-G.np;},side:()=>{G.np=3-G.np;}},
- {label:'Vanskelighetsgrad:  ◀ '+DIFFS[G.diff]+' ▶',fn:()=>{G.diff=(G.diff+1)%3;},side:d=>{G.diff=(G.diff+3+d)%3;}},
- {label:'Lyd: '+(soundOn?'PÅ':'AV')+'     Musikk: '+(musicOn?'PÅ':'AV'),fn:()=>{if(soundOn&&musicOn)musicOn=false;else if(soundOn){soundOn=false;}else{soundOn=true;musicOn=true;}}},
- {label:'Slik spiller du',fn:()=>{G.showHelp=true;}}];}
+ {label:'🏅  Medaljeskap',fn:()=>setScene('medals')},
+ {cfg:true,label:'Spillere:  ◀ '+(G.np===1?'1 (mot CPU)':'2 (samme tastatur)')+' ▶',fn:()=>{G.np=3-G.np;},side:()=>{G.np=3-G.np;}},
+ {cfg:true,label:'Vanskelighetsgrad:  ◀ '+DIFFS[G.diff]+' ▶',fn:()=>{G.diff=(G.diff+1)%3;},side:d=>{G.diff=(G.diff+3+d)%3;}},
+ {cfg:true,label:'Lyd: '+(soundOn?'PÅ':'AV')+'     Musikk: '+(musicOn?'PÅ':'AV'),fn:()=>{if(soundOn&&musicOn)musicOn=false;else if(soundOn){soundOn=false;}else{soundOn=true;musicOn=true;}}},
+ {cfg:true,label:'Slik spiller du',fn:()=>{G.showHelp=true;}}];}
 function updMenu(){if(G.showHelp){if(P(...CONFIRM,...BACK)){G.showHelp=false;SFX.back();}return;}if(P(...BACK)){SFX.back();setScene('title');return;}listNav(menuItems());}
 function drwMenu(){
  bg('#1a0a20','#3a0a18');rays(480,-100,'rgba(255,216,74,0.03)');
  logo('nyfull',480,48,200,1,'#ffffff');txt('NLM SPORT',480,98,40,'#ffd84a');
- listDraw(menuItems(),250,128,460,42,8,18);
+ {const items=menuItems(),nL=items.findIndex(it=>it.cfg);items.forEach((it,i)=>{const L=i<nL;button(it.label,L?60:520,140+(L?i:i-nL)*56,L?400:380,46,i===G.menuIdx,()=>{G.menuIdx=i;SFX.ok();it.fn();},17);});}
  ptxt(IS_TOUCH?'Trykk på et valg':'▲ ▼ velg · ◀ ▶ endre · ENTER bekreft · ESC tilbake',480,522,13,'#99a');
- logo('gammel',70,460,60,0.5,'#ffffff');
+ logo('gammel',710,440,70,0.5,'#ffffff');
  if(G.showHelp){HITS=[];panel(60,40,840,460,'rgba(6,8,20,0.96)','#ffd84a');txt('SLIK SPILLER DU',480,78,30,'#ffd84a');
   const rows=[['','SPILLER 1','SPILLER 2'],['Styr','W A S D','Piltastene'],['Handling','F eller MELLOMROM','ENTER eller L'],['Pause','ESC','ESC']];
   rows.forEach((r,i)=>{const y=126+i*34;txt(r[0],230,y,17,'#ffd84a','center',false);txt(r[1],450,y,17,i?'#fff':PCOL[0],'center',false);txt(r[2],700,y,17,i?'#fff':PCOL[1],'center',false);});
@@ -1602,35 +1824,37 @@ function drwMenu(){
   txt(IS_TOUCH?'Trykk for å lukke':'ENTER / ESC for å lukke',480,470,15,'#99a','center',false);hit(0,0,W,H,()=>{G.showHelp=false;});}
 }
 // ---------- velg utøver ----------
-const COLS=6,TW=78,TH=92,GX0=480-COLS*TW/2,GYY=80;
-function startSelect(){G.pl[0].cpu=false;G.pl[1].cpu=G.np===1;G.sel={c:[G.pl[0].ci,G.pl[1].ci],step:0};setScene('select');}
+const COLS=6,TW=78,TH=88,GX0=480-COLS*TW/2,GYY=66;
+function startSelect(){G.pl[0].cpu=false;G.pl[1].cpu=G.np===1;G.pl[0].fit=myFit();G.pl[1].fit=null;if(G.mode==='dag')G.pl[1]={ci:G.dag.opp,cpu:true};
+ if(!charOpen(G.pl[0].ci))G.pl[0].ci=0;if(!charOpen(G.pl[1].ci))G.pl[1].ci=4;G.sel={c:[G.pl[0].ci,G.pl[1].ci],step:0};setScene('select');}
 function selMove(dx,dy){const s=G.sel,i=s.step,n=CHARS.length+1;let c=s.c[i],col=c%COLS,row=Math.floor(c/COLS);const rows=Math.ceil(n/COLS);col=(col+dx+COLS)%COLS;row=(row+dy+rows)%rows;let nc=row*COLS+col;if(nc>=n)nc=n-1;s.c[i]=nc;SFX.menu();}
-function selConfirm(){const s=G.sel,i=s.step;let c=s.c[i];if(c===RANDOM_IDX){do{c=Math.floor(Math.random()*CHARS.length);}while(i===1&&c===s.c[0]);}s.c[i]=c;G.pl[i].ci=c;SFX.ok();
- if(i===0){s.step=1;if(s.c[1]===c||s.c[1]===RANDOM_IDX)s.c[1]=(c+4)%CHARS.length;}else{s.step=2;G.t=0;}}
-function afterSelect(){if(G.mode==='fest'){G.festIdx=0;G.festPts=[0,0];G.festLog=[];startIntro(SPORTS[0]);}else setScene('pick');}
+function selConfirm(){const s=G.sel,i=s.step;let c=s.c[i];if(c===RANDOM_IDX){const o=openChars().filter(k=>!(i===1&&k===s.c[0]));c=o[Math.floor(Math.random()*o.length)];}
+ if(!charOpen(c)){SFX.back();return;}s.c[i]=c;G.pl[i].ci=c;SFX.ok();
+ if(i===0){if(G.mode==='dag'){s.step=2;G.t=0;return;}s.step=1;if(s.c[1]===c||s.c[1]===RANDOM_IDX||!charOpen(s.c[1])){let k=(c+4)%CHARS.length;while(!charOpen(k)||k===c)k=(k+1)%CHARS.length;s.c[1]=k;}}else{s.step=2;G.t=0;}}
+function afterSelect(){if(G.mode==='fest'){G.festIdx=0;G.festPts=[0,0];G.festLog=[];startIntro(SPORTS[0]);}else if(G.mode==='dag')startIntro(G.dag.S);else setScene('pick');}
 function updSelect(){const s=G.sel;if(s.step===2){if(G.t>25)afterSelect();return;}
  const two=G.np===2&&s.step===1;
  const L=two?['ArrowLeft']:NAV.left,R=two?['ArrowRight']:NAV.right,U=two?['ArrowUp']:NAV.up,D=two?['ArrowDown']:NAV.down;
  if(P(...L))selMove(-1,0);if(P(...R))selMove(1,0);if(P(...U))selMove(0,-1);if(P(...D))selMove(0,1);
  if(P(...(two?['Enter','KeyL']:CONFIRM)))selConfirm();
- if(P(...BACK)){SFX.back();if(s.step===1)s.step=0;else setScene('menu');}}
+ if(P(...BACK)){SFX.back();if(s.step===1)s.step=0;else setScene(G.mode==='dag'?'daily':'menu');}}
 function statBar(label,v,x,y){ptxt(label,x,y,12,'#ccd','left','bold');ctx.fillStyle='rgba(255,255,255,0.12)';ctx.fillRect(x+74,y-6,110,12);const k=clamp((v-0.88)/0.26,0.05,1);ctx.fillStyle=k>0.7?'#7dff8a':k>0.4?'#ffd84a':'#ff9a6a';ctx.fillRect(x+74,y-6,110*k,12);}
 function drwSelect(){
  bg('#101a30','#2a1030');const s=G.sel;
- const who=s.step===0?'SPILLER 1: VELG UTØVER':G.np===2?'SPILLER 2: VELG UTØVER':'VELG MOTSTANDER (CPU)';
+ const who=G.mode==='dag'?'DAGENS UTFORDRING: VELG UTØVER':s.step===0?'SPILLER 1: VELG UTØVER':G.np===2?'SPILLER 2: VELG UTØVER':'VELG MOTSTANDER (CPU)';
  txt(s.step===2?'KLARE!':who,480,36,28,s.step===1?PCOL[1]:'#ffd84a');
  const n=CHARS.length+1;
  for(let i=0;i<n;i++){const x=GX0+(i%COLS)*TW,y=GYY+Math.floor(i/COLS)*TH;
   const gg=ctx.createLinearGradient(0,y,0,y+TH);gg.addColorStop(0,'#3a4a7a');gg.addColorStop(1,'#1a1a30');ctx.fillStyle=gg;ctx.fillRect(x+3,y+3,TW-6,TH-6);
   if(i<CHARS.length){ctx.save();ctx.beginPath();ctx.rect(x+3,y+3,TW-6,TH-22);ctx.clip();ctx.translate(x+TW/2,y+10+164*1.45);ctx.scale(1.45,1.45);drawFig(ctx,CHARS[i],{st:'idle',walk:0,t:0,smile:true});ctx.restore();
-   ctx.fillStyle='rgba(0,0,0,0.7)';ctx.fillRect(x+3,y+TH-21,TW-6,18);ptxt(shortName(CHARS[i]),x+TW/2,y+TH-12,11,'#fff','center','bold');}
+   ctx.fillStyle='rgba(0,0,0,0.7)';ctx.fillRect(x+3,y+TH-21,TW-6,18);ptxt(shortName(CHARS[i]),x+TW/2,y+TH-12,11,'#fff','center','bold');if(!charOpen(i))drawLockTile(x,y);}
   else{txt('?',x+TW/2,y+TH/2-6,46,'#ffd84a');ptxt('Tilfeldig',x+TW/2,y+TH-12,11,'#fff','center','bold');}
   hit(x,y,TW,TH,()=>{if(s.step>1)return;if(s.c[s.step]===i)selConfirm();else{s.c[s.step]=i;SFX.menu();}});}
  for(let p=0;p<2;p++){if(p>s.step)continue;const c=s.c[p],x=GX0+(c%COLS)*TW,y=GYY+Math.floor(c/COLS)*TH;ctx.strokeStyle=PCOL[p];ctx.lineWidth=(p<s.step)?6:(G.t%20<10?5:3);ctx.strokeRect(x+2+p*4,y+2+p*4,TW-4-p*8,TH-4-p*8);txt(p===1&&G.np===1?'CPU':'P'+(p+1),x+(p?TW-16:16),y+14,13,PCOL[p]);}
  for(let p=0;p<2;p++){const px=p?W-232:12,c=s.c[p];panel(px,64,220,460,'rgba(0,0,0,0.4)',p<s.step?PCOL[p]:false);
-  if(p>s.step){txt(G.np===1?'CPU':'SPILLER 2',px+110,260,26,'#556');continue;}
-  if(c>=CHARS.length){txt('?',px+110,240,90,'#ffd84a');txt('Tilfeldig',px+110,360,18,'#fff');continue;}
-  const ch=CHARS[c];ctx.save();ctx.translate(px+110,300);ctx.scale((p?-1:1)*1.2,1.2);drawFig(ctx,ch,{st:p<s.step?'win':'idle',walk:0,t:G.t,smile:true});ctx.restore();
+  if(p>s.step&&G.mode!=='dag'){txt(G.np===1?'CPU':'SPILLER 2',px+110,260,26,'#556');continue;}
+  if(c>=CHARS.length||!charOpen(c)){txt('?',px+110,240,90,'#ffd84a');txt('Tilfeldig',px+110,360,18,'#fff');continue;}
+  const ch=p===0&&G.pl[0].fit?dressed(CHARS[c],G.pl[0].fit):CHARS[c];ctx.save();ctx.translate(px+110,300);ctx.scale((p?-1:1)*1.2,1.2);drawFig(ctx,ch,{st:p<s.step?'win':'idle',walk:0,t:G.t,smile:true});ctx.restore();
   txt(ch.name,px+110,322,ch.name.length>17?14:17,PCOL[p]);ptxt('«'+ch.title+'»',px+110,342,12,'#ccd','center');
   statBar('Fart',ch.spd,px+18,366);statBar('Kraft',ch.pow,px+18,386);statBar('Presisjon',ch.pre,px+18,406);
   wrap(ch.bio,px+110,432,200,11,'#bbc');
@@ -1640,20 +1864,21 @@ function drwSelect(){
 // ---------- velg gren ----------
 function updPick(){const n=SPORTS.length;
  if(P(...NAV.left)){G.menuIdx=(G.menuIdx+n-1)%n;SFX.menu();}if(P(...NAV.right)){G.menuIdx=(G.menuIdx+1)%n;SFX.menu();}
- if(P(...NAV.up)){G.menuIdx=(G.menuIdx+n-4)%n;SFX.menu();}if(P(...NAV.down)){G.menuIdx=(G.menuIdx+4)%n;SFX.menu();}
+ if(P(...NAV.up)){G.menuIdx=(G.menuIdx+n-5)%n;SFX.menu();}if(P(...NAV.down)){G.menuIdx=(G.menuIdx+5)%n;SFX.menu();}
  if(P(...CONFIRM)){SFX.ok();startIntro(SPORTS[G.menuIdx]);}
  if(P(...BACK)){SFX.back();startSelect();}}
 function drwPick(){bg('#0e2030','#1a3020');txt('VELG GREN',480,44,34,'#ffd84a');
- SPORTS.forEach((S,i)=>{const x=34+(i%4)*226,y=74+Math.floor(i/4)*146,sel=i===G.menuIdx;panel(x,y,214,136,sel?'rgba(254,7,74,0.75)':'rgba(255,255,255,0.08)',sel?'#fff':'rgba(255,255,255,0.25)');
-  ctx.fillStyle='#000';ctx.font='46px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(S.icon,x+107,y+44);txt(S.name,x+107,y+92,S.name.length>15?15:18,'#fff','center',false);ptxt(S.place,x+107,y+116,12,'#dde','center');
-  hit(x,y,214,136,()=>{if(G.menuIdx===i||IS_TOUCH){SFX.ok();startIntro(S);}else{G.menuIdx=i;SFX.menu();}});});
+ SPORTS.forEach((S,i)=>{const x=22+(i%5)*184,y=74+Math.floor(i/5)*146,sel=i===G.menuIdx;panel(x,y,176,136,sel?'rgba(254,7,74,0.75)':'rgba(255,255,255,0.08)',sel?'#fff':'rgba(255,255,255,0.25)');
+  ctx.fillStyle='#000';ctx.font='46px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(S.icon,x+88,y+44);txt(S.name,x+88,y+90,S.name.length>18?12:S.name.length>13?14:17,'#fff','center',false);ptxt(S.place,x+88,y+114,S.place.length>26?10:11,'#dde','center');
+  hit(x,y,176,136,()=>{if(G.menuIdx===i||IS_TOUCH){SFX.ok();startIntro(S);}else{G.menuIdx=i;SFX.menu();}});});
  button('◀ Bytt utøvere',16,14,180,36,false,()=>{SFX.back();startSelect();},15);
  ptxt(IS_TOUCH?'Trykk på en gren':'Piltaster + ENTER · ESC: bytt utøvere',480,528,13,'#99a');}
 // ---------- intro ----------
 function startIntro(S){G.sport=S;setScene('intro');}
-function updIntro(){if(NET.on){if(G.t>=150)netStartPlay();return;}if(G.t>20&&P(...CONFIRM)){SFX.ok();startPlay();}if(P(...BACK)){SFX.back();if(G.mode==='fest')setScene('menu');else setScene('pick');}}
+function updIntro(){if(NET.on){if(G.t>=150)netStartPlay();return;}if(G.t>20&&P(...CONFIRM)){SFX.ok();startPlay();}if(P(...BACK)){SFX.back();if(G.mode==='fest')setScene('menu');else if(G.mode==='turn')setScene('tbr');else if(G.mode==='dag')setScene('daily');else setScene('pick');}}
 function drwIntro(){const S=G.sport;bg('#14102a','#2a0e1a');rays(480,120,'rgba(254,7,74,0.05)');
  if(G.mode==='fest')ptxt('SPORTSFEST · GREN '+(G.festIdx+1)+' AV '+SPORTS.length,480,30,14,'#c9b08a','center','bold');
+ if(G.mode==='dag')ptxt('DAGENS UTFORDRING',480,30,14,'#c9b08a','center','bold');if(G.mode==='turn')ptxt('TURNERING',480,30,14,'#c9b08a','center','bold');
  ctx.fillStyle='#000';ctx.font='60px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(S.icon,480,82);
  txt(S.name.toUpperCase(),480,140,38,'#ffd84a');ptxt(S.place,480,172,15,'#ccd','center');
  panel(250,196,460,30+S.howto.length*34,'rgba(8,10,24,0.7)');S.howto.forEach((h,i)=>wrap('• '+h,480,222+i*34,430,15,'#fff'));
@@ -1678,8 +1903,11 @@ function drwPlay(){G.sport.draw();drawParts();drawBanner();
 // ---------- resultat for en gren ----------
 function finishSport(){const S=G.sport,a=S.score[0],b=S.score[1];let w=a===b?-1:(S.lower?(a<b?0:1):(a>b?0:1));G.result={w,sc:[a,b]};
  if(G.mode==='fest'){if(w<0){G.festPts[0]++;G.festPts[1]++;}else G.festPts[w]+=3;G.festLog.push({S,w,sc:[a,b]});}
+ afterSport(S,w,a);if(G.mode==='turn')tResult(w);
  setScene('sres');MUS.track=null;musicTrack('win');if(w>=0)confetti(w?700:260,200,70);}
 function sresItems(){if(NET.on)return netSresItems();if(G.mode==='fest'){const last=G.festIdx>=SPORTS.length-1;return[{label:last?'Se sluttresultatet':'Neste gren ▶',fn:()=>{if(last){setScene('festend');if(!G.pl[0].cpu&&G.pl[1].cpu&&window.__nlm)window.__nlm('nlm-sport',G.festPts[0]);}else{G.festIdx++;startIntro(SPORTS[G.festIdx]);}}},{label:'Avslutt sportsfesten',fn:()=>setScene('menu')}];}
+ if(G.mode==='dag')return[{label:'Prøv igjen',fn:()=>startIntro(G.sport)},{label:'Dagens utfordring',fn:()=>{dagFetch();setScene('daily');}},{label:'Hovedmeny',fn:()=>setScene('menu')}];
+ if(G.mode==='turn')return G.result.w<0?[{label:'Uavgjort – omkamp!',fn:()=>startIntro(G.sport)}]:[{label:'Til turneringen ▶',fn:()=>setScene('tbr')}];
  return[{label:'Spill igjen',fn:()=>startIntro(G.sport)},{label:'Velg en annen gren',fn:()=>setScene('pick')},{label:'Hovedmeny',fn:()=>setScene('menu')}];}
 function updSres(){if(G.t<30)return;const it=sresItems();if(it.length)listNav(it);}
 function drwSres(){const S=G.sport,r=G.result;bg('#101a30','#2a1030');rays(r.w<0?480:r.w?720:240,300,'rgba(255,216,74,0.05)');
@@ -1687,7 +1915,8 @@ function drwSres(){const S=G.sport,r=G.result;bg('#101a30','#2a1030');rays(r.w<0
  for(let i=0;i<2;i++){const ch=chOf(i),x=i?720:240,won=r.w===i;ctx.save();ctx.translate(x,392);ctx.scale((i?-1:1)*1.2,1.2);drawFig(ctx,ch,{st:won?'win':r.w<0?'idle':'sad',walk:0,t:G.t,smile:won});ctx.restore();
   txt(ch.name,x,420,18,PCOL[i]);txt(S.fmt(r.sc[i]),x,456,32,won?'#7dff8a':'#fff');if(won)txt('VINNER!',x,140,26,'#ffd84a');}
  if(r.w<0)txt('UAVGJORT!',480,140,40,'#fff');
- else{const ch=chOf(r.w);panel(330,180,300,110,'rgba(255,255,255,0.08)');wrap('«'+ch.quote+'»',480,210,270,15,'#fff');}
+ if(G.notes&&G.notes.length){panel(320,170,320,124,'rgba(125,255,138,0.1)','#7dff8a');let y=192;for(const n of G.notes)y=wrap(n,480,y,296,14,'#b8ffc0')+20;}
+ else if(r.w>=0){const ch=chOf(r.w);panel(330,180,300,110,'rgba(255,255,255,0.08)');wrap('«'+ch.quote+'»',480,210,270,15,'#fff');}
  if(G.mode==='fest')ptxt('Sportsfest-stilling: '+G.festPts[0]+' – '+G.festPts[1],480,310,16,'#ffd84a','center','bold');
  if(G.t>=30)listDraw(sresItems(),360,340,240,42,8,17);
  if(NET.on&&NET.me!==0)ptxt('Verten velger hva dere gjør nå …',480,360,16,'#fff','center','bold');}
@@ -1701,8 +1930,8 @@ function drwFest(){bg('#3a2a08','#140c20');const a=G.festPts[0],b=G.festPts[1],w
  const order=w<0?[0,1]:[w,1-w];
  for(let k=0;k<2;k++){const i=order[k],ch=chOf(i),x=w<0?(k?630:330):(k?630:480),y=w<0?400:(k?400:360);ctx.save();ctx.translate(x,y);ctx.scale(1.35,1.35);drawFig(ctx,ch,{st:k===0||w<0?'win':'idle',walk:0,t:G.t,smile:true});ctx.restore();txt(shortName(ch)+': '+G.festPts[i]+' p',x,y+110-(y-360),16,PCOL[i]);}
  logo('nyfull',480,510,200,0.9,'#ffffff');
- panel(40,90,250,40+G.festLog.length*30,'rgba(8,10,24,0.7)');ptxt('Grenvinnere',165,110,14,'#ffd84a','center','bold');
- G.festLog.forEach((l,j)=>{ptxt(l.S.icon+' '+l.S.short,55,140+j*30,13,'#fff','left');ptxt(l.w<0?'Uavgjort':shortName(chOf(l.w)),278,140+j*30,13,l.w<0?'#ccd':PCOL[l.w],'right','bold');});
+ panel(40,90,250,40+G.festLog.length*25,'rgba(8,10,24,0.7)');ptxt('Grenvinnere',165,110,14,'#ffd84a','center','bold');
+ G.festLog.forEach((l,j)=>{ptxt(l.S.icon+' '+l.S.short,55,135+j*25,13,'#fff','left');ptxt(l.w<0?'Uavgjort':shortName(chOf(l.w)),278,135+j*25,13,l.w<0?'#ccd':PCOL[l.w],'right','bold');});
  if(w>=0){panel(670,100,260,100,'rgba(255,255,255,0.08)');wrap('«'+chOf(w).quote+'»',800,130,230,14,'#fff');}
  if(G.t>=40)listDraw(festItems(),700,230,230,44,10,17);
  if(G.t%90===0)confetti(rnd(200,760),60,30);}
@@ -1816,7 +2045,7 @@ function updNSel(){const me=NET.me,s=NET.sel[me];
   if(P(...NAV.left)){s.c=(s.c+n-1)%n;ch=true;}if(P(...NAV.right)){s.c=(s.c+1)%n;ch=true;}
   if(P(...NAV.up)){s.c=(s.c+n-COLS)%n;ch=true;}if(P(...NAV.down)){s.c=(s.c+COLS)%n;ch=true;}
   if(ch){SFX.menu();netSend('sel',{c:s.c,r:false});}
-  if(P(...CONFIRM)){s.ready=true;SFX.ok();netSend('sel',{c:s.c,r:true});}}
+  if(P(...CONFIRM)){if(!charOpen(s.c))SFX.back();else{s.ready=true;SFX.ok();netSend('sel',{c:s.c,r:true});}}}
  else if(P(...BACK)){s.ready=false;SFX.back();netSend('sel',{c:s.c,r:false});}
  if(!s.ready&&P(...BACK)&&G.t>5){netLeave();return;}
  G.pl[0].ci=NET.sel[0].c;G.pl[1].ci=NET.sel[1].c;
@@ -1826,7 +2055,7 @@ function drwNSel(){bg('#101a30','#2a1030');txt('ONLINE: VELG UTØVER',480,36,28,
  for(let i=0;i<n;i++){const x=GX0+(i%COLS)*TW,y=GYY+Math.floor(i/COLS)*TH;
   const gg=ctx.createLinearGradient(0,y,0,y+TH);gg.addColorStop(0,'#3a4a7a');gg.addColorStop(1,'#1a1a30');ctx.fillStyle=gg;ctx.fillRect(x+3,y+3,TW-6,TH-6);
   ctx.save();ctx.beginPath();ctx.rect(x+3,y+3,TW-6,TH-22);ctx.clip();ctx.translate(x+TW/2,y+10+164*1.45);ctx.scale(1.45,1.45);drawFig(ctx,CHARS[i],{st:'idle',walk:0,t:0,smile:true});ctx.restore();
-  ctx.fillStyle='rgba(0,0,0,0.7)';ctx.fillRect(x+3,y+TH-21,TW-6,18);ptxt(shortName(CHARS[i]),x+TW/2,y+TH-12,11,'#fff','center','bold');
+  ctx.fillStyle='rgba(0,0,0,0.7)';ctx.fillRect(x+3,y+TH-21,TW-6,18);ptxt(shortName(CHARS[i]),x+TW/2,y+TH-12,11,'#fff','center','bold');if(!charOpen(i))drawLockTile(x,y);
   hit(x,y,TW,TH,()=>{const s=NET.sel[NET.me];if(s.ready)return;if(s.c===i){s.ready=true;SFX.ok();}else{s.c=i;SFX.menu();}netSend('sel',{c:s.c,r:s.ready});});}
  for(let p=0;p<2;p++){const c=NET.sel[p].c,x=GX0+(c%COLS)*TW,y=GYY+Math.floor(c/COLS)*TH;ctx.strokeStyle=PCOL[p];ctx.lineWidth=NET.sel[p].ready?6:(G.t%20<10?5:3);ctx.strokeRect(x+2+p*4,y+2+p*4,TW-4-p*8,TH-4-p*8);txt(p===NET.me?'DEG':'VENN',x+(p?TW-20:20),y+14,11,PCOL[p]);}
  for(let p=0;p<2;p++){const px=p?W-232:12,c=NET.sel[p].c,ch=CHARS[c];panel(px,64,220,460,'rgba(0,0,0,0.4)',NET.sel[p].ready?PCOL[p]:false);
@@ -1894,9 +2123,166 @@ function netSresItems(){if(NET.me!==0)return[];
 function updOnline(){if(P(...BACK)&&!NET.on)setScene('menu');}
 function drwOnline(){bg('#101a30','#2a1030');rays(480,-100,'rgba(255,216,74,0.03)');logo('nyfull',480,48,200,1,'#ffffff');txt('NLM SPORT ONLINE',480,98,36,'#ffd84a');}
 addEventListener('load',()=>{const m=/^#rom=([A-Za-z]{4})/.exec(location.hash);if(m&&netAvail()){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{setScene('online');netConnect(m[1].toUpperCase(),1);},80);}});
+// ================== LAGRING, MEDALJER OG OPPLÅSING ==================
+const SAVEKEY='nlmsport-lagring';
+let SAVE=(()=>{try{return JSON.parse(localStorage.getItem(SAVEKEY))||{};}catch(e){return {};}})();
+if(!SAVE.m||typeof SAVE.m!=='object')SAVE.m={};
+function saveSave(){try{localStorage.setItem(SAVEKEY,JSON.stringify(SAVE));}catch(e){}}
+const MEDAL=['🥉','🥈','🥇'],MEDALN=['bronse','sølv','gull'];
+function medalCount(){return SPORTS.filter(S=>SAVE.m[S.id]!=null).length;}
+function goldCount(){return SPORTS.filter(S=>SAVE.m[S.id]===2).length;}
+const UNLOCKS=[
+ {id:'leir',kind:'char',name:'Leirsjefen',need:'Vinn medalje i 4 grener',prog:()=>[medalCount(),4]},
+ {id:'nlm',kind:'fit',name:'NLM-drakt',need:'Vinn medalje i 8 grener',prog:()=>[medalCount(),8]},
+ {id:'kjokken',kind:'char',name:'Kjøkkensjefen',need:'Ta gull i 6 grener',prog:()=>[goldCount(),6]},
+ {id:'gull',kind:'fit',name:'Gulldrakt',need:'Ta gull i alle '+SPORTS.length+' grener',prog:()=>[goldCount(),SPORTS.length]}];
+function unlocked(id){const u=UNLOCKS.find(u=>u.id===id);if(!u)return false;const p=u.prog();return p[0]>=p[1];}
+function charOpen(i){const ch=CHARS[i];return !ch||!ch.lock||unlocked(ch.lock);}
+function openChars(){return CHARS.map((c,i)=>i).filter(charOpen);}
+const FITS={nlm:{suit:'#fe074a',pants:'#1c1c2c',tie:'#ffffff',shirt:'#fe074a'},gull:{suit:'#e2b42a',pants:'#a8841a',tie:'#fff3b0',shirt:'#e2b42a'}};
+const FITNAME={'':'Vanlige klær',nlm:'NLM-drakt',gull:'Gulldrakt'};
+const _DR={};
+function dressed(ch,f){const k=ch.name+'|'+f;if(!_DR[k]){const o=FITS[f];_DR[k]=Object.assign({},ch,ch.mascot?{suit:o.suit,pants:o.pants,tie:o.suit}:{suit:o.suit,pants:o.pants,tie:o.tie,shirt:o.shirt,casual:true,sweater:true,crew:true,plain:true,collar:false,check:false,coat:false});}return _DR[k];}
+function myFit(){const f=SAVE.fit;return f&&FITS[f]&&unlocked(f)?f:null;}
+function drawLockTile(x,y){ctx.fillStyle='rgba(0,0,0,0.82)';ctx.fillRect(x+3,y+3,TW-6,TH-6);ctx.fillStyle='#000';ctx.font='30px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🔒',x+TW/2,y+TH/2-8);ptxt('Hemmelig',x+TW/2,y+TH-12,11,'#ccd','center','bold');}
+
+// medaljer og annet etter hver gren
+function afterSport(S,w,a){G.notes=[];if(NET.on)return;
+ if(!G.pl[0].cpu&&G.pl[1].cpu&&w===0&&G.mode!=='turn'){const tier=G.diff,old=SAVE.m[S.id];
+  if(old==null||tier>old){const before=UNLOCKS.filter(u=>unlocked(u.id)).map(u=>u.id);SAVE.m[S.id]=tier;saveSave();
+   G.notes.push('Ny medalje: '+MEDAL[tier]+' '+MEDALN[tier]+' i '+S.short.toLowerCase()+'!');setTimeout(()=>SFX.fanfare(),300);
+   for(const u of UNLOCKS)if(unlocked(u.id)&&!before.includes(u.id))G.notes.push('🔓 Låst opp: '+u.name+'!');}}
+ if(G.mode==='dag')dagRecord(S,a);}
+
+// ---------- medaljeskap ----------
+function fitList(){return [''].concat(Object.keys(FITS).filter(unlocked));}
+function cycleFit(d){const L=fitList();let i=L.indexOf(SAVE.fit||'');if(i<0)i=0;SAVE.fit=L[(i+d+L.length)%L.length]||'';saveSave();}
+function medalItems(){return[{label:'Drakt:  ◀ '+FITNAME[myFit()||'']+' ▶',fn:()=>cycleFit(1),side:d=>cycleFit(d)},{label:'Tilbake',fn:()=>setScene('menu')}];}
+function updMedals(){if(P(...BACK)){SFX.back();setScene('menu');return;}listNav(medalItems());}
+function drwMedals(){bg('#2a1a08','#100c20');rays(320,240,'rgba(255,216,74,0.04)');txt('MEDALJESKAP',320,40,36,'#ffd84a');
+ const cnt=[0,1,2].map(t=>SPORTS.filter(S=>SAVE.m[S.id]===t).length);ptxt('🥇 '+cnt[2]+'    🥈 '+cnt[1]+'    🥉 '+cnt[0],320,76,18,'#fff','center','bold');
+ SPORTS.forEach((S,i)=>{const x=20+(i%5)*122,y=96+Math.floor(i/5)*104,m=SAVE.m[S.id];panel(x,y,114,96,m!=null?'rgba(255,216,74,0.12)':'rgba(255,255,255,0.05)',m===2?'#ffd84a':'rgba(255,255,255,0.2)');
+  ctx.fillStyle='#000';ctx.font='26px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(S.icon,x+30,y+28);
+  if(m!=null){ctx.font='34px serif';ctx.fillText(MEDAL[m],x+80,y+32);}else ptxt('–',x+80,y+30,22,'#667','center','bold');
+  ptxt(S.short,x+57,y+66,12,'#fff','center','bold');ptxt(m!=null?MEDALN[m]:'ingen ennå',x+57,y+82,11,m!=null?'#ffd84a':'#889','center');});
+ wrap('Slå CPU-en i en gren for å få medalje: Lett gir bronse, Middels sølv og Vanskelig gull. Gjelder én gren, Sportsfest og Dagens utfordring.',320,424,600,13,'#dde');
+ panel(640,20,300,400,'rgba(8,10,24,0.7)');txt('OPPLÅSINGER',790,46,20,'#ffd84a');
+ UNLOCKS.forEach((u,k)=>{const y=74+k*86,ok=unlocked(u.id),pr=u.prog();panel(654,y,272,78,ok?'rgba(125,255,138,0.12)':'rgba(255,255,255,0.05)',ok?'#7dff8a':'rgba(255,255,255,0.15)');
+  const fig=u.kind==='char'?CHARS[CHARS.findIndex(c=>c.lock===u.id)]:dressed(CHARS[G.pl[0].ci]||CHARS[0],u.id);
+  ctx.save();ctx.beginPath();ctx.rect(658,y+4,60,70);ctx.clip();ctx.translate(688,y+170);ctx.scale(0.95,0.95);if(!ok)ctx.filter='brightness(0.15)';drawFig(ctx,fig,{st:'idle',walk:0,t:G.t,smile:true});ctx.restore();ctx.filter='none';
+  txt((ok?'✔ ':'🔒 ')+(ok||u.kind==='fit'?u.name:'Hemmelig utøver'),728,y+20,15,ok?'#7dff8a':'#fff','left',false);ptxt(u.need,728,y+42,12,'#ccd','left');
+  ctx.fillStyle='rgba(255,255,255,0.15)';ctx.fillRect(728,y+56,160,8);ctx.fillStyle=ok?'#7dff8a':'#ffd84a';ctx.fillRect(728,y+56,160*Math.min(1,pr[0]/pr[1]),8);ptxt(Math.min(pr[0],pr[1])+'/'+pr[1],918,y+60,11,'#fff','right','bold');});
+ listDraw(medalItems(),640,436,300,40,8,16);
+ {const f=myFit(),ch=CHARS[G.pl[0].ci]||CHARS[0];ctx.save();ctx.translate(590,534);ctx.scale(0.6,0.6);drawFig(ctx,f?dressed(ch,f):ch,{st:'idle',walk:0,t:G.t,smile:true});ctx.restore();}}
+
+// ================== DAGENS UTFORDRING ==================
+function osloDate(d){try{return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Oslo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d||new Date());}catch(e){return (d||new Date()).toISOString().slice(0,10);}}
+function osloStartISO(ds){for(const off of['+01:00','+02:00']){const t=new Date(ds+'T00:00:00'+off);if(osloDate(t)===ds&&osloDate(new Date(t.getTime()-1))!==ds)return t.toISOString();}return new Date(ds+'T00:00:00Z').toISOString();}
+function hashStr(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+const DAG_POOL=['bowl','ski','spr','golf','arch','lang','bask','dart','base','kubb','sekk'];
+function dagInfo(){const d=osloDate(),h=hashStr('nlmsport-'+d),pool=DAG_POOL.map(id=>SPORTS.find(S=>S.id===id)),base=CHARS.map((c,i)=>i).filter(i=>!CHARS[i].lock);return {d,S:pool[h%pool.length],opp:base[(h>>>7)%base.length]};}
+function dagValid(S,a){return !((S.id==='lang'&&a>=999)||((S.id==='spr'||S.id==='sekk')&&a>=99));}
+const DL={rows:null,st:'',busy:false,d:null};
+function siteNLM(){return typeof window.NLM!=='undefined'&&window.NLM&&typeof NLM.select==='function';}
+function dagRecord(S,a){const D=dagInfo();if(S!==D.S||!dagValid(S,a))return;const m=S.lower?-a:a;
+ if(!SAVE.dag||SAVE.dag.d!==D.d)SAVE.dag={d:D.d,best:null,n:0};SAVE.dag.n++;
+ if(SAVE.dag.best==null||m>SAVE.dag.best){SAVE.dag.best=m;G.notes.push('Din beste i dag: '+S.fmt(a)+'!');}saveSave();
+ if(siteNLM()&&NLM.user()){NLM.submitScore('nlm-sport-dag',m).then(()=>{G.notes.push('Sendt til dagens liste ✔');dagFetch(true);}).catch(e=>G.notes.push('Fikk ikke sendt resultatet: '+e.message));}
+ else if(siteNLM())G.notes.push('Logg inn øverst på siden for å komme på dagens liste.');}
+async function dagFetch(force){if(!siteNLM()||DL.busy)return;const D=dagInfo();if(!force&&DL.d===D.d&&DL.rows)return;DL.busy=true;DL.st='Henter dagens liste …';
+ try{const sc=await NLM.select('scores','select=player_id,score&game=eq.nlm-sport-dag&created_at=gte.'+encodeURIComponent(osloStartISO(D.d))+'&order=score.desc&limit=300');
+  const seen=new Set(),top=[];for(const r of sc||[]){if(seen.has(r.player_id))continue;seen.add(r.player_id);top.push(r);if(top.length>=10)break;}
+  const names={};if(top.length){const pl=await NLM.select('players','select=id,username&id=in.('+top.map(r=>r.player_id).join(',')+')');for(const x of pl||[])names[x.id]=x.username;}
+  const me=NLM.user();DL.rows=top.map(r=>({u:names[r.player_id]||'?',s:+r.score,me:!!(me&&me.id===r.player_id)}));DL.d=D.d;DL.st='';}
+ catch(e){DL.st='Fikk ikke hentet lista: '+e.message;}DL.busy=false;}
+function startDaily(){const D=dagInfo();G.mode='dag';if(G.prevDiff==null)G.prevDiff=G.diff;G.diff=2;G.dag=D;startSelect();}
+function dagItems(){return[{label:'▶  Start dagens utfordring',fn:startDaily},...(siteNLM()?[{label:'Oppdater lista',fn:()=>dagFetch(true)}]:[]),{label:'Tilbake',fn:()=>setScene('menu')}];}
+function updDaily(){if(P(...BACK)){SFX.back();setScene('menu');return;}listNav(dagItems());}
+function drwDaily(){const D=dagInfo(),S=D.S;bg('#0e2a3a','#1a1030');rays(250,200,'rgba(255,216,74,0.04)');
+ let ds=D.d;try{ds=new Date().toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Oslo'});}catch(e){}
+ txt('DAGENS UTFORDRING',480,38,34,'#ffd84a');ptxt(ds.charAt(0).toUpperCase()+ds.slice(1)+' · ny gren hver dag ved midnatt',480,70,14,'#ccd','center','bold');
+ panel(30,92,440,300,'rgba(8,10,24,0.7)');ctx.fillStyle='#000';ctx.font='54px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(S.icon,90,146);
+ txt(S.name,270,134,S.name.length>16?18:22,'#fff');ptxt(S.place,270,160,13,'#ccd','center');
+ ptxt('Motstander: '+CHARS[D.opp].name+' (CPU, vanskelig)',250,196,14,'#fff','center','bold');
+ ctx.save();ctx.translate(380,382);ctx.scale(-0.9,0.9);drawFig(ctx,CHARS[D.opp],{st:'idle',walk:0,t:G.t,smile:true});ctx.restore();
+ const best=SAVE.dag&&SAVE.dag.d===D.d?SAVE.dag.best:null;
+ txt('Din beste i dag',160,236,16,'#ffd84a');txt(best==null?'–':S.fmt(S.lower?-best:best),160,270,30,'#fff');ptxt(best==null?'Du har ikke prøvd ennå':'Forsøk: '+SAVE.dag.n,160,300,13,'#ccd','center');
+ wrap('Alle spiller samme gren mot samme motstander i dag. Prøv så mange ganger du vil. Beste resultat teller.',160,330,240,12,'#bbc');
+ panel(490,92,440,300,'rgba(8,10,24,0.7)');txt('DAGENS LISTE',710,116,20,'#ffd84a');
+ if(!siteNLM())wrap('Dagens liste finnes på nlmspill.no. Spill der og logg inn for å være med.',710,200,380,15,'#dde');
+ else{if(DL.rows&&DL.d===D.d){if(!DL.rows.length)wrap('Ingen har satt resultat i dag ennå. Bli den første!',710,200,380,15,'#dde');
+   DL.rows.forEach((r,k)=>{const y=146+k*22;if(r.me){ctx.fillStyle='rgba(255,216,74,0.18)';ctx.fillRect(504,y-10,412,20);}ptxt((k+1)+'.',520,y,14,'#ffd84a','left','bold');ptxt(r.u,550,y,14,'#fff','left','bold');ptxt(S.fmt(S.lower?-r.s:r.s),908,y,14,'#fff','right','bold');});}
+  if(DL.st)ptxt(DL.st,710,372,13,'#ccd','center');else if(!NLM.user())ptxt('Logg inn øverst på siden for å komme på lista.',710,372,13,'#ccd','center');}
+ listDraw(dagItems(),300,404,360,38,8,16);}
+
+// ================== TURNERING ==================
+const T={n:4,ent:[],rounds:[],used:[],k:0,c:0,cpu:false,match:null,flash:null};
+function tsetItems(){return[{label:'Antall deltakere:  ◀ '+T.n+' ▶',fn:()=>{T.n=T.n>=8?3:T.n+1;},side:d=>{T.n=clamp(T.n+d,3,8);}},{label:'▶  Velg deltakere',fn:()=>{T.ent=[];T.k=0;T.cpu=false;T.c=G.pl[0].ci;setScene('tsel');}},{label:'Tilbake',fn:()=>setScene('menu')}];}
+function updTset(){if(P(...BACK)){SFX.back();setScene('menu');return;}listNav(tsetItems());}
+function drwTset(){bg('#1a1030','#0e2a3a');rays(480,-80,'rgba(255,216,74,0.04)');txt('TURNERING',480,60,46,'#ffd84a');
+ wrap('Utslagsturnering for 3 til 8 deltakere på samme tastatur. Hver kamp er en tilfeldig gren. Spiller 1 bruker WASD og F, spiller 2 bruker piltastene og Enter. Deltakere kan også være CPU.',480,112,640,15,'#dde');
+ listDraw(tsetItems(),300,190,360,46,10,18);
+ for(let i=0;i<T.n;i++){const ch=CHARS[(i*5+2)%24];ctx.save();ctx.translate(480+(i-(T.n-1)/2)*96,500);ctx.scale(0.62,0.62);drawFig(ctx,ch,{st:(Math.floor(G.t/30)+i)%4===0?'win':'idle',walk:0,t:G.t+i*13,smile:true});ctx.restore();}}
+function tTaken(ci){return T.ent.findIndex(e=>e.ci===ci);}
+function tConfirm(){if(T.c===RANDOM_IDX){const o=openChars().filter(i=>tTaken(i)<0);T.c=o[Math.floor(Math.random()*o.length)];}
+ if(!charOpen(T.c)||tTaken(T.c)>=0){SFX.back();return;}SFX.ok();T.ent.push({ci:T.c,cpu:T.cpu});T.k++;
+ if(T.k>=T.n){tBuild();setScene('tbr');return;}const o=openChars().filter(i=>tTaken(i)<0);T.c=o.find(i=>i>T.c)??o[0];}
+function updTsel(){const n=CHARS.length+1;let c=T.c,col=c%COLS,row=Math.floor(c/COLS);const rows=Math.ceil(n/COLS),mv=(dx,dy)=>{col=(col+dx+COLS)%COLS;row=(row+dy+rows)%rows;let nc=row*COLS+col;if(nc>=n)nc=n-1;T.c=nc;SFX.menu();};
+ if(P(...NAV.left))mv(-1,0);if(P(...NAV.right))mv(1,0);if(P(...NAV.up))mv(0,-1);if(P(...NAV.down))mv(0,1);
+ if(P('KeyC','Tab')){T.cpu=!T.cpu;SFX.menu();}
+ if(P(...CONFIRM))tConfirm();
+ if(P(...BACK)){SFX.back();if(T.k>0){T.k--;const e=T.ent.pop();T.c=e.ci;T.cpu=e.cpu;}else setScene('tset');}}
+function drwTsel(){bg('#101a30','#2a1030');txt('DELTAKER '+(T.k+1)+' AV '+T.n+': VELG UTØVER',480,36,26,'#ffd84a');
+ const n=CHARS.length+1;
+ for(let i=0;i<n;i++){const x=GX0+(i%COLS)*TW,y=GYY+Math.floor(i/COLS)*TH;const gg=ctx.createLinearGradient(0,y,0,y+TH);gg.addColorStop(0,'#3a4a7a');gg.addColorStop(1,'#1a1a30');ctx.fillStyle=gg;ctx.fillRect(x+3,y+3,TW-6,TH-6);
+  if(i<CHARS.length){ctx.save();ctx.beginPath();ctx.rect(x+3,y+3,TW-6,TH-22);ctx.clip();ctx.translate(x+TW/2,y+10+164*1.45);ctx.scale(1.45,1.45);drawFig(ctx,CHARS[i],{st:'idle',walk:0,t:0,smile:true});ctx.restore();
+   ctx.fillStyle='rgba(0,0,0,0.7)';ctx.fillRect(x+3,y+TH-21,TW-6,18);ptxt(shortName(CHARS[i]),x+TW/2,y+TH-12,11,'#fff','center','bold');
+   if(!charOpen(i))drawLockTile(x,y);else{const k=tTaken(i);if(k>=0){ctx.fillStyle='rgba(0,0,0,0.6)';ctx.fillRect(x+3,y+3,TW-6,TH-6);txt('#'+(k+1),x+TW/2,y+TH/2-8,26,'#ffd84a');}}}
+  else{txt('?',x+TW/2,y+TH/2-6,46,'#ffd84a');ptxt('Tilfeldig',x+TW/2,y+TH-12,11,'#fff','center','bold');}
+  hit(x,y,TW,TH,()=>{if(T.c===i)tConfirm();else{T.c=i;SFX.menu();}});}
+ {const x=GX0+(T.c%COLS)*TW,y=GYY+Math.floor(T.c/COLS)*TH;ctx.strokeStyle='#ffd84a';ctx.lineWidth=G.t%20<10?5:3;ctx.strokeRect(x+2,y+2,TW-4,TH-4);}
+ panel(12,64,220,460,'rgba(0,0,0,0.4)');
+ if(T.c<CHARS.length&&charOpen(T.c)){const ch=CHARS[T.c];ctx.save();ctx.translate(122,300);ctx.scale(1.2,1.2);drawFig(ctx,ch,{st:'idle',walk:0,t:G.t,smile:true});ctx.restore();txt(ch.name,122,322,ch.name.length>17?14:17,'#fff');ptxt('«'+ch.title+'»',122,342,12,'#ccd','center');}
+ else txt('?',122,240,90,'#ffd84a');
+ button(T.cpu?'Styres av: CPU':'Styres av: menneske',24,380,196,40,false,()=>{T.cpu=!T.cpu;SFX.menu();},15);ptxt(IS_TOUCH?'Trykk for å bytte':'C bytter menneske/CPU',122,432,12,'#ccd','center');
+ panel(728,64,220,460,'rgba(0,0,0,0.4)');txt('DELTAKERE',838,88,18,'#ffd84a');
+ for(let k=0;k<T.n;k++){const y=110+k*51,e=T.ent[k];panel(740,y,196,45,k===T.k?'rgba(255,216,74,0.15)':'rgba(255,255,255,0.05)',k===T.k?'#ffd84a':false);
+  if(e){headIcon(CHARS[e.ci],764,y+22,0.7);ptxt(shortName(CHARS[e.ci]),790,y+16,13,'#fff','left','bold');ptxt(e.cpu?'CPU':'Menneske',790,y+32,11,'#ccd','left');}else ptxt('#'+(k+1)+(k===T.k?' – velger nå':''),760,y+22,13,'#889','left','bold');}
+ ptxt(IS_TOUCH?'Trykk på en utøver – trykk igjen for å velge':'Piltaster + ENTER · C: CPU · ESC: angre',480,528,13,'#99a');}
+function tBuild(){const e=T.ent.map((x,i)=>i);for(let i=e.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[e[i],e[j]]=[e[j],e[i]];}
+ const size=T.ent.length<=4?4:8,slots=e.concat(Array(size-e.length).fill(null)),r0=[];for(let i=0;i<size/2;i++)r0.push({a:slots[i],b:slots[size-1-i],w:undefined,s:null});
+ T.rounds=[r0];let n=size/2;while(n>1){n/=2;T.rounds.push(Array.from({length:n},()=>({a:undefined,b:undefined,w:undefined,s:null})));}
+ T.used=[];T.flash=null;tAdvance();}
+function tAdvance(){for(let r=0;r<T.rounds.length;r++)T.rounds[r].forEach((m,j)=>{if(r>0){m.a=T.rounds[r-1][2*j].w;m.b=T.rounds[r-1][2*j+1].w;}
+  if(m.w===undefined&&m.a!==undefined&&m.b!==undefined){if(m.a===null)m.w=m.b;else if(m.b===null)m.w=m.a;}});}
+function tChamp(){const f=T.rounds[T.rounds.length-1][0];return f.w===undefined?null:f.w;}
+function tNext(){for(const R of T.rounds)for(const m of R)if(m.w===undefined&&m.a!=null&&m.b!=null){if(m.s==null){let av=SPORTS.map((S,i)=>i).filter(i=>!T.used.includes(i));if(!av.length){T.used=[];av=SPORTS.map((S,i)=>i);}m.s=av[Math.floor(Math.random()*av.length)];T.used.push(m.s);}return m;}return null;}
+function tName(i){const e=T.ent[i];return shortName(CHARS[e.ci])+(e.cpu?' (CPU)':'');}
+function tPlay(m){const A=T.ent[m.a],B=T.ent[m.b],swap=A.cpu&&!B.cpu;T.match={m,swap};G.pl=swap?[{ci:B.ci,cpu:false},{ci:A.ci,cpu:true}]:[{ci:A.ci,cpu:A.cpu},{ci:B.ci,cpu:B.cpu}];G.mode='turn';startIntro(SPORTS[m.s]);}
+function tResult(w){const M=T.match;if(!M||w<0)return;const m=M.m;m.w=(w===0)!==M.swap?m.a:m.b;T.flash={w:m.w,t:0};T.match=null;tAdvance();}
+function tSim(m){const st=i=>{const c=CHARS[T.ent[i].ci];return c.spd+c.pow+c.pre;},pa=clamp(0.5+(st(m.a)-st(m.b))*0.8,0.25,0.75);m.w=Math.random()<pa?m.a:m.b;T.flash={w:m.w,t:0};SFX.ok();tAdvance();G.menuIdx=0;}
+function tbrItems(){const ch=tChamp();if(ch!=null)return[{label:'Ny turnering',fn:()=>setScene('tset')},{label:'Hovedmeny',fn:()=>setScene('menu')}];
+ const m=tNext();if(!m)return[{label:'Hovedmeny',fn:()=>setScene('menu')}];const both=T.ent[m.a].cpu&&T.ent[m.b].cpu,S=SPORTS[m.s];
+ return[{label:(both?'⏩ Simuler: ':'▶ Spill: ')+tName(m.a)+' mot '+tName(m.b)+' · '+S.short,fn:()=>both?tSim(m):tPlay(m)},{label:'Avslutt turneringen',fn:()=>setScene('menu')}];}
+function updTbr(){if(T.flash)T.flash.t++;if(G.t<15)return;listNav(tbrItems());}
+function drwTbr(){bg('#0e2030','#2a1030');const R=T.rounds,nr=R.length,champ=tChamp(),nm=champ==null?tNext():null;txt('TURNERING',480,30,30,'#ffd84a');
+ const colW=nr===3?218:290,x0=24,top=78,hgt=330;
+ R.forEach((rd,r)=>{const x=x0+r*(colW+12);ptxt(r===nr-1?'Finale':r===nr-2?'Semifinale':'Kvartfinale',x+colW/2,top-12,13,'#c9b08a','center','bold');
+  rd.forEach((m,j)=>{const cy=top+(j+0.5)*hgt/rd.length,y=cy-27,cur=m===nm;panel(x,y,colW,54,cur?'rgba(254,7,74,0.35)':'rgba(255,255,255,0.06)',cur?(G.t%30<15?'#fff':'#ffd84a'):'rgba(255,255,255,0.2)');
+   [m.a,m.b].forEach((e,k)=>{const yy=y+14+k*26;if(e===undefined){ptxt('…',x+14,yy,13,'#667','left','bold');return;}if(e===null){ptxt('(står over)',x+14,yy,12,'#667','left');return;}
+    const won=m.w===e,lost=m.w!==undefined&&m.w!==e;if(won){ctx.fillStyle='rgba(255,216,74,0.22)';ctx.fillRect(x+4,yy-11,colW-8,22);}headIcon(CHARS[T.ent[e].ci],x+18,yy,0.42);ptxt(tName(e),x+36,yy,13,lost?'#778':won?'#ffd84a':'#fff','left','bold');});
+   if(m.s!=null){ctx.fillStyle='#000';ctx.font='18px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(SPORTS[m.s].icon,x+colW-16,cy);}});});
+ const cx=x0+nr*(colW+12),X=Math.min(W-90,cx+80);
+ if(champ!=null){const ch=CHARS[T.ent[champ].ci];rays(X,240,'rgba(255,216,74,0.06)');txt('VINNER!',X,100,26,'#ffd84a');ctx.save();ctx.translate(X,330);ctx.scale(1.1,1.1);drawFig(ctx,ch,{st:'win',walk:0,t:G.t,smile:true});ctx.restore();txt(shortName(ch),X,356,18,'#fff');if(G.t%80===0)confetti(X,80,30);}
+ else{ctx.fillStyle='#000';ctx.font='60px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🏆',X,top+hgt/2);}
+ if(T.flash&&T.flash.t<150&&champ==null)txt(tName(T.flash.w).toUpperCase()+' GÅR VIDERE!',480,428,20,'#7dff8a');
+ if(G.t>=15){const it=tbrItems();it.forEach((x,i)=>button(x.label,i?640:30,456,i?290:600,46,i===G.menuIdx,()=>{G.menuIdx=i;SFX.ok();x.fn();},15));}}
+
+Object.assign(SCENES,{medals:[updMedals,drwMedals],daily:[updDaily,drwDaily],tset:[updTset,drwTset],tsel:[updTsel,drwTsel],tbr:[updTbr,drwTbr]});
 </script>
 <script src="../../nlm/config.js"></script>
 <script src="../../nlm/nlm.js"></script>
+<script src="../../nlm/sync.js" data-game="nlm-sport" data-keys="nlmsport-"></script>
 <script src="../../nlm/bar.js"></script>
 <script src="../../nlm/realtime.js"></script>
 <script>window.__nlm=function(game,score){try{if(window.NLM&&NLM.user()&&score>0)NLM.submitScore(game,score).catch(()=>{})}catch(e){}};</script>

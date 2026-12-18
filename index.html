@@ -131,7 +131,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <footer class="band"><div class="wrap"><span>NLM · bare fiktive poeng · <a href="personvern/">Personvern</a></span><span><a id="adm" href="admin/" hidden style="margin-right:14px">Statistikk og brukere (jury)</a> <a href="scoreboard/">Alle highscore-lister</a></span></div><div class="wrap disc">NLM spill er et uoffisielt hobbyprosjekt. Siden er ikke laget av, drevet av eller tilknyttet Norsk Luthersk Misjonssamband (NLM).</div></footer>
 <script src="nlm/config.js"></script>
 <script src="nlm/nlm.js?v=20261217pop"></script>
-<script src="nlm/spill.js?v=20261217nyveps2"></script>
+<script src="nlm/spill.js?v=20261218sport3"></script>
 <script>
 {
 const G=NLM_SPILL.plakater,NAMES=NLM_SPILL.resultater;
@@ -156,7 +156,7 @@ function render(){
   const me=NLM.user(),by={};
   document.getElementById('adm').hidden=!(me&&me.jury);
   document.getElementById('hei').textContent=me?`Hei igjen, ${me.username}!`:'Velkommen, sier Linkus';
-  for(const r of rows)(by[r.game]=by[r.game]||[]).push(r);
+  for(const r of rows)if(!(NLM_SPILL.skjul||[]).includes(r.game))(by[r.game]=by[r.game]||[]).push(r);
   const g=Object.keys(by).sort((a,b)=>(NAMES[a]||a).localeCompare(NAMES[b]||b,'no'));
   document.getElementById('tops').innerHTML=g.length?g.map(k=>`<section class="card"><h3>${esc(NAMES[k]||k)}</h3><ol>${by[k].slice(0,5).map((r,i)=>`<li${me&&r.player_id===me.id?' class="me"':''}><span class="r">${i+1}</span><span>${esc(r.username)}</span><span class="num">${(+r.score).toLocaleString('no-NO')}</span></li>`).join('')}</ol></section>`).join('')
    :'<p class="empty">Ingen resultater ennå. Logg inn og spill, så havner du her.</p>';

@@ -68,7 +68,7 @@ header h1{font-weight:900;letter-spacing:.005em}
 </div></main>
 <script src="../nlm/config.js"></script>
 <script src="../nlm/nlm.js"></script>
-<script src="../nlm/spill.js?v=20261217nyveps2"></script>
+<script src="../nlm/spill.js?v=20261218sport3"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -77,7 +77,7 @@ const NAMES=NLM_SPILL.resultater;
 const fmt=n=>(+n).toLocaleString('no-NO',{maximumFractionDigits:2});
 function render(){
   const me=NLM.user(),by={};
-  for(const r of rows)(by[r.game]=by[r.game]||[]).push(r);
+  for(const r of rows)if(!(NLM_SPILL.skjul||[]).includes(r.game))(by[r.game]=by[r.game]||[]).push(r);
   const games=Object.keys(by).sort();
   document.getElementById('games').innerHTML=games.length?games.map(g=>`<section class="card"><h2>${esc(NAMES[g]||g)}</h2><ol>${by[g].slice(0,10).map((r,i)=>`<li class="${me&&r.player_id===me.id?'me':''}"><span class="rk">${i+1}</span><span>${esc(r.username)}</span><span class="num">${fmt(r.score)}</span></li>`).join('')}</ol></section>`).join('')
     :'<div class="empty">Ingen resultater ennå. Når spillene sender inn poeng, dukker de opp her.</div>';
