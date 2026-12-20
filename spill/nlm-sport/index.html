@@ -235,10 +235,10 @@ const CHARS=[
   bio:'NLMs nyeste maskot, i grønn hettegenser og med et smil som når rundt hele jorda. Kjapp på beina og alltid klar for neste gren.',quote:'Tommel opp for en god kamp! 👍'},
  {name:'Hans Nielsen Hauge',title:'Gjesteutøver',skin:'#efc6a0',hair:'#8a6a3a',hs:'long',coat:true,suit:'#5a4026',pants:'#3a2a18',tie:'#e8dcc0',spd:1.12,pow:1.04,pre:0.96,
   bio:'Bonus: lekpredikanten (1771–1824) som gikk Norge på langs og la grunnlaget for lekmannsbevegelsen.',quote:'Jeg har gått fra Tune til Trondheim. Dette var oppvarming.'},
- {name:'Leirsjefen',title:'Hemmelig utøver',lock:'leir',skin:'#eab48e',hair:'#5a3a24',hs:'short',suit:'#3d6b3a',pants:'#3a3a2a',tie:'#e8d44a',casual:true,shirt:'#3d6b3a',sweater:true,crew:true,plain:true,spd:1.1,pow:1.1,pre:1.06,
-  bio:'Har ledet flere sommerleirer enn noen kan telle. Har fløyta rundt halsen, timeplanen i hodet og ser alt som skjer på leirplassen.',quote:'Alle mann til flaggstanga – vi har vunnet!'},
- {name:'Kjøkkensjefen',title:'Hemmelig utøver',lock:'kjokken',female:true,skin:'#f0c8a8',hair:'#b8b0a8',hs:'bun',suit:'#f4f4f4',pants:'#2d3a5a',tie:'#c0392b',casual:true,shirt:'#f4f4f4',sweater:true,plain:true,spd:1.02,pow:1.16,pre:1.14,
-  bio:'Styrer leirkjøkkenet med jernhånd og vaffeljern. Har aldri bommet på et kast med oppvaskkluten.',quote:'Middagen er klar – og det er gullet også.'}
+ {name:'Philipp Melanchthon',title:'Tysklands lærer',lock:'mel',skin:'#ecc4a2',hair:'#7a6a58',hs:'side',beard:'full',coat:true,cap:'#16161c',suit:'#1c1c22',pants:'#1c1c22',tie:'#f2efe6',spd:1.04,pow:0.98,pre:1.18,
+  bio:'Luthers nære medarbeider (1497–1560), professor i Wittenberg og forfatter av Den augsburgske bekjennelse. Planlegger hvert kast like grundig som en forelesning.',quote:'Godt forberedt er halvt vunnet. Resten er nåde.'},
+ {name:'Martin Luther',title:'Reformatoren',lock:'lut',skin:'#eebf9a',hair:'#3a2a1e',hs:'side',coat:true,wide:true,cap:'#16161c',suit:'#1a1a20',pants:'#1a1a20',tie:'#f2efe6',spd:0.98,pow:1.16,pre:1.1,
+  bio:'Munken fra Wittenberg (1483–1546) som slo opp 95 teser og ga folket Bibelen på eget språk. Uten ham hadde det ikke vært noe luthersk misjonsfolk å holde sportsfest for.',quote:'Her står jeg. Jeg kan ikke annet – enn å vinne.'}
 ];
 const RANDOM_IDX=CHARS.length;
 function shortName(ch){const p=ch.name.split(' '),l=p[p.length-1];return CHARS.filter(c=>c.name.endsWith(' '+l)).length>1?p[0][0]+'. '+l:l;}
@@ -321,6 +321,7 @@ function drawFig(c,ch,P){
  if(ch.beard==='full'){c.fillStyle=ch.hair;c.beginPath();c.moveTo(-6,hy+2);c.quadraticCurveTo(-2,hy+22,10,hy+20);c.quadraticCurveTo(20,hy+16,19,hy+4);c.lineTo(15,hy+5);c.quadraticCurveTo(10,hy+12,4,hy+6);c.closePath();c.fill();}
  if(ch.beard==='bigmustache'){c.fillStyle=ch.hair;c.strokeStyle='#0d0d14';c.lineWidth=1.2;c.beginPath();c.ellipse(13,hy+5,9,3.5,0.15,0,Math.PI*2);c.fill();c.stroke();}
  if(ch.beard==='circle'){c.fillStyle=ch.hair;c.beginPath();c.ellipse(13,hy+5,6,2.5,0,0,Math.PI*2);c.fill();c.beginPath();c.ellipse(12,hy+12,5,4.5,0,0,Math.PI*2);c.fill();c.fillRect(7,hy+5,3,7);c.fillRect(16,hy+5,3,7);}
+ if(ch.cap){c.fillStyle=ch.cap;c.strokeStyle='#0d0d14';c.lineWidth=2;c.beginPath();c.ellipse(hx-1,hy-12,20,6.5,-0.06,0,Math.PI*2);c.fill();c.stroke();c.beginPath();c.ellipse(hx-1,hy-14,15,8,0,Math.PI,Math.PI*2);c.closePath();c.fill();c.stroke();}
  }
  seg(c,fa,11,hex6(ch.arm||suit));circ(c,fa[4],fa[5],7,ch.skin);
  if(P.hand)P.hand(c,fa[4],fa[5],shY);
@@ -505,6 +506,7 @@ function drawFront(c,ch,o){
   else if(ch.beard==='full'){c.fillStyle=ch.hair;c.beginPath();c.moveTo(-15,hy);c.quadraticCurveTo(-14,hy+20,0,hy+21);c.quadraticCurveTo(14,hy+20,15,hy);c.lineTo(11,hy+3);c.quadraticCurveTo(0,hy+8,-11,hy+3);c.closePath();c.fill();c.fillStyle='#fff';c.beginPath();c.ellipse(0,hy+10,5,2.6,0,0,Math.PI*2);c.fill();}
   else if(ch.beard){c.fillStyle=ch.hair;c.beginPath();c.ellipse(0,hy+5,ch.beard==='bigmustache'?11:7,3,0,0,Math.PI*2);c.fill();if(ch.beard==='circle'){c.beginPath();c.ellipse(0,hy+13,6,4,0,0,Math.PI*2);c.fill();}}
   c.fillStyle='rgba(230,110,100,0.22)';c.beginPath();c.arc(-10,hy+5,3.5,0,Math.PI*2);c.arc(10,hy+5,3.5,0,Math.PI*2);c.fill();
+  if(ch.cap){c.fillStyle=ch.cap;c.strokeStyle='#0d0d14';c.lineWidth=2;c.beginPath();c.ellipse(0,hy-12,22,6.5,0,0,Math.PI*2);c.fill();c.stroke();c.beginPath();c.ellipse(0,hy-14,16,8,0,Math.PI,Math.PI*2);c.closePath();c.fill();c.stroke();}
  }
  }
  if(!o.back)drawArms();
@@ -2132,9 +2134,9 @@ const MEDAL=['🥉','🥈','🥇'],MEDALN=['bronse','sølv','gull'];
 function medalCount(){return SPORTS.filter(S=>SAVE.m[S.id]!=null).length;}
 function goldCount(){return SPORTS.filter(S=>SAVE.m[S.id]===2).length;}
 const UNLOCKS=[
- {id:'leir',kind:'char',name:'Leirsjefen',need:'Vinn medalje i 4 grener',prog:()=>[medalCount(),4]},
+ {id:'mel',kind:'char',name:'Philipp Melanchthon',need:'Vinn medalje i 4 grener',prog:()=>[medalCount(),4]},
  {id:'nlm',kind:'fit',name:'NLM-drakt',need:'Vinn medalje i 8 grener',prog:()=>[medalCount(),8]},
- {id:'kjokken',kind:'char',name:'Kjøkkensjefen',need:'Ta gull i 6 grener',prog:()=>[goldCount(),6]},
+ {id:'lut',kind:'char',name:'Martin Luther',need:'Ta gull i 6 grener',prog:()=>[goldCount(),6]},
  {id:'gull',kind:'fit',name:'Gulldrakt',need:'Ta gull i alle '+SPORTS.length+' grener',prog:()=>[goldCount(),SPORTS.length]}];
 function unlocked(id){const u=UNLOCKS.find(u=>u.id===id);if(!u)return false;const p=u.prog();return p[0]>=p[1];}
 function charOpen(i){const ch=CHARS[i];return !ch||!ch.lock||unlocked(ch.lock);}
