@@ -303,7 +303,11 @@ const SHOP=[
 const DECOPOS={tulipan:'left:4%;bottom:3%',lys:'left:31%;bottom:36%;font-size:28px',snomann:'left:23%;bottom:4%',sau:'right:4%;bottom:3%',juletre:'right:6%;bottom:30%'};
 const LV=[[0,'Dino-egg'],[40,'Søndagsskoleelev'],[120,'Juniorleder'],[250,'Ungdomslagsstjerne'],[450,'Basarsjef'],[750,'Misjonsvenn'],[1200,'Mester-krusjuguru']];
 const XP={mat:5,krusj:5,andakt:8,bad:4,rydd:3,prosjekt:30,spill:12,kos:1,quiz6:10,kjop:5,oppgave:10};
-const TASKS=[['mat','🧇','Gi Linkus mat 3 ganger',3],['spill','🎮','Spill 2 minispill',2],['andakt','📖','Ha 2 andaktsstunder',2],['krusj','💘','Få 3 krusj-råd',3],['bad','🫧','Gi Linkus et bad',1],['rydd','🧹','Rydd opp smuler',1],['kr','🪙','Tjen 20 misjonskroner',20],['kos','💙','Klapp Linkus 5 ganger',5]];
+// Stell gir bare erfaring når Linkus trenger det, og ikke oftere enn nedkjølingen (ms). Maks STELL_MAKS erfaring fra stell per dag.
+const CD={kos:30000,mat:60000,krusj:60000,andakt:90000,bad:120000,rydd:30000};
+const STELL_MAKS=120;
+const NOK={mat:['Takk, men jeg er stappmett.','Mer mat? Jeg sprekker snart som en bløtkake.'],krusj:['Krusjuguruen trenger en pause før neste råd.','Ett råd om gangen. La det synke inn.'],andakt:['Fin andakt! Vi tar en ny litt senere.'],bad:['Jeg er allerede skinnende ren.'],kos:['Hehe, jeg har fått masse klapp nå. Kanskje noe annet?','Antennene mine er helt utklappet.']};
+const TASKS=[['mat','🧇','Gi Linkus mat 3 ganger',3],['spill','🎮','Spill 2 minispill',2],['andakt','📖','Ha 2 andaktsstunder',2],['krusj','💘','Få 3 krusj-råd',3],['bad','🫧','Gi Linkus et bad',1],['rydd','🧹','Rydd opp smuler',1],['kr','🪙','Tjen 20 misjonskroner',20],['kos','💙','Klapp Linkus 3 ganger',3]];
 const BADGES=[
  ['vaffel','🧇','Kakebordets venn','Gi mat 10 ganger',s=>s.c.mat>=10],
  ['krusj','💘','Krusj-lærling','Få 10 krusj-råd',s=>s.c.krusj>=10],
@@ -329,16 +333,27 @@ const fresh=()=>({mett:80,glede:80,energi:80,renhet:80,andakt:60,kr:0,sover:fals
 const lvl=xp=>{let i=0;LV.forEach((l,j)=>{if(xp>=l[0])i=j});return i};
 function notify(t,e){setTimeout(()=>{say(t,5500);if(e)fx(e)},2600)}
 function newDaily(){S.daily={d:today(),t:shuffle(TASKS).slice(0,3).map(t=>({id:t[0],h:0,ok:false})),star:false}}
-function ev(name,n=1){
+function ev(name,n=1,trengs=true){
+  const now=Date.now();S.cd=S.cd||{};
+  let gain=name==='kr'?0:(XP[name]||0);
+  if(name in CD){
+    if(now-(S.cd[name]||0)<CD[name])return false;
+    S.cd[name]=now;
+    if(!S.stell||S.stell.d!==today())S.stell={d:today(),v:0};
+    if(!trengs||S.stell.v>=STELL_MAKS)gain=0;else S.stell.v+=gain;
+  }
   S.c[name]=(S.c[name]||0)+n;
-  const before=lvl(S.xp);S.xp+=(XP[name]||0)*(name==='kr'?0:1);
+  const before=lvl(S.xp);S.xp+=gain;if(gain)xpfx(gain);
   if(!S.daily||S.daily.d!==today())newDaily();
   for(const t of S.daily.t){const def=TASKS.find(x=>x[0]===t.id);if(t.ok||t.id!==name)continue;t.h=Math.min(def[3],t.h+n);
     if(t.h>=def[3]){t.ok=true;S.kr+=8;S.xp+=XP.oppgave;notify('Oppgave fullført: '+def[2]+'! +8 kr','✅')}}
   if(!S.daily.star&&S.daily.t.every(t=>t.ok)){S.daily.star=true;S.kr+=10;S.c.dagstjerne=(S.c.dagstjerne||0)+1;notify('Alle dagens oppgaver er gjort! +10 kr ekstra','⭐')}
   const after=lvl(S.xp);if(after>before){S.kr+=5*after;notify(`Nivå ${after+1}! Linkus er nå ${LV[after][1]}. +${5*after} kr`,'🎉')}
   checkBadges();
+  return true;
 }
+function xpfx(n){const d=document.createElement('div');d.className='fx';d.style.cssText+=';font:800 20px Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 #0b4f80;left:62%;top:30%';d.textContent='+'+n+' XP';$('scr').appendChild(d);setTimeout(()=>d.remove(),1300)}
+function nok(k){const l=NOK[k];say(l[Math.floor(Math.random()*l.length)])}
 function checkBadges(){for(const b of BADGES)if(!S.badges.includes(b[0])&&b[4](S)){S.badges.push(b[0]);S.xp+=15;notify('Nytt merke: '+b[2]+'!',b[1])}}
 let S;
 const clamp=v=>Math.max(0,Math.min(100,v));
@@ -408,16 +423,16 @@ function menu(title,sub,list,cb){
 }
 
 $('a-mat').onclick=()=>menu('Hva skal Linkus spise?','Rett fra kjøkkenet på bedehuset.',FOOD,f=>{
-  add(f[3]);ev('mat');
+  const sulten=S.mett<85;add(f[3]);const fikk=ev('mat',1,sulten);
   if(Math.random()<.7&&S.smuler.length<6)for(let i=0;i<f[4];i++)S.smuler.push([10+Math.random()*75,70+Math.random()*22]);
-  fx(f[0]);fx('❤️');jump();say(S.mett>95?'Puh, nå er jeg mett som en misjonsbasar!':'Nam! '+f[1]+' er favoritten min. Etter de andre favorittene.');save();render()});
+  fx(f[0]);fx('❤️');jump();fikk?say(S.mett>95?'Puh, nå er jeg mett som en misjonsbasar!':'Nam! '+f[1]+' er favoritten min. Etter de andre favorittene.'):sulten?say('Jeg spiste nettopp! Gi meg et minutt.'):nok('mat');save();render()});
 
-$('a-lek').onclick=()=>{add({glede:18,energi:-8,mett:-3});ev('krusj');fx('💘');jump();say(KRUSJ[Math.floor(Math.random()*KRUSJ.length)],6500);save();render()};
+$('a-lek').onclick=()=>{if(S.energi<8){say('Jeg er for trøtt til å gi gode råd nå. La meg sove litt.');return}if(!ev('krusj')){nok('krusj');return}add({glede:18,energi:-8,mett:-3});fx('💘');jump();say(KRUSJ[Math.floor(Math.random()*KRUSJ.length)],6500);save();render()};
 
 $('a-andakt').onclick=()=>menu('Andaktsstund','Linkus finner fram sangboka og Bibelen.',ANDAKT,a=>{
-  add(a[3]);ev('andakt');fx('🙏');say(a[0]==='📖'||Math.random()<.5?VERS[Math.floor(Math.random()*VERS.length)]:a[2],6000);save();render()});
+  const savn=S.andakt<90;add(a[3]);ev('andakt',1,savn);fx('🙏');say(a[0]==='📖'||Math.random()<.5?VERS[Math.floor(Math.random()*VERS.length)]:a[2],6000);save();render()});
 
-$('a-vask').onclick=()=>{add({renhet:45,glede:-3});ev('bad');fx('🫧');fx('🫧');say('Brrr! Det var kaldt som fjorden i mai.');save();render()};
+$('a-vask').onclick=()=>{if(S.renhet>=75){nok('bad');return}add({renhet:45,glede:-3});ev('bad');fx('🫧');fx('🫧');say('Brrr! Det var kaldt som fjorden i mai.');save();render()};
 
 $('a-rydd').onclick=()=>{if(!S.smuler.length){say('Det er rent her allerede. Kjøkkenkomiteen ville vært stolt.');return}
   S.smuler=[];add({renhet:12,glede:4});ev('rydd');fx('🧹');say('Takk! Smulene fra kaka er borte.');save();render()};
@@ -425,7 +440,7 @@ $('a-rydd').onclick=()=>{if(!S.smuler.length){say('Det er rent her allerede. Kj�
 $('a-sov').onclick=()=>{S.sover=!S.sover;say(S.sover?'God natt! Husk aftenbønnen …':'God morgen! Jeg drømte om bløtkake.');save();render()};
 
 const kos=()=>{if(S.sover){say('Zzz … krusj … vafler … zzz');return}fx('💙');jump();
-  say(Math.random()<.5?KRUSJ[Math.floor(Math.random()*KRUSJ.length)]:PRAT.glad[Math.floor(Math.random()*PRAT.glad.length)],6000);add({glede:3});ev('kos');save();render()};
+  say(Math.random()<.5?KRUSJ[Math.floor(Math.random()*KRUSJ.length)]:PRAT.glad[Math.floor(Math.random()*PRAT.glad.length)],6000);if(ev('kos'))add({glede:3});else if(Math.random()<.35)nok('kos');save();render()};
 $('lk').onclick=kos;$('lk').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();kos()}};
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
 $('shop').onclick=e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;const it=SHOP.find(x=>x[0]===b.dataset.s),[id,slot,ic,n,,c]=it;
