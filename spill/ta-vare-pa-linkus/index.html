@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../nlm/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../nlm/apple-touch-icon.png">
+<link rel="canonical" href="https://nlmspill.no/spill/ta-vare-pa-linkus/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="NLM spill">
+<meta property="og:title" content="Ta vare på Linkus">
+<meta property="og:description" content="Ta vare på Linkus: gi ham vafler, krusj-råd og andakt, spill minispill på bedehuset, samle misjonskroner, kle ham ut og støtt misjonsprosjekter.">
+<meta property="og:url" content="https://nlmspill.no/spill/ta-vare-pa-linkus/">
+<meta property="og:image" content="https://nlmspill.no/nlm/deling.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ta vare på Linkus</title>
+<meta name="description" content="Ta vare på Linkus: gi ham vafler, krusj-råd og andakt, spill minispill på bedehuset, samle misjonskroner, kle ham ut og støtt misjonsprosjekter.">
+<link rel="stylesheet" href="../../nlm/fonts/fredoka-nunito.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#3fa3e0,#0f2a44);--shell:#c8102e;--shell2:#9e0b23;--blue:#1f86c9;--lime:#b7e23a;--ink:light-dark(#10202e,#eef5fb);--card:light-dark(#ffffff,#17324d);--muted:light-dark(#4d6273,#a9bccb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;padding-top:44px}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:560px;margin:0 auto;padding:18px 16px 6px;display:flex;align-items:end;justify-content:space-between;gap:10px;color:#fff}
+.top h1{font-size:clamp(32px,9vw,46px);font-weight:800;text-shadow:0 3px 0 #0b4f80}
+.top p{margin:0;font-weight:700;opacity:.92;font-size:14px}
+.lv{margin-top:4px;font-weight:800;font-size:14px}
+.xp{height:8px;width:min(220px,52vw);background:#0b4f8066;border-radius:99px;overflow:hidden;margin-top:4px}
+.xp i{display:block;height:100%;background:var(--lime);border-radius:99px;transition:width .4s}
+.kr{background:#fff;color:#7a5200;border-radius:99px;padding:6px 12px;font-weight:800;white-space:nowrap;box-shadow:0 3px 0 #0b4f80}
+</style>
+<header class="top">
+  <div><h1>Ta vare på Linkus</h1><p>Krusjuguru, dino og misjonsvenn</p><div class="lv" id="lvl">Nivå 1 · Dino-egg</div><div class="xp"><i id="xp"></i></div></div>
+  <div class="kr" id="kr" aria-label="Misjonskroner">🪙 0 kr</div>
+</header>
+
+<style>
+.dev{max-width:560px;margin:8px auto 0;padding:0 12px}
+.shell{background:radial-gradient(120% 90% at 30% 10%,#e8324e,var(--shell) 45%,var(--shell2));border-radius:46% 46% 38% 38%/34% 34% 26% 26%;padding:34px 22px 24px;box-shadow:0 10px 0 #6e0718,0 22px 40px #0004;position:relative}
+.shell::before{content:"✸";position:absolute;top:10px;left:50%;transform:translateX(-50%);color:#fff;font-size:22px}
+.screen{position:relative;height:clamp(300px,62vw,370px);border-radius:22px;overflow:hidden;border:6px solid #5b0614;background:linear-gradient(#bfe6ff 0 62%,#8cc965 62%);transition:background .6s}
+.screen.night{background:linear-gradient(#0d1a3a 0 62%,#244a2d 62%)}
+.screen.night .lk{filter:brightness(.55) saturate(.7)}
+.bh{position:absolute;left:12px;bottom:34%;width:92px}
+.sun{position:absolute;right:16px;top:14px;width:42px;height:42px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 8px #ffd23f55;transition:.6s}
+.night .sun{background:#f3f1df;box-shadow:0 0 0 6px #f3f1df22;width:34px;height:34px}
+.stars{position:absolute;inset:0 0 40% 0;opacity:0;transition:.6s;background:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 60% 18%,#fff,transparent),radial-gradient(2px 2px at 80% 45%,#fff,transparent),radial-gradient(2px 2px at 40% 55%,#fff,transparent)}
+.night .stars{opacity:1}
+.lk{position:absolute;left:50%;bottom:6%;height:78%;aspect-ratio:385/643;container-type:size;transform:translateX(-50%);transform-origin:50% 100%;transition:filter .6s;cursor:pointer;user-select:none;-webkit-user-drag:none}
+.happy .lk{animation:bob 1.6s ease-in-out infinite}
+.sad .lk{animation:none;transform:translateX(-50%) rotate(-4deg) scaleY(.96);filter:saturate(.55)}
+.jump .lk{animation:jump .5s ease-out 2}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-6px)}}
+@keyframes jump{40%{transform:translateX(-50%) translateY(-28px) rotate(3deg)}}
+.zz{position:absolute;left:60%;top:12%;color:#fff;font:800 26px Fredoka;display:none;animation:zz 2.4s infinite}
+.night .zz{display:block}
+@keyframes zz{0%{opacity:0;transform:translate(0,10px)}50%{opacity:1}100%{opacity:0;transform:translate(16px,-24px)}}
+.bub{position:absolute;left:10px;right:10px;top:10px;background:#fff;color:#10202e;border-radius:16px;padding:9px 12px;font-weight:700;font-size:15px;line-height:1.35;box-shadow:0 3px 0 #0002;opacity:0;transform:translateY(-6px);transition:.25s;pointer-events:none;max-width:72%}
+.bub.on{opacity:1;transform:none}
+.crumb{position:absolute;width:16px;height:12px;border-radius:50% 50% 45% 45%;background:#b9772d;box-shadow:inset -2px -2px 0 #8a5418}
+.fx{position:absolute;font-size:28px;pointer-events:none;animation:up 1.3s ease-out forwards}
+@keyframes up{to{transform:translateY(-110px) scale(1.3);opacity:0}}
+.lk img{display:block;width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.hat,.hand{position:absolute;line-height:1;pointer-events:none;transform:translate(-50%,-50%)}
+.hat{left:71%;top:8%;font-size:20cqh;width:20cqh;height:20cqh}
+.hand{left:37%;top:70%;font-size:13cqh;width:13cqh;height:13cqh;text-align:center}
+.hat svg{width:100%;height:100%;display:block}
+.deco{position:absolute;font-size:clamp(34px,9vw,46px);line-height:1;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.9;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(14px,380px)}}
+.age{position:absolute;right:10px;bottom:8px;background:#0006;color:#fff;font-size:13px;font-weight:800;border-radius:99px;padding:3px 9px}
+</style>
+<main class="dev">
+<div class="shell">
+  <div class="screen happy" id="scr">
+    <div class="stars"></div><div class="sun"></div>
+    <svg class="bh" viewBox="0 0 100 90" aria-label="Bedehus">
+      <rect x="18" y="40" width="64" height="46" fill="#fff" stroke="#7d8a94" stroke-width="2"/>
+      <polygon points="12,42 50,14 88,42" fill="#7a2b22"/>
+      <rect x="44" y="0" width="12" height="22" fill="#fff" stroke="#7d8a94" stroke-width="2"/>
+      <polygon points="42,2 50,-10 58,2" fill="#7a2b22"/>
+      <rect x="49" y="-24" width="2" height="16" fill="#555"/><rect x="45" y="-19" width="10" height="2" fill="#555"/>
+      <rect x="42" y="60" width="16" height="26" fill="#8a5a2b"/>
+      <rect x="25" y="52" width="11" height="14" fill="#ffe08a"/><rect x="64" y="52" width="11" height="14" fill="#ffe08a"/>
+    </svg>
+    <div id="crumbs"></div>
+    <div id="decor"></div>
+    <div class="lk" id="lk" role="button" tabindex="0" aria-label="Klapp Linkus"><img src="linkus.webp" alt="Linkus, en blå dinosaur med antenner, gule solbriller og rød t-skjorte"><span class="hat" id="hat"></span><span class="hand" id="hand"></span></div>
+    <div class="snow" id="snow"></div>
+    <div class="zz">Z z z</div>
+    <div class="bub" id="bub"></div>
+    <div class="age" id="age">Dag 1</div>
+  </div>
+</div>
+</main>
+
+<style>
+.wrap{max-width:560px;margin:0 auto;padding:18px 12px 32px}
+.stats{background:var(--card);border-radius:20px;padding:14px 16px;display:grid;gap:9px;box-shadow:0 5px 0 #0b4f8044}
+.st{display:grid;grid-template-columns:7.2em minmax(0,1fr) 2.6em;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.bar{height:14px;background:light-dark(#e4edf3,#0e2235);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .4s,background .4s}
+.st b{text-align:right;font-size:14px;color:var(--muted)}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.acts button{background:var(--card);color:var(--ink);border-radius:18px;min-height:76px;padding:8px 4px;font-weight:800;font-size:14px;display:grid;place-items:center;gap:2px;box-shadow:0 5px 0 #0b4f8055;transition:transform .1s}
+.acts button span{font-size:26px;line-height:1}
+.acts button:active{transform:translateY(3px);box-shadow:0 2px 0 #0b4f8055}
+.acts button:disabled{opacity:.45}
+.acts .big{grid-column:span 3;background:var(--lime);color:#203000;min-height:60px;display:flex;justify-content:center;font-size:17px}
+</style>
+<section class="wrap">
+  <div class="stats" id="stats"></div>
+  <div class="acts">
+    <button id="a-mat"><span>🧇</span>Mat</button>
+    <button id="a-lek"><span>💘</span>Krusj-råd</button>
+    <button id="a-andakt"><span>📖</span>Andakt</button>
+    <button id="a-vask"><span>🫧</span>Bad</button>
+    <button id="a-rydd"><span>🧹</span>Rydd smuler</button>
+    <button id="a-sov"><span>🌙</span>Sov</button>
+    <button class="big" id="a-basar">🎮 Minispill – tjen misjonskroner</button>
+  </div>
+</section>
+
+<style>
+.sec{max-width:560px;margin:0 auto;padding:0 12px 18px}
+.sec h2{color:#fff;font-size:30px;text-shadow:0 2px 0 #0b4f80;margin:8px 4px 10px}
+.proj{display:grid;gap:10px}
+.pj{background:var(--card);border-radius:18px;padding:12px 14px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;box-shadow:0 4px 0 #0b4f8044}
+.pj .ic{font-size:30px;text-align:center}
+.pj h3{font-size:19px}
+.pj p{margin:2px 0 0;color:var(--muted);font-size:14px;line-height:1.35}
+.pj button{background:var(--shell);color:#fff;border-radius:12px;min-height:44px;padding:0 12px;font-weight:800;white-space:nowrap}
+.pj button:disabled{background:#9aa7b1}
+.pj.done{outline:3px solid var(--lime)}
+.pj.done button{background:var(--lime);color:#203000}
+.note{color:#fff;font-size:13px;opacity:.9;margin:10px 4px 0}
+</style>
+<style>
+.card{background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:0 4px 0 #0b4f8044}
+.task{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid light-dark(#e4edf3,#0e2235)}
+.task:last-of-type{border:0}
+.task .ic{font-size:24px;text-align:center}
+.task small{display:block;color:var(--muted);font-weight:700}
+.task b.ok{color:#3a9a1f}
+.tbar{height:8px;background:light-dark(#e4edf3,#0e2235);border-radius:99px;overflow:hidden;margin-top:4px}
+.tbar i{display:block;height:100%;background:#f2b01e;border-radius:99px}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.it2{background:var(--card);border-radius:18px;padding:12px;display:grid;gap:4px;justify-items:center;text-align:center;box-shadow:0 4px 0 #0b4f8044}
+.it2 .ic{font-size:40px;height:46px;width:46px;display:grid;place-items:center}
+.it2 .ic svg{width:42px;height:42px}
+.it2 b{font-size:15px;line-height:1.2}
+.it2 small{color:var(--muted);font-size:13px;line-height:1.3}
+.it2 button{margin-top:6px;width:100%;min-height:44px;border-radius:12px;font-weight:800;background:var(--shell);color:#fff}
+.it2 button.own{background:light-dark(#e4edf3,#0e2235);color:var(--ink)}
+.it2 button.on{background:var(--lime);color:#203000}
+.it2 button:disabled{background:#9aa7b1;color:#fff}
+.tabs{display:flex;gap:8px;margin:0 4px 10px;flex-wrap:wrap}
+.tabs button{background:#fff3;color:#fff;border-radius:99px;min-height:44px;padding:0 16px;font-weight:800}
+.tabs button[aria-pressed=true]{background:#fff;color:#0b4f80}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bd{background:var(--card);border-radius:18px;padding:12px;text-align:center;box-shadow:0 4px 0 #0b4f8044}
+.bd .ic{font-size:36px}
+.bd b{display:block;font-size:15px}
+.bd small{color:var(--muted);font-size:13px;line-height:1.3;display:block}
+.bd.lock .ic{filter:grayscale(1);opacity:.35}
+.bd.got{outline:3px solid var(--lime)}
+</style>
+<section class="sec">
+  <h2>Dagens oppgaver</h2>
+  <div class="card" id="daily"></div>
+  <p class="note">Nye oppgaver hver dag. Hver fullført oppgave gir 8 kr, og alle tre gir 10 kr ekstra.</p>
+</section>
+<section class="sec">
+  <h2>Basarbutikken</h2>
+  <div class="tabs" id="tabs"><button data-t="hat" aria-pressed="true">På hodet</button><button data-t="hand" aria-pressed="false">I hånda</button><button data-t="deco" aria-pressed="false">Pynt</button></div>
+  <div class="shop" id="shop"></div>
+</section>
+<section class="sec">
+  <h2>Merker</h2>
+  <div class="badges" id="badges"></div>
+</section>
+<section class="sec">
+  <h2>Misjonsprosjekter</h2>
+  <div class="proj" id="proj"></div>
+  <p class="note">Prosjektene er pretend-prosjekter i spillet, inspirert av NLMs misjonsarbeid.</p>
+</section>
+
+<style>
+.toast{position:fixed;left:12px;right:12px;bottom:16px;max-width:536px;margin:0 auto;background:#fff;color:#10202e;border-radius:16px;padding:12px 14px;font-weight:700;box-shadow:0 6px 20px #0005;z-index:8;opacity:0;transform:translateY(20px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.ov{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:16px;z-index:9}
+.ov.on{display:grid}
+.box{background:var(--card);color:var(--ink);border-radius:24px;padding:18px;width:min(520px,100%);max-height:90vh;overflow:auto}
+.box h3{font-size:28px;margin-bottom:6px}
+.box p{margin:6px 0}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts button{background:light-dark(#eef6fc,#0e2235);color:var(--ink);border-radius:14px;min-height:52px;padding:8px 12px;text-align:left;font-weight:700;display:flex;gap:10px;align-items:center}
+.opts button span{font-size:24px}
+.x{margin-top:12px;width:100%;background:var(--shell);color:#fff;border-radius:14px;min-height:48px;font-weight:800}
+.field{position:relative;height:min(58vh,420px);border-radius:18px;overflow:hidden;background:linear-gradient(#fff6d8,#ffe2a1);touch-action:manipulation;margin-top:10px}
+.field .it{position:absolute;width:52px;height:52px;display:grid;place-items:center;font-size:36px;border-radius:50%;background:none;padding:0}
+.hud{display:flex;justify-content:space-between;font-weight:800;font-size:18px}
+.wf{display:grid;place-items:center;gap:14px;padding:16px 0}
+.wf .w{font-size:96px;line-height:1;transition:filter .1s}
+.meter{position:relative;width:100%;height:26px;border-radius:99px;background:linear-gradient(90deg,#f7e7b4 0 55%,#e2a43b 55% 75%,#5a2e10 75%);overflow:hidden}
+.meter i{position:absolute;top:0;bottom:0;width:6px;background:#10202e;border-radius:3px}
+.meter::after{content:"Gyllen";position:absolute;left:55%;width:20%;top:2px;text-align:center;font-size:13px;font-weight:800;color:#fff}
+.go{width:100%;min-height:58px;border-radius:16px;background:var(--lime);color:#203000;font-weight:800;font-size:18px}
+.res{min-height:1.5em;font-weight:800;text-align:center}
+.qa{display:grid;gap:8px;margin-top:10px}
+.qa button{background:light-dark(#eef6fc,#0e2235);color:var(--ink);border-radius:14px;min-height:52px;padding:8px 14px;text-align:left;font-weight:700;font-size:16px}
+.qa .ok{background:#5cc23c;color:#fff}.qa .no{background:#e3383d;color:#fff}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.cards button{aspect-ratio:3/4;border-radius:14px;font-size:clamp(26px,8vw,38px);background:var(--shell);color:#fff;box-shadow:0 3px 0 #6e0718}
+.cards button.up{background:#fff;box-shadow:0 3px 0 #0002}
+.cards button.got{background:#dff3c7;box-shadow:none}
+</style>
+<div class="toast" id="toast" role="status"></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
+
+<style>
+.foot{max-width:560px;margin:0 auto;padding:6px 16px 40px;color:#fff;font-size:13px;opacity:.9;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.foot button{background:#fff3;color:#fff;border-radius:10px;min-height:44px;padding:0 14px;font-weight:700}
+</style>
+<footer class="foot">
+  <span>Uoffisielt hobbyspill. Ikke laget av eller tilknyttet NLM.</span>
+  <button id="reset">Start på nytt</button>
+</footer>
+<script src="../../nlm/config.js"></script>
+<script src="../../nlm/nlm.js"></script>
+<script src="../../nlm/sync.js" data-game="ta-vare-pa-linkus" data-keys="ta-vare-pa-linkus:"></script>
+<script src="../../nlm/bar.js"></script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='ta-vare-pa-linkus:save';
+const STATS=[['mett','Mett',' 🧇'],['glede','Glede',' 😄'],['energi','Energi',' ⚡'],['renhet','Renhet',' 🫧'],['andakt','Andakt',' 🙏']];
+const RATE={mett:.35,glede:.28,energi:.2,renhet:.15,andakt:.1}; // per minutt
+const FOOD=[
+ ['🧇','Vafler med syltetøy','Bedehusets stolthet',{mett:30,glede:8},2],
+ ['🎂','Bløtkake fra basaren','Med ekstra krem',{mett:22,glede:15},3],
+ ['🥤','Rød saft på kirkekaffen','Fra den store kanna',{mett:8,glede:5,energi:6},0],
+ ['🍲','Lapskaus på misjonsmøtet','Ordentlig middagsmat',{mett:40,energi:8},1]];
+const ANDAKT=[
+ ['🍽️','Bordbønn','«I Jesu navn går vi til bords …»',{andakt:15,glede:4}],
+ ['🎵','Synge fra sangboka','Linkus tar stemmen helt opp i antennene',{andakt:15,glede:10,energi:-4}],
+ ['📖','Søndagsskole','I dag: Sakkeus i treet. Linkus forstår ham godt, han er også høy.',{andakt:25,energi:-6}],
+ ['🌍','Misjonsandakt','Om misjonærer som reiste til Kina allerede i 1891',{andakt:20,glede:5}]];
+const VERS=['Joh 3,16 – Gud elsket verden så høyt at han ga sin eneste Sønn.','Sal 23 – Herren er min hyrde, jeg mangler ingen ting.','Matt 28 – Gå ut og gjør alle folkeslag til disipler.','1 Joh 4 – Vi elsker fordi han elsket oss først.'];
+const KRUSJ=[
+ 'Krusj-tips: Vær deg selv. Ingen slår originalen – se bare på meg.',
+ 'Snakk om noe dere begge liker. Kanskje inviter med på ungdomslaget på fredag?',
+ 'Ett smil ved kakebordet på kirkekaffen gjør underverker.',
+ 'Ikke send 47 meldinger på rad. Én god melding holder.',
+ 'Får du nei, er det helt greit. Du er like verdifull for Gud uansett.',
+ 'Hjertet banker? Pust rolig, ta en vaffel og prøv igjen i morgen.',
+ 'Be gjerne om mot – men husk å gjøre leksene også.',
+ 'De beste krusjene begynner ofte som gode venner. Start der.',
+ 'Solbriller hjelper på selvtilliten. Har det fra en pålitelig kilde: meg.',
+ 'Still spørsmål og lytt til svaret. Det er krusjuguruens hemmelige våpen.'];
+const PRAT={
+ sult:['Magen min rumler som et orgel …','Er det vafler igjen snart?'],
+ trist:['Jeg kjeder meg litt. Skal vi finne på noe?','Antennene mine henger litt i dag.'],
+ trott:['Jeg er så trøtt at halen sovner først.','Kan vi slokke lyset snart?'],
+ skitten:['Jeg lukter litt dinosaur. Bad?','Jeg har bløtkake bak ørene.'],
+ andakt:['Skal vi synge en sang fra sangboka?','Jeg savner søndagsskolen.'],
+ glad:['Livet er godt på bedehuset!','Trykk på meg for et krusj-tips!','Jeg er en krusjuguru, vet du.','Visste du at NLM startet med misjon i Kina?']};
+const PROJ=[
+ ['📚','Bibler til Etiopia','Bibler og bøker til menigheter i Etiopia.',30],
+ ['✏️','Skolemateriell i Kenya','Blyanter og bøker til en skoleklasse.',60],
+ ['🎒','Søndagsskole i Japan','Fargestifter og sangbøker til barna.',100],
+ ['⛰️','Barnearbeid i Peru','En leir for barn høyt oppe i fjellene.',150],
+ ['🏠','Nytt tak på bedehuset','Så det ikke drypper på kakebordet.',220]];
+
+const NISSE='<svg viewBox="0 0 60 60"><path d="M8 44 C14 20 30 6 50 12 L44 22 C34 20 26 30 24 44Z" fill="#d81b2c"/><rect x="4" y="40" width="34" height="11" rx="5" fill="#fff"/><circle cx="50" cy="13" r="7" fill="#fff"/></svg>';
+const SHOP=[
+ ['caps','hat','🧢','Ungdomslag-caps','Litt kul, litt sporty.',12],
+ ['nisse','hat',NISSE,'Nisselue','Perfekt til juletrefesten.',15],
+ ['flosshatt','hat','🎩','Flosshatt','Til 17. mai og storsamlinger.',30],
+ ['krone','hat','👑','Basarkrone','For den som har solgt flest lodd.',60],
+ ['kaffe','hand','☕','Kirkekaffe','Svart og sterk, rett fra kanna.',10],
+ ['ballong','hand','🎈','Ballong','Fra barnas misjonsfest.',8],
+ ['bibel','hand','📖','Egen bibel','Med navnet hans på omslaget.',20],
+ ['gitar','hand','🎸','Gitar','Til lovsang på ungdomslaget.',35],
+ ['tulipan','deco','🌷','Tulipaner','Fra blomsterbedet ved bedehuset.',10],
+ ['lys','deco','🕯️','Adventslys','Lyser opp i mørketida.',15],
+ ['snomann','deco','⛄','Snømann','Bygget etter søndagsskolen.',20],
+ ['sau','deco','🐑','Sau','Herren er min hyrde, og dette er hans sau.',25],
+ ['juletre','deco','🎄','Juletre','Til å gå rundt på juletrefesten.',30]];
+const DECOPOS={tulipan:'left:4%;bottom:3%',lys:'left:31%;bottom:36%;font-size:28px',snomann:'left:23%;bottom:4%',sau:'right:4%;bottom:3%',juletre:'right:6%;bottom:30%'};
+const LV=[[0,'Dino-egg'],[40,'Søndagsskoleelev'],[120,'Juniorleder'],[250,'Ungdomslagsstjerne'],[450,'Basarsjef'],[750,'Misjonsvenn'],[1200,'Mester-krusjuguru']];
+const XP={mat:5,krusj:5,andakt:8,bad:4,rydd:3,prosjekt:30,spill:12,kos:1,quiz6:10,kjop:5,oppgave:10};
+const TASKS=[['mat','🧇','Gi Linkus mat 3 ganger',3],['spill','🎮','Spill 2 minispill',2],['andakt','📖','Ha 2 andaktsstunder',2],['krusj','💘','Få 3 krusj-råd',3],['bad','🫧','Gi Linkus et bad',1],['rydd','🧹','Rydd opp smuler',1],['kr','🪙','Tjen 20 misjonskroner',20],['kos','💙','Klapp Linkus 5 ganger',5]];
+const BADGES=[
+ ['vaffel','🧇','Kakebordets venn','Gi mat 10 ganger',s=>s.c.mat>=10],
+ ['krusj','💘','Krusj-lærling','Få 10 krusj-råd',s=>s.c.krusj>=10],
+ ['quiz','📖','Bibelkjenner','Alle riktige i bibelquizen',s=>s.c.quiz6>=1],
+ ['spill','🎮','Spilleglad','Spill 15 minispill',s=>s.c.spill>=15],
+ ['basar','🪙','Basarhelt','Tjen 150 kr totalt',s=>s.c.kr>=150],
+ ['bad','🫧','Renslig dino','Bad Linkus 8 ganger',s=>s.c.bad>=8],
+ ['stil','🛍️','Stilikon','Kjøp 4 ting i basarbutikken',s=>s.own.length>=4],
+ ['dag','⭐','Dagens stjerne','Fullfør alle dagens oppgaver',s=>s.c.dagstjerne>=1],
+ ['trofast','📅','Trofast','Ta vare på Linkus i 3 dager',s=>Date.now()-s.born>=2*864e5],
+ ['misjon','🌍','Misjonsvenn','Støtt alle misjonsprosjektene',s=>s.done.length>=5]];
+const EVENTS=[
+ ['📽️','Misjonær på besøk med lysbilder fra Etiopia! Linkus lytter med store øyne.',{andakt:15,glede:5}],
+ ['🪙','Linkus fant 5 kr i jakkelomma etter dugnaden. Rett i misjonsbøssa!',{},5],
+ ['🍰','Kakebordet stod uten tilsyn … Linkus forsynte seg av bløtkaka.',{mett:15,renhet:-10},0,true],
+ ['🎶','Strengemusikken øver i salen. Linkus nynner med.',{glede:12,andakt:5}],
+ ['🧹','Kjøkkenkomiteen var innom og ryddet alle smulene!',{renhet:10},0,false,true],
+ ['🎁','Tante Solveig ga Linkus en pose sveler på vei ut av bedehuset.',{mett:20,glede:8}]];
+const XMAS=[['🎄','Juletrefest på bedehuset! Linkus går rundt juletreet og synger.',{glede:20,andakt:8}],['🍪','Noen har bakt sju slag til kirkekaffen!',{mett:15,glede:10},0,true]];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const isXmas=()=>{const m=new Date().getMonth();return m===11||m===0};
+const fresh=()=>({mett:80,glede:80,energi:80,renhet:80,andakt:60,kr:0,sover:false,smuler:[],done:[],born:Date.now(),t:Date.now(),xp:0,c:{},own:[],hat:null,hand:null,deco:[],badges:[],daily:null});
+const lvl=xp=>{let i=0;LV.forEach((l,j)=>{if(xp>=l[0])i=j});return i};
+function notify(t,e){setTimeout(()=>{say(t,5500);if(e)fx(e)},2600)}
+function newDaily(){S.daily={d:today(),t:shuffle(TASKS).slice(0,3).map(t=>({id:t[0],h:0,ok:false})),star:false}}
+function ev(name,n=1){
+  S.c[name]=(S.c[name]||0)+n;
+  const before=lvl(S.xp);S.xp+=(XP[name]||0)*(name==='kr'?0:1);
+  if(!S.daily||S.daily.d!==today())newDaily();
+  for(const t of S.daily.t){const def=TASKS.find(x=>x[0]===t.id);if(t.ok||t.id!==name)continue;t.h=Math.min(def[3],t.h+n);
+    if(t.h>=def[3]){t.ok=true;S.kr+=8;S.xp+=XP.oppgave;notify('Oppgave fullført: '+def[2]+'! +8 kr','✅')}}
+  if(!S.daily.star&&S.daily.t.every(t=>t.ok)){S.daily.star=true;S.kr+=10;S.c.dagstjerne=(S.c.dagstjerne||0)+1;notify('Alle dagens oppgaver er gjort! +10 kr ekstra','⭐')}
+  const after=lvl(S.xp);if(after>before){S.kr+=5*after;notify(`Nivå ${after+1}! Linkus er nå ${LV[after][1]}. +${5*after} kr`,'🎉')}
+  checkBadges();
+}
+function checkBadges(){for(const b of BADGES)if(!S.badges.includes(b[0])&&b[4](S)){S.badges.push(b[0]);S.xp+=15;notify('Nytt merke: '+b[2]+'!',b[1])}}
+let S;
+const clamp=v=>Math.max(0,Math.min(100,v));
+let sentXp=0,sentAt=0;
+const save=()=>{S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  try{if(window.NLM&&NLM.user()&&S.xp>sentXp&&Date.now()-sentAt>20000){const x=S.xp;sentAt=Date.now();NLM.submitScore('ta-vare-pa-linkus',x).then(()=>{sentXp=x},()=>{sentAt=0})}}catch(e){}};
+
+function tick(min){
+  for(const k in RATE){
+    if(k==='energi'&&S.sover)S.energi=clamp(S.energi+min*3);
+    else S[k]=clamp(S[k]-RATE[k]*min*(S.sover?.4:1));
+  }
+  if(!S.sover&&Math.random()<min*.06&&S.smuler.length<6)S.smuler.push([10+Math.random()*75,70+Math.random()*22]);
+  S.renhet=clamp(S.renhet-S.smuler.length*.05*min);
+}
+
+function add(eff){for(const k in eff)S[k]=clamp(S[k]+eff[k])}
+
+let bubT;
+function say(t,ms=4200){const b=$('bub'),r=$('scr').getBoundingClientRect(),hid=r.bottom<60||r.top>innerHeight-60,o=$('toast');b.textContent=t;b.classList.add('on');o.textContent='🦕 '+t;o.classList.toggle('on',hid);clearTimeout(bubT);bubT=setTimeout(()=>{b.classList.remove('on');o.classList.remove('on')},ms)}
+function fx(e){const d=document.createElement('div');d.className='fx';d.textContent=e;d.style.left=(40+Math.random()*20)+'%';d.style.top='45%';$('scr').appendChild(d);setTimeout(()=>d.remove(),1300)}
+function jump(){const s=$('scr');s.classList.remove('jump');void s.offsetWidth;s.classList.add('jump');setTimeout(()=>s.classList.remove('jump'),1000)}
+
+let tab='hat';
+function col(v){return v>60?'#5cc23c':v>30?'#f2b01e':'#e3383d'}
+function render(){
+  $('stats').innerHTML=STATS.map(([k,n,e])=>`<div class="st"><span>${n}${e}</span><div class="bar"><i style="width:${S[k]}%;background:${col(S[k])}"></i></div><b>${Math.round(S[k])}</b></div>`).join('');
+  $('kr').textContent='🪙 '+S.kr+' kr';
+  const avg=STATS.reduce((a,[k])=>a+S[k],0)/STATS.length;
+  const scr=$('scr');
+  scr.classList.toggle('night',S.sover);
+  scr.classList.toggle('happy',!S.sover&&avg>=45);
+  scr.classList.toggle('sad',!S.sover&&avg<45);
+  $('crumbs').innerHTML=S.smuler.map(([x,y])=>`<i class="crumb" style="left:${x}%;top:${y}%"></i>`).join('');
+  $('age').textContent='Dag '+(Math.floor((Date.now()-S.born)/864e5)+1);
+  $('a-sov').innerHTML=S.sover?'<span>☀️</span>Vekk ham':'<span>🌙</span>Sov';
+  for(const id of['a-mat','a-lek','a-andakt','a-vask','a-rydd','a-basar'])$(id).disabled=S.sover;
+  const L=lvl(S.xp),nx=LV[L+1];$('lvl').textContent=`Nivå ${L+1} · ${LV[L][1]}`;
+  $('xp').style.width=(nx?(S.xp-LV[L][0])/(nx[0]-LV[L][0])*100:100)+'%';
+  const get=id=>SHOP.find(x=>x[0]===id);
+  $('hat').innerHTML=S.hat?get(S.hat)[2]:'';$('hand').textContent=S.hand?get(S.hand)[2]:'';
+  $('decor').innerHTML=S.deco.map(id=>`<span class="deco" style="${DECOPOS[id]}">${get(id)[2]}</span>`).join('');
+  if(!S.daily||S.daily.d!==today())newDaily();
+  $('daily').innerHTML=S.daily.t.map(t=>{const d=TASKS.find(x=>x[0]===t.id);return `<div class="task"><div class="ic">${d[1]}</div><div><b>${d[2]}</b><div class="tbar"><i style="width:${t.h/d[3]*100}%;${t.ok?'background:#5cc23c':''}"></i></div></div>${t.ok?'<b class="ok">✓ +8 kr</b>':`<small>${t.h}/${d[3]}</small>`}</div>`}).join('')+(S.daily.star?'<p style="margin:8px 0 0;font-weight:800">⭐ Dagens stjerne! Kom tilbake i morgen for nye oppgaver.</p>':'');
+  $('shop').innerHTML=SHOP.filter(x=>x[1]===tab).map(([id,slot,ic,n,d,c])=>{const own=S.own.includes(id),on=slot==='deco'?S.deco.includes(id):S[slot]===id;
+    return `<div class="it2"><div class="ic">${ic}</div><b>${n}</b><small>${d}</small><button data-s="${id}" class="${on?'on':own?'own':''}" ${!own&&S.kr<c?'disabled':''}>${on?'✓ I bruk':own?'Bruk':c+' kr'}</button></div>`}).join('');
+  $('badges').innerHTML=BADGES.map(([id,ic,n,d])=>{const g=S.badges.includes(id);return `<div class="bd ${g?'got':'lock'}"><div class="ic">${ic}</div><b>${n}</b><small>${d}</small></div>`}).join('');
+  $('proj').innerHTML=PROJ.map(([ic,n,d,c],i)=>{const done=S.done.includes(i);return `<div class="pj${done?' done':''}"><div class="ic">${ic}</div><div><h3>${n}</h3><p>${d}</p></div><button data-p="${i}" ${done||S.kr<c?'disabled':''}>${done?'✓ Støttet':c+' kr'}</button></div>`}).join('');
+}
+
+function mood(){
+  if(S.sover)return;
+  const low=[['mett','sult'],['glede','trist'],['energi','trott'],['renhet','skitten'],['andakt','andakt']].filter(([k])=>S[k]<35);
+  const key=low.length?low[Math.floor(Math.random()*low.length)][1]:'glad';
+  const l=PRAT[key];say(l[Math.floor(Math.random()*l.length)]);
+}
+
+const ov=$('ov'),box=$('box');
+function dlg(html){box.innerHTML=html+'<button class="x" id="lukk">Lukk</button>';ov.classList.add('on');$('lukk').onclick=close;box.querySelector('button')?.focus()}
+function close(){ov.classList.remove('on');stopGame()}
+ov.addEventListener('click',e=>{if(e.target===ov)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+function menu(title,sub,list,cb){
+  dlg(`<h3>${title}</h3><p>${sub}</p><div class="opts">${list.map((o,i)=>`<button data-i="${i}"><span>${o[0]}</span><div><b>${o[1]}</b><br><small>${o[2]}</small></div></button>`).join('')}</div>`);
+  box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{close();cb(list[+b.dataset.i])});
+}
+
+$('a-mat').onclick=()=>menu('Hva skal Linkus spise?','Rett fra kjøkkenet på bedehuset.',FOOD,f=>{
+  add(f[3]);ev('mat');
+  if(Math.random()<.7&&S.smuler.length<6)for(let i=0;i<f[4];i++)S.smuler.push([10+Math.random()*75,70+Math.random()*22]);
+  fx(f[0]);fx('❤️');jump();say(S.mett>95?'Puh, nå er jeg mett som en misjonsbasar!':'Nam! '+f[1]+' er favoritten min. Etter de andre favorittene.');save();render()});
+
+$('a-lek').onclick=()=>{add({glede:18,energi:-8,mett:-3});ev('krusj');fx('💘');jump();say(KRUSJ[Math.floor(Math.random()*KRUSJ.length)],6500);save();render()};
+
+$('a-andakt').onclick=()=>menu('Andaktsstund','Linkus finner fram sangboka og Bibelen.',ANDAKT,a=>{
+  add(a[3]);ev('andakt');fx('🙏');say(a[0]==='📖'||Math.random()<.5?VERS[Math.floor(Math.random()*VERS.length)]:a[2],6000);save();render()});
+
+$('a-vask').onclick=()=>{add({renhet:45,glede:-3});ev('bad');fx('🫧');fx('🫧');say('Brrr! Det var kaldt som fjorden i mai.');save();render()};
+
+$('a-rydd').onclick=()=>{if(!S.smuler.length){say('Det er rent her allerede. Kjøkkenkomiteen ville vært stolt.');return}
+  S.smuler=[];add({renhet:12,glede:4});ev('rydd');fx('🧹');say('Takk! Smulene fra kaka er borte.');save();render()};
+
+$('a-sov').onclick=()=>{S.sover=!S.sover;say(S.sover?'God natt! Husk aftenbønnen …':'God morgen! Jeg drømte om bløtkake.');save();render()};
+
+const kos=()=>{if(S.sover){say('Zzz … krusj … vafler … zzz');return}fx('💙');jump();
+  say(Math.random()<.5?KRUSJ[Math.floor(Math.random()*KRUSJ.length)]:PRAT.glad[Math.floor(Math.random()*PRAT.glad.length)],6000);add({glede:3});ev('kos');save();render()};
+$('lk').onclick=kos;$('lk').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();kos()}};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+$('shop').onclick=e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;const it=SHOP.find(x=>x[0]===b.dataset.s),[id,slot,ic,n,,c]=it;
+  if(!S.own.includes(id)){if(S.kr<c)return;S.kr-=c;S.own.push(id);ev('kjop');fx('🛍️');say(`Takk! ${n} kostet ${c} kr, og pengene går til misjonen.`)}
+  else if(slot!=='deco'&&S[slot]===id){S[slot]=null;save();render();return}
+  else if(slot==='deco'&&S.deco.includes(id)){S.deco=S.deco.filter(x=>x!==id);save();render();return}
+  if(slot==='deco')S.deco.push(id);else{S[slot]=id;jump();if(S.own.length>1)say(['Hvordan ser jeg ut?','Stilig, hva?','Krusjuguruer må se bra ut.'][Math.floor(Math.random()*3)])}
+  save();render()};
+
+$('proj').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;const i=+b.dataset.p,c=PROJ[i][3];
+  if(S.kr<c)return;S.kr-=c;S.done.push(i);add({glede:25,andakt:10});ev('prosjekt');fx('🌍');jump();
+  say('Hurra! '+PROJ[i][1]+' er støttet! '+(S.done.length===PROJ.length?'Alle prosjektene – du er en ekte misjonsvenn!':''),6000);save();render()});
+
+// Minispill: fang kronene til misjonsbøssa
+let G=null;
+function stopGame(){if(G){cancelAnimationFrame(G.raf);clearInterval(G.spawn);clearTimeout(G.to);G=null}}
+function reward(kr,eff,msg){S.kr+=kr;add(eff);ev('spill');ev('kr',kr);save();render();say(msg,5000)}
+const GAMES=[
+ ['🪙','Misjonsbasar','Fang myntene som faller ned i bøssa',basar],
+ ['🧇','Vaffeljernet','Ta ut vaflene når de er gylne',vaffel],
+ ['📖','Bibelquiz','Kan du søndagsskolefortellingene?',quiz],
+ ['💘','Krusj-memory','Finn parene med færrest mulig forsøk',memory]];
+$('a-basar').onclick=()=>{
+  if(S.energi<10){dlg(`<h3>Linkus er for trøtt 😴</h3><p>Energien er nesten tom (${Math.round(S.energi)} av 100). Minispill krever litt energi. La ham sove en stund, eller gi ham noe å spise, så kan dere spille igjen.</p><div class="opts"><button id="t-sov"><span>🌙</span><b>Legg Linkus til å sove</b></button><button id="t-saft"><span>🥤</span><b>Gi ham rød saft (+6 energi)</b></button></div>`);
+    $('t-sov').onclick=()=>{close();S.sover=true;save();render();scrollTo({top:0,behavior:'smooth'});say('God natt! Vekk meg når jeg har fått sovet litt.')};
+    $('t-saft').onclick=()=>{close();add({mett:8,glede:5,energi:6});save();render();say('Slurp! Litt mer opplagt nå.')};
+    return}
+  menu('Minispill','Alle spillene gir misjonskroner til prosjektene.',GAMES,g=>g[3]());
+};
+
+function vaffel(){
+  dlg(`<h3>Vaffeljernet</h3><p>Pekeren går fram og tilbake. Trykk «Ta ut!» når den står i det gylne feltet. 5 vafler, og jernet blir raskere for hver vaffel.</p>
+  <div class="hud"><span id="v-n">Vaffel 1 av 5</span><span id="v-kr">0 kr</span></div>
+  <div class="wf"><div class="w" id="v-w">🧇</div><div class="meter"><i id="v-p"></i></div><div class="res" id="v-r"></div><button class="go" id="v-go">Ta ut!</button></div>`);
+  G={n:0,kr:0,p:0,dir:1,sp:55,last:performance.now(),wait:false};
+  const loop=t=>{if(!G)return;const dt=(t-G.last)/1000;G.last=t;
+    if(!G.wait){G.p+=G.dir*G.sp*dt;if(G.p>=100){G.p=100;G.dir=-1}if(G.p<=0){G.p=0;G.dir=1}
+      $('v-p').style.left=`calc(${G.p}% - 3px)`;$('v-w').style.filter=`brightness(${1.35-G.p/110})`}
+    G.raf=requestAnimationFrame(loop)};
+  G.raf=requestAnimationFrame(loop);
+  $('v-go').onclick=()=>{if(!G||G.wait)return;const p=G.p;let r,k;
+    if(p>=58&&p<=72){r='Perfekt gyllen! +4 kr';k=4}else if(p>=55&&p<=75){r='Fin vaffel! +3 kr';k=3}else if(p<55){r=p>40?'Litt blek, men spiselig. +1 kr':'Rå deig … 0 kr';k=p>40?1:0}else{r='Svidd! Kjøkkenkomiteen sukker. 0 kr';k=0}
+    G.kr+=k;G.n++;G.wait=true;$('v-r').textContent=r;$('v-kr').textContent=G.kr+' kr';
+    if(G.n>=5){const won=G.kr;$('v-go').disabled=true;$('v-r').textContent=r+` Ferdig: ${won} kr!`;stopGame();
+      reward(won,{mett:15,glede:10,energi:-8},won>=16?'Du er en vaffelmester! Bedehuset dufter fantastisk.':'Mmm, ferske vafler! Takk for innsatsen.');return}
+    G.to=setTimeout(()=>{if(!G)return;G.wait=false;G.p=0;G.dir=1;G.sp+=22;$('v-r').textContent='';$('v-n').textContent=`Vaffel ${G.n+1} av 5`},900)};
+}
+
+const Q=[
+ ['Hvem bygde en stor ark før vannflommen?',['Noah','Moses','Abraham']],
+ ['Hva brukte David for å beseire Goliat?',['En slynge og en stein','Et sverd','En bue og en pil']],
+ ['Hvem ble slukt av en stor fisk?',['Jona','Peter','Daniel']],
+ ['Hvorfor klatret Sakkeus opp i et tre?',['Han var liten og ville se Jesus','Han skulle plukke fiken','Han gjemte seg for romerne']],
+ ['Hvor ble Jesus født?',['Betlehem','Nasaret','Jerusalem']],
+ ['Hvor mange disipler valgte Jesus ut?',['12','7','40']],
+ ['Hvor mange brød hadde gutten da Jesus mettet de 5000?',['Fem','To','Tolv']],
+ ['Hvem ledet israelittene gjennom Rødehavet?',['Moses','Josva','Elia']],
+ ['Hvem ble kastet i løvehulen?',['Daniel','Josef','Samuel']],
+ ['Hvilken fortelling handler om en som hjelper en fremmed ved veien?',['Den barmhjertige samaritan','Den bortkomne sønn','Såmannen']],
+ ['Hvem fikk en fargerik kjortel av faren sin?',['Josef','Benjamin','Esau']],
+ ['Hva var Peter før han ble disippel?',['Fisker','Tømmermann','Tollmann']],
+ ['Hvilken dag feirer vi at Jesus stod opp igjen?',['Første påskedag','Julaften','Pinsedag']],
+ ['Hva gjorde Jesus i bryllupet i Kana?',['Gjorde vann til vin','Gikk på vannet','Stilnet stormen']]];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function quiz(){
+  const qs=shuffle(Q).slice(0,6);G={i:0,ok:0};
+  const show=()=>{if(!G)return;const [q,a]=qs[G.i];const opts=shuffle(a);
+    box.querySelector('#q').innerHTML=`<div class="hud"><span>Spørsmål ${G.i+1} av 6</span><span>${G.ok} riktige</span></div><p style="font-size:18px;font-weight:800">${q}</p><div class="qa">${opts.map(o=>`<button>${o}</button>`).join('')}</div>`;
+    box.querySelectorAll('.qa button').forEach(b=>b.onclick=()=>{if(!G||G.lock)return;G.lock=1;const ok=b.textContent===a[0];
+      if(ok)G.ok++;b.classList.add(ok?'ok':'no');if(!ok)box.querySelectorAll('.qa button').forEach(x=>{if(x.textContent===a[0])x.classList.add('ok')});
+      G.to=setTimeout(()=>{if(!G)return;G.lock=0;G.i++;if(G.i<6)show();else{const ok2=G.ok,won=ok2*3;stopGame();
+        box.querySelector('#q').innerHTML=`<div style="text-align:center;padding:16px 0"><div style="font-size:56px">${ok2>=5?'🏆':'📖'}</div><h3>${ok2} av 6 riktige</h3><p>${won} kr i misjonsbøssa.</p></div>`;
+        if(ok2===6)ev('quiz6');reward(won,{andakt:10+ok2*3,glede:8,energi:-5},ok2===6?'Alle riktige! Søndagsskolelæreren hadde gitt deg gullstjerne.':'Godt jobba! Vi tar en ny runde på søndag.')}},1100)})};
+  dlg(`<h3>Bibelquiz</h3><div id="q"></div>`);show();
+}
+
+function memory(){
+  const deck=shuffle(['🧇','🎂','📖','🎵','🙏','💘','🕶️','🦕'].flatMap(e=>[e,e]));
+  G={open:[],got:0,tries:0,lock:false};
+  dlg(`<h3>Krusj-memory</h3><div class="hud"><span id="m-t">0 forsøk</span><span id="m-g">0 av 8 par</span></div><div class="cards" id="cards">${deck.map((e,i)=>`<button data-c="${i}" aria-label="Kort ${i+1}"></button>`).join('')}</div>`);
+  $('cards').onclick=e=>{const b=e.target.closest('[data-c]');if(!b||!G||G.lock||b.classList.contains('up')||b.classList.contains('got'))return;
+    b.classList.add('up');b.textContent=deck[b.dataset.c];G.open.push(b);
+    if(G.open.length<2)return;G.tries++;$('m-t').textContent=G.tries+' forsøk';const [x,y]=G.open;
+    if(x.textContent===y.textContent){x.className=y.className='got';G.open=[];G.got++;$('m-g').textContent=G.got+' av 8 par';
+      if(G.got===8){const t=G.tries,won=Math.max(5,30-(t-8)*2);stopGame();$('m-g').textContent=`Ferdig! ${won} kr`;
+        reward(won,{glede:20,energi:-8},t<=12?'Wow, for en hukommelse! Det er krusjuguru-nivå.':'Alle parene funnet! Hjernetrim før kirkekaffen.')}}
+    else{G.lock=true;G.to=setTimeout(()=>{if(!G)return;for(const c of G.open){c.classList.remove('up');c.textContent=''}G.open=[];G.lock=false},800)}};
+}
+
+function basar(){
+  dlg(`<h3>Misjonsbasar</h3><p>Trykk på myntene og sedlene før de faller ned. Unngå å trykke på kakene – de er til loddtrekningen!</p><div class="hud"><span id="g-kr">0 kr</span><span id="g-t">25 s</span></div><div class="field" id="field"></div>`);
+  const f=$('field');G={kr:0,end:Date.now()+25000,items:[],last:performance.now()};
+  const kinds=[['🪙',1,.55],['💵',5,.15],['🎂',-2,.3]];
+  G.spawn=setInterval(()=>{const r=Math.random();let k=kinds[0],a=0;for(const x of kinds){a+=x[2];if(r<a){k=x;break}}
+    const b=document.createElement('button');b.className='it';b.textContent=k[0];b.setAttribute('aria-label',k[1]>0?'Mynt':'Kake');
+    const it={el:b,x:Math.random()*(f.clientWidth-52),y:-52,v:90+Math.random()*90+(25000-(G.end-Date.now()))/250,val:k[1]};
+    b.onpointerdown=e=>{e.preventDefault();if(!G)return;G.kr=Math.max(0,G.kr+it.val);b.remove();it.dead=1;$('g-kr').textContent=G.kr+' kr'};
+    f.appendChild(b);G.items.push(it)},520);
+  const loop=t=>{if(!G)return;const dt=(t-G.last)/1000;G.last=t;
+    for(const it of G.items){if(it.dead)continue;it.y+=it.v*dt;it.el.style.transform=`translate(${it.x}px,${it.y}px)`;if(it.y>f.clientHeight){it.dead=1;it.el.remove()}}
+    G.items=G.items.filter(i=>!i.dead);const left=Math.max(0,Math.ceil((G.end-Date.now())/1000));$('g-t').textContent=left+' s';
+    if(left<=0){const won=G.kr;stopGame();S.kr+=won;add({glede:15,energi:-12,mett:-6});ev('spill');ev('kr',won);save();render();
+      f.innerHTML=`<div style="display:grid;place-items:center;height:100%;text-align:center;padding:20px"><div><div style="font-size:56px">🪙</div><h3>${won} kr i bøssa!</h3><p>Bruk misjonskronene på prosjektene under Linkus.</p></div></div>`;
+      say(won>=20?'For en basar! Misjonsbøssa er tung nå.':'Takk for hjelpen på basaren!');return}
+    G.raf=requestAnimationFrame(loop)};
+  G.raf=requestAnimationFrame(loop);
+}
+
+$('reset').onclick=()=>dlg(`<h3>Start på nytt?</h3><p>Linkus begynner på dag 1 igjen, og misjonskroner og prosjekter nullstilles.</p><div class="opts"><button id="ja"><span>🥚</span><b>Ja, start på nytt</b></button></div>`)||($('ja').onclick=()=>{S=fresh();save();close();render();say('Hei! Jeg er Linkus. Ta godt vare på meg!')});
+
+function hendelse(){
+  if(S.sover||ov.classList.contains('on')||Math.random()>.35)return;
+  const pool=isXmas()?EVENTS.concat(XMAS,XMAS):EVENTS;const [ic,t,eff,kr,smul,rydd]=pool[Math.floor(Math.random()*pool.length)];
+  add(eff);if(kr){S.kr+=kr;ev('kr',kr)}if(smul)for(let i=0;i<3&&S.smuler.length<6;i++)S.smuler.push([10+Math.random()*75,70+Math.random()*22]);if(rydd)S.smuler=[];
+  fx(ic);jump();say(ic+' '+t,7000);save();render()}
+function start(data){
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  S=Object.assign(fresh(),data&&data.born?data:saved||{});S.c=S.c||{};
+  checkBadges();
+  const away=Math.min(12*60,(Date.now()-S.t)/60000);
+  if(away>1)tick(away);
+  save();render();
+  setTimeout(()=>say(away>60?'Du er tilbake! Jeg har savnet deg.':'Hei! Jeg er Linkus, krusjuguru. Trykk på meg!'),400);
+  setInterval(()=>{tick(1/6);save();render()},10000);
+  setInterval(mood,25000);
+  setInterval(hendelse,120000);setTimeout(hendelse,45000);
+  if(isXmas()){PRAT.glad.push('Snart jul! Gleder meg til juletrefest på bedehuset.','Har du sett adventsstaken i vinduet?');
+    $('snow').innerHTML=Array.from({length:22},()=>`<i style="left:${Math.random()*100}%;animation-duration:${5+Math.random()*6}s;animation-delay:-${Math.random()*10}s;width:${3+Math.random()*4}px;height:${3+Math.random()*4}px"></i>`).join('')}
+}
+start({});
+}
+</script>
+</body>
+</html>
