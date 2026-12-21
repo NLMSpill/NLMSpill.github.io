@@ -9,7 +9,7 @@
 <meta property="og:locale" content="nb_NO">
 <meta property="og:site_name" content="NLM spill">
 <meta property="og:title" content="Svindelvakt">
-<meta property="og:description" content="Svindelvakt: en arbeidsuke på misjonskontoret. Avslør falske e-poster, SMS-er og Teams-meldinger før svindlerne lurer deg.">
+<meta property="og:description" content="Svindelvakt: en arbeidsuke på misjonskontoret. Avslør falske e-poster, SMS-er, Teams-meldinger og telefonsamtaler før svindlerne lurer deg. Med hurtigrunde.">
 <meta property="og:url" content="https://nlmspill.no/spill/svindelvakt/">
 <meta property="og:image" content="https://nlmspill.no/nlm/deling.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Svindelvakt</title>
-<meta name="description" content="Svindelvakt: en arbeidsuke på misjonskontoret. Avslør falske e-poster, SMS-er og Teams-meldinger før svindlerne lurer deg.">
+<meta name="description" content="Svindelvakt: en arbeidsuke på misjonskontoret. Avslør falske e-poster, SMS-er, Teams-meldinger og telefonsamtaler før svindlerne lurer deg. Med hurtigrunde.">
 <link rel="stylesheet" href="../../nlm/fonts/big-shoulders-display-work-sans.css">
 <style>
   :root{
@@ -57,6 +57,11 @@
   .body{white-space:pre-line;margin:6px 0 10px;padding:14px;background:#faf9f6;border-radius:10px;border:1px solid var(--line)}
   .body.sms{background:#e9f6ee;border-radius:18px 18px 18px 4px;max-width:92%}
   .body.teams{background:#f3f2fc;border-left:4px solid var(--teams)}
+  .body.telefon{background:#1f2a2e;color:#e9f0f2;border-color:#1f2a2e;font-style:italic}
+  .body.varsel{background:#fff;border:2px solid #0078d4;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  .chan.telefon{background:#2a2a2a;color:#fff}
+  .chan.varsel{background:#e6f1fb;color:#0078d4}
+  .ctx{font-size:.85rem;background:#fff4ea;border:1px solid #f6c9a6;border-radius:8px;padding:6px 10px;margin:0 0 10px}
   .link{color:#1a55c4;text-decoration:underline;cursor:pointer}
   .linkinfo{display:none;font-size:.82rem;background:#fff8e1;border:1px solid #f0dc9a;border-radius:8px;padding:6px 8px;margin-top:6px;word-break:break-all;white-space:normal}
   .attach{display:inline-block;margin-top:8px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:.85rem;cursor:pointer}
@@ -224,6 +229,92 @@ Personalavdelingen`,
     tip:"Slik ser en trygg e-post ut: Den ber deg gå den vanlige veien selv." }
  ]},
 
+ { name:"Tirsdag", level:"Lett+", intro:"I dag ringer telefonen også. Husk at svindlere kan være hyggelige, og at en Gmail-adresse ikke alltid betyr svindel. Det er hva meldingen ber deg om, som avgjør.",
+   msgs:[
+  { ch:"epost", fromName:"Kjøper på Finn", fromAddr:"tor.hansen1971@hotmail.com", time:"08:20", color:"#06bffc",
+    subject:"Re: Flygel fra bedehussalen – vil kjøpe!",
+    ctx:"Du har lagt ut det gamle flygelet fra bedehussalen til salg på Finn.",
+    body:`Hei! Jeg vil gjerne kjøpe flygelet til full pris, 15 000 kr. Jeg bor i Bergen, så jeg sender med Finn Frakt og har allerede betalt.
+
+Trykk på lenken og fyll inn kortinformasjonen deres, så får dere pengene inn med en gang:`,
+    link:{text:"Motta betaling – Finn Frakt", url:"https://finn-no-frakt-betaling.com/motta?id=88213"},
+    scam:true, loss:15000,
+    hint:"Trenger du å gi fra deg kortinformasjon for å MOTTA penger?",
+    flags:["Du skal aldri oppgi kortinformasjon for å ta imot penger.","Lenken går ikke til Finn, men til «finn-no-frakt-betaling.com».","Kjøperen vil betale full pris uten å ha sett flygelet.","Han har «allerede betalt», så du skal føle at du må skynde deg."],
+    tip:"Finn-svindel rammer også organisasjoner som selger brukt inventar. Bruk alltid Finns egen innlogging, aldri lenker fra kjøperen." },
+  { ch:"epost", fromName:"Vaktmester Kåre", fromAddr:"kare.vaktmester@nlm.no", time:"08:45", color:"#6b4224",
+    subject:"Varmen slås av i kirkesalen fredag",
+    body:`Hei,
+
+Fredag fra kl. 08 bytter vi varmepumpe i kirkesalen. Ta med en ekstra genser hvis du skal være der.
+
+Kåre`,
+    scam:false,
+    hint:"Blir du bedt om noe som helst?",
+    flags:["Den er sendt fra en NLM-adresse.","Det er bare praktisk informasjon.","Det er ingen lenke, ikke noe vedlegg og ingen forespørsel."],
+    tip:"Hverdagsinformasjon fra kolleger er akkurat det e-post skal brukes til." },
+  { ch:"telefon", fromName:"Ukjent nummer", fromAddr:"+44 20 3769 1122", time:"09:10", color:"#444",
+    subject:"Telefonsamtale",
+    body:`– Hello, this is Microsoft Windows Support. Vi har registrert at PC-en din sender virus til andre maskiner i nettverket.
+
+– Åh, så dumt?
+
+– Ja, det haster. Gå til anydesk.com og les opp koden for meg, så rydder vi opp med en gang. Ikke slå av PC-en!`,
+    scam:true, loss:0,
+    hint:"Ringer Microsoft folk for å si at PC-en har virus?",
+    flags:["Microsoft ringer aldri brukere for å si fra om virus.","Nummeret er utenlandsk og ukjent.","De vil ha fjernstyring av PC-en din (AnyDesk).","«Ikke slå av PC-en» skal holde deg fast i samtalen."],
+    tip:"Legg på. Er du bekymret for PC-en, ring IT på internnummeret." },
+  { ch:"epost", fromName:"Solveig Bakken", fromAddr:"solveig.bakken54@gmail.com", time:"09:40", color:"#9a7a3a",
+    subject:"Endre fast gave",
+    body:`Hei!
+
+Jeg har gitt 200 kr i måneden til misjonen i mange år. Fra januar vil jeg gjerne øke til 300 kr. Kan dere hjelpe meg med det? Jeg har ikke fått det til selv i nettbanken.
+
+Mvh Solveig Bakken`,
+    scam:false,
+    hint:"Gmail er ikke alltid svindel. Hva ber hun egentlig om?",
+    flags:["Givere bruker vanlige e-postadresser som Gmail. Det er helt normalt.","Hun ber dere ikke om penger, passord eller lenker. Hun vil gi mer!","Saken kan sjekkes i giverregisteret og ordnes på vanlig måte."],
+    tip:"Svindel handler om hva du blir bedt om, ikke bare om adressen. Her er det bare en hyggelig giver." },
+  { ch:"epost", fromName:"Domain Registry Services", fromAddr:"renewals@domain-registry-services.net", time:"10:30", color:"#555",
+    subject:"SISTE VARSEL: nlm.no utløper i dag",
+    body:`Domenet nlm.no utløper i dag kl. 23.59. Etter dette kan nettsiden og e-posten deres slutte å virke, og domenet kan kjøpes av andre.
+
+Forny for 3 år (1 890 kr):`,
+    link:{text:"Forny nlm.no nå", url:"https://domain-registry-services.net/renew?d=nlm.no"},
+    scam:true, loss:1890,
+    hint:"Hvem pleier NLM å ha domenet sitt hos? Er det dette selskapet?",
+    flags:["Det er et ukjent selskap, ikke den leverandøren NLM faktisk bruker.","«Siste varsel» og «i dag» skal skape panikk.","Truslene om at e-post slutter å virke, skal få deg til å betale uten å sjekke."],
+    tip:"Falske domenefakturaer er en gammel klassiker. Send dem til IT eller økonomi i stedet for å betale." },
+  { ch:"teams", fromName:"IT-avdelingen", fromAddr:"IT-avdelingen (NLM)", time:"11:15", color:"#0e3a5b",
+    subject:"Teams-melding",
+    body:`Påminnelse: Husk å starte PC-en på nytt før du går hjem i dag, så får du med sikkerhetsoppdateringene. Ingen ting annet trengs 🙂`,
+    scam:false,
+    hint:"Er meldingen ekstern? Blir du bedt om å laste ned noe?",
+    flags:["Meldingen er intern, ikke merket «Ekstern».","Du blir bare bedt om å starte PC-en på nytt.","Det er ingen lenke og ingen nedlasting."],
+    tip:"Å starte på nytt for oppdateringer er god sikkerhet!" },
+  { ch:"epost", fromName:"Fjordhotellet Booking", fromAddr:"reservations@booking-confirm-stay.com", time:"13:05", color:"#2b5f7a",
+    subject:"Handling kreves: Bekreft rom til sommerstevnet",
+    ctx:"Du har bestilt hotellrom til talerne på sommerstevnet.",
+    body:`Takk for bestillingen av 6 rom i juli.
+
+På grunn av høy pågang må reservasjonen bekreftes med kortbetaling innen 24 timer, ellers kanselleres rommene.`,
+    link:{text:"Bekreft reservasjonen", url:"https://booking-confirm-stay.com/pay?res=55120"},
+    scam:true, loss:21600,
+    hint:"Kommer den fra hotellet selv eller fra et annet domene?",
+    flags:["Domenet er «booking-confirm-stay.com», ikke hotellets eller bookingsidens eget.","Svindlere vet ofte hva du har bestilt, fordi bookingsystemer blir hacket.","Trusselen om kansellering skal få deg til å skynde deg."],
+    tip:"Ring hotellet på nummeret fra den opprinnelige bekreftelsen, ikke fra den nye e-posten." },
+  { ch:"epost", fromName:"Meta Business Support", fromAddr:"appeal@meta-business-review.com", time:"14:40", color:"#1877f2",
+    subject:"Facebook-siden deres blir slettet om 24 timer",
+    body:`Facebook-siden deres er rapportert for brudd på opphavsretten. Hvis dere ikke klager innen 24 timer, blir siden permanent slettet.
+
+Logg inn for å sende en klage:`,
+    link:{text:"Send klage", url:"https://meta-business-review.com/appeal/login"},
+    scam:true, loss:0,
+    hint:"Se på domenet. Er det meta.com eller facebook.com?",
+    flags:["Domenet er «meta-business-review.com», ikke Meta.","De vil at du skal logge inn med Facebook-kontoen. Da kan de ta over siden.","24 timers frist og trusselen om sletting skal skape panikk."],
+    tip:"Sjekk varsler fra sosiale medier direkte i appen, aldri via lenker i e-post." }
+ ]},
+
  { name:"Onsdag", level:"Middels", intro:"Svindlerne har fått det med seg. I dag kommer det også SMS og Teams-meldinger, og adressene blir vanskeligere å gjennomskue.",
    msgs:[
   { ch:"epost", fromName:"Trykkeriet Nordlys AS", fromAddr:"faktura@trykkeriet-nordlys.net", time:"08:05", color:"#4a6b3a",
@@ -330,6 +421,97 @@ Hilsen Per`,
     tip:"Svindlere kjenner sjelden de små detaljene fra hverdagen din." }
  ]},
 
+ { name:"Torsdag", level:"Middels+", intro:"Svindlerne bruker nå stemmer laget med kunstig intelligens, falske innloggingsvarsler og kollegers navn. Bruk «Ring og sjekk» når du er usikker.",
+   msgs:[
+  { ch:"telefon", fromName:"Ukjent nummer", fromAddr:"+47 952 18 004", time:"08:15", color:"#7b5ea7",
+    subject:"Telefonsamtale",
+    body:`– Hei, det er generalsekretæren. Jeg låner telefonen til en kollega, min er tom for strøm.
+
+– Å, hei!
+
+– Hør, det har skjedd en flom hos en av partnerne våre i Øst-Afrika. Vi må sende 85 000 kroner i nødhjelp i dag. Jeg sender deg kontonummeret på SMS. Bare gjør det, så tar vi papirene etterpå. Jeg stoler på deg.`,
+    scam:true, loss:85000,
+    hint:"Stemmer kan etterlignes med kunstig intelligens. Går dette den vanlige veien?",
+    flags:["Stemmen kan være laget med kunstig intelligens. Noen få sekunder opptak fra en tale holder.","Han ringer fra et ukjent nummer med en unnskyldning.","Store beløp skal betales utenom rutinene, og «papirene tar vi etterpå».","Han spiller på tillit («jeg stoler på deg») og på en rørende nødhjelpssak."],
+    tip:"Legg på og ring tilbake på nummeret du har fra før. Ekte ledere forstår at du sjekker." },
+  { ch:"epost", fromName:"Økonomiavdelingen", fromAddr:"okonomi@nlm.no", time:"08:50", color:"#6a5a3a",
+    subject:"Husk reiseregninger før nyttår",
+    body:`Hei alle,
+
+Reiseregninger for 2026 må være levert i reiseregningssystemet innen 31. desember. Kvitteringer tar dere bilde av i appen som vanlig.
+
+God jul!
+Økonomi`,
+    scam:false,
+    hint:"Blir du sendt til et nytt sted, eller til systemet du kjenner?",
+    flags:["Den kommer fra en NLM-adresse.","Den viser til systemet og appen dere bruker til vanlig.","Det er ingen lenke, og fristen er rimelig."],
+    tip:"En frist er ikke farlig i seg selv. Det er nye lenker og nye kontonumre som er faresignaler." },
+  { ch:"varsel", fromName:"Microsoft Authenticator", fromAddr:"Varsel på mobilen", time:"09:31", color:"#0078d4",
+    subject:"Varsel",
+    ctx:"Du sitter og leser medlemsbladet. Du har ikke prøvd å logge inn noe sted.",
+    body:`Godkjenne pålogging?
+Konto: deg@nlm.no
+Sted: Lagos, Nigeria
+
+Skriv inn tallet som vises: 47
+
+[Nei, det er ikke meg]   [Godkjenn]`,
+    scam:true, loss:0,
+    hint:"Har du selv prøvd å logge inn akkurat nå?",
+    flags:["Du har ikke prøvd å logge inn, men noen andre har. Da har de passordet ditt!","Innloggingen kommer fra et land du ikke er i.","Svindlere sender mange slike varsler etter hverandre og håper at du godkjenner for å få fred."],
+    tip:"Trykk «Nei, det er ikke meg», bytt passord og si fra til IT med en gang." },
+  { ch:"epost", fromName:"Innsamlingsregisteret", fromAddr:"registrering@innsamlings-registeret.org", time:"10:20", color:"#2e6b4a",
+    subject:"Fornyelse av registrering som innsamlingsorganisasjon",
+    body:`Registreringen deres utløper 31.12. For å fortsatt kunne samle inn penger må gebyret på 4 900 kr betales innen fredag.
+
+Uten fornyet registrering kan givere ikke lenger få skattefradrag.`,
+    attach:"Gebyrfaktura_2027.pdf",
+    scam:true, loss:4900,
+    hint:"Har du hørt om dette registeret og gebyret før?",
+    flags:["Navnet høres offisielt ut, men domenet er et ukjent .org-domene.","Trusselen om at givere mister skattefradrag skal skremme.","Et nytt, ukjent gebyr kommer plutselig med kort frist."],
+    tip:"Svindlere lager navn som høres offisielle ut. Sjekk med økonomi før du betaler ukjente gebyrer." },
+  { ch:"epost", fromName:"Ingrid Haugland", fromAddr:"ingrid.haugland.nlm@gmail.com", time:"11:00", color:"#c47f2c",
+    subject:"Ny lønnskonto",
+    ctx:"Du har ansvar for å registrere endringer i lønnssystemet.",
+    body:`Hei!
+
+Jeg har byttet bank. Kan du oppdatere lønnskontoen min til 1222.33.44556 før lønnskjøringen? Jeg sitter på hjemmekontor og får ikke logget inn på jobbmailen.
+
+Takk, du er gull!
+Ingrid`,
+    scam:true, loss:42000,
+    hint:"Kollegaen er kjent, men hva med adressen? Og hvordan skal slike endringer gjøres?",
+    flags:["Det er Ingrids navn, men en Gmail-adresse.","Endring av lønnskonto skal gjøres av den ansatte selv i systemet, ikke på e-post.","«Får ikke logget inn» er en unnskyldning for å bruke en falsk adresse.","Det haster «før lønnskjøringen»."],
+    tip:"Lønnssvindel er vanlig. Bekreft alltid muntlig med kollegaen før du endrer kontonummer." },
+  { ch:"epost", fromName:"Lise Moen, journalist", fromAddr:"lise.moen@lokalavisa-fjord.no", time:"12:30", color:"#8a3b3b",
+    subject:"Spørsmål om julebasaren",
+    body:`Hei!
+
+Jeg skriver en sak om julebasarer i distriktet og vil gjerne snakke med noen hos dere om basaren på lørdag. Har dere noen som kan ringe meg i løpet av dagen? Nummeret mitt er 412 33 900.
+
+Vennlig hilsen
+Lise Moen, Lokalavisa`,
+    scam:false,
+    hint:"Ber hun om penger, passord eller at du klikker på noe?",
+    flags:["Hun ber bare om en prat om noe ekte og offentlig.","Det er ingen lenke og ikke noe vedlegg.","Du kan selv sjekke at avisen og journalisten finnes, og ringe når det passer."],
+    tip:"Ikke alle ukjente avsendere er svindlere. Send henvendelser fra pressen videre til den som har ansvar for kommunikasjon." },
+  { ch:"sms", fromName:"Givertjenesten", fromAddr:"NLM", time:"13:10", color:"#0e3a5b",
+    subject:"SMS",
+    ctx:"Du trykket akkurat «Send kode» for å logge inn i givertjenesten.",
+    body:`Engangskoden din er 448210. Den gjelder i 5 minutter. Del den aldri med noen – vi spør aldri etter den.`,
+    scam:false,
+    hint:"Ba du selv om denne koden akkurat nå?",
+    flags:["Du ba selv om koden akkurat nå.","Det er ingen lenke i meldingen.","Den advarer deg mot å dele koden. Det gjør ekte tjenester."],
+    tip:"En kode du selv har bedt om, er trygg å bruke. Hvis noen ringer og spør etter den, er det svindel." },
+  { ch:"teams", fromName:"Marta Solheim", fromAddr:"marta.solheim.nlm@outlook.com (Ekstern)", time:"14:50", color:"#2b7a8c",
+    subject:"Teams-melding",
+    body:`Hei!! Det er Marta. Jeg er i felt og har mistet lommeboka 😩 Kan du vippse meg 3 000 til nummeret 948 11 220? Jeg betaler tilbake så fort jeg kommer hjem. Ikke si det til noen, det er så flaut.`,
+    scam:true, loss:3000,
+    hint:"Teams viser hvem som er utenfor organisasjonen. Se etter merket.",
+    flags:["Kontoen er ekstern (outlook.com), ikke Martas NLM-konto.","Du blir bedt om å sende penger til et ukjent nummer.","«Ikke si det til noen» hindrer deg i å sjekke.","Svindlerne bruker en ekte misjonær som er langt unna og vanskelig å nå."],
+    tip:"Når «en kollega» trenger penger raskt, sjekk via en annen kanal du vet er ekte." }
+ ]},
+
  { name:"Fredag", level:"Vanskelig", intro:"Siste dag før jul, og nå kommer de proffe svindlerne. Noen bruker ekte adresser som er hacket. Sjekk alle feltene, også «Svar til».",
    msgs:[
   { ch:"epost", fromName:"Per Aasen (Regnskap)", fromAddr:"per.aasen@nlm.no", replyTo:"per.aasen@nlm-regnskap.com", time:"08:02", color:"#6a5a3a",
@@ -434,65 +616,123 @@ Sara`,
  ]}
 ];
 
+/* «Ring og sjekk»: hva som skjer når du ringer et nummer du har fra før. Nøkkel: emne|avsender */
+const VERIFY = {
+  "Haster – trenger hjelp før møtet|generalsekretaer.nlm@gmail.com":"Du ringer generalsekretæren på mobilnummeret i telefonlista. «Gavekort? Nei, det har jeg aldri bedt om!»",
+  "Kaker til julemøtet?|ingrid.haugland@nlm.no":"Ingrid ler: «Ja, selvsagt var det meg! Tar du med sjokoladekake?»",
+  "Hilsen fra feltet|marta.solheim@nlm.no":"Du ringer feltkontoret. «Ja, Marta sendte en hilsen i dag. Hun er så glad for kurset!»",
+  "Lønnsslipp for desember er tilgjengelig|personal@nlm.no":"Personalavdelingen bekrefter: «Ja, lønnsslippene er lagt ut i lønnssystemet som vanlig.»",
+  "Planlagt vedlikehold av skrivere torsdag|it@nlm.no":"IT bekrefter at skriverne skal oppdateres torsdag.",
+  "Varmen slås av i kirkesalen fredag|kare.vaktmester@nlm.no":"Kåre: «Ja, det stemmer. Det blir kaldt, men bare én dag!»",
+  "Endre fast gave|solveig.bakken54@gmail.com":"Du slår opp Solveig i giverregisteret og ringer nummeret der. «Ja, det var meg! Takk for hjelpen.»",
+  "Teams-melding|IT-avdelingen (NLM)":"IT bekrefter: «Ja, vi sendte påminnelsen til alle.»",
+  "Handling kreves: Bekreft rom til sommerstevnet|reservations@booking-confirm-stay.com":"Du ringer hotellet på nummeret fra den første bekreftelsen. «Nei, vi krever ingen ny betaling. Rommene er bekreftet.»",
+  "Re: Flygel fra bedehussalen – vil kjøpe!|tor.hansen1971@hotmail.com":"Du ber kjøperen om å ringe deg. Han svarer bare: «Ikke tid, bare trykk på lenken.»",
+  "VIKTIG: Nytt kontonummer for fremtidige betalinger|faktura@trykkeriet-nordlys.net":"Du ringer trykkeriet på nummeret fra den gamle avtalen. «Vi har ikke byttet bank. Den e-posten er ikke fra oss!»",
+  "Kort tekst til medlemsbladet?|redaksjonen@nlm.no":"Redaksjonen bekrefter: «Ja, vi gleder oss til å lese om deg!»",
+  "Jon har delt et dokument med deg|jon.eriksen.nlm@outlook.com":"Du ringer Jon på internnummeret. «Har jeg delt noe? Nei, og jeg bruker ikke Outlook.com.»",
+  "Faktura venter på godkjenning|per.aasen@nlm.no":"Per: «Ja, det er fakturaen fra kontorrekvisita vi snakket om.»",
+  "Teams-melding|Ingrid Haugland (NLM)":"Ingrid: «Ja, bli med på lunsj!»",
+  "Teams-melding|helpdesk@nlm-it-support.onmicrosoft.com (Ekstern)":"Du ringer IT på internnummeret. «Vi har ikke sendt noe på Teams. Ikke last ned noe!»",
+  "Re: Faktura venter på godkjenning|per.aasen@nlm.no":"Du ringer Per på mobilen. «Hæ? Jeg er på kontoret, og jeg har ikke sendt noe nytt kontonummer! Jeg må bytte passord.»",
+  "Endring i vilkår for bedriftskonto fra 1. februar|bedrift@kystbanken.no":"Banken bekrefter at gebyrene endres, og at vilkårene ligger i nettbanken.",
+  "Giverliste til julehilsen|generalsekretaer@nIm.no":"Generalsekretæren: «Giverliste? Nei, det har jeg ikke bedt om.»",
+  "Faktura 20931 – ordre 7714|faktura@kontorhuset.no":"Kontorhuset bekrefter fakturaen og at kontonummeret er det samme.",
+  "Teams-melding|Marta Solheim (NLM)":"Marta: «Ja, nyhetsbrevet er lagt ut!»",
+  "Telefonsamtale|+47 952 18 004":"Du legger på og ringer generalsekretæren på det vanlige nummeret. «Hva? Jeg sitter i møte her i Oslo. Jeg har ikke ringt deg!»",
+  "Husk reiseregninger før nyttår|okonomi@nlm.no":"Økonomi bekrefter fristen 31. desember.",
+  "Ny lønnskonto|ingrid.haugland.nlm@gmail.com":"Du ringer Ingrid. «Jeg har ikke byttet bank! Og jeg sitter på kontoret.»",
+  "Spørsmål om julebasaren|lise.moen@lokalavisa-fjord.no":"Du ringer sentralbordet til avisen. «Ja, Lise jobber her og skriver om basarer.»",
+  "Teams-melding|marta.solheim.nlm@outlook.com (Ekstern)":"Du ringer feltkontoret. «Marta? Hun står ved siden av meg, med lommeboka i hånda.»",
+  "Fornyelse av registrering som innsamlingsorganisasjon|registrering@innsamlings-registeret.org":"Økonomi svarer: «Det registeret har vi aldri hørt om. Ikke betal!»",
+  "SISTE VARSEL: nlm.no utløper i dag|renewals@domain-registry-services.net":"IT svarer: «Domenet vårt er betalt for flere år og ligger hos en helt annen leverandør.»"
+};
+DAYS.forEach(d=>d.msgs.forEach(m=>{ const v=VERIFY[m.subject+"|"+m.fromAddr]; if(v) m.verify=v; }));
+
 /* ---------- TILSTAND ---------- */
-const HINTS_START = 3;
-let S;
-function fresh(){
-  return {day:0, i:0, order:[], trust:100, points:0, streak:0, bestStreak:0, correct:0, total:0,
-    saved:0, lost:0, hints:HINTS_START, hintsUsed:0, linksChecked:0, linksTotal:0, falsePos:0,
-    dayCorrect:[0,0,0], log:[], answered:false, checkedThis:false};
+const HINTS_START = 3, CALLS_START = 5, RUSH_N = 12, RUSH_SEC = 20;
+let S, timer=null;
+function fresh(mode){
+  return {mode:mode||"uke", day:0, i:0, order:[], trust:100, points:0, streak:0, bestStreak:0, correct:0, total:0,
+    saved:0, lost:0, hints:mode==="hurtig"?1:HINTS_START, hintsUsed:0, calls:mode==="hurtig"?2:CALLS_START, callsUsed:0,
+    linksChecked:0, linksTotal:0, falsePos:0, phoneRight:0, phoneTotal:0,
+    dayCorrect:DAYS.map(()=>0), log:[], answered:false, checkedThis:false, rush:[], left:RUSH_SEC};
 }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function totalMsgs(){return DAYS.reduce((n,d)=>n+d.msgs.length,0)}
+function totalMsgs(){return S&&S.mode==="hurtig"?RUSH_N:DAYS.reduce((n,d)=>n+d.msgs.length,0)}
 function fmt(n){return n.toLocaleString("no-NO")+" kr"}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function best(){try{return JSON.parse(localStorage.getItem("svindelvakt:best")||"null")}catch(e){return null}}
-function saveBest(p){try{const b=best();if(!b||p>b)localStorage.setItem("svindelvakt:best",JSON.stringify(p))}catch(e){}}
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function lsSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function best(m){return lsGet(m==="hurtig"?"svindelvakt:best-hurtig":"svindelvakt:best",null)}
+function saveBest(m,p){const b=best(m);if(!b||p>b)lsSet(m==="hurtig"?"svindelvakt:best-hurtig":"svindelvakt:best",p)}
+function saveProgress(){ if(S&&S.mode==="uke") lsSet("svindelvakt:lagring",S); }
 const $=id=>document.getElementById(id);
+function cur(){ return S.mode==="hurtig" ? S.rush[S.i] : DAYS[S.day].msgs[S.order[S.i]]; }
+function dayCount(){ return S.mode==="hurtig" ? RUSH_N : DAYS[S.day].msgs.length; }
 
 function updateStats(){
   if(!S){ $("stats").innerHTML=""; return; }
   $("stats").innerHTML=
     `<span class="pill">⭐ ${S.points}</span>
-     <span class="pill">🤝 ${S.trust}</span>
+     ${S.mode==="uke"?`<span class="pill">🤝 ${S.trust}</span>`:""}
      <span class="pill ${S.streak>=3?"hot":""}">🔥 ${S.streak}</span>
-     <span class="pill">🛟 ${S.hints}</span>`;
+     <span class="pill">🛟 ${S.hints}</span>
+     <span class="pill">📞 ${S.calls}</span>`;
   $("progress").style.width=(S.total/totalMsgs()*100)+"%";
 }
 
 /* ---------- SKJERMER ---------- */
 function showIntro(){
-  S=null; updateStats(); $("progress").style.width="0%";
+  stopTimer(); S=null; updateStats(); $("progress").style.width="0%";
   $("daylabel").textContent="En arbeidsuke på kontoret i NLM";
-  const b=best();
+  const b=best("uke"), bh=best("hurtig"), sv=lsGet("svindelvakt:lagring",null);
+  const n=DAYS.reduce((a,d)=>a+d.msgs.length,0);
   $("screen").innerHTML=`
     <span class="tag">Opplæringsspill</span>
     <h2 style="margin:.5em 0 .3em">God morgen, og velkommen på jobb!</h2>
     <p>Du er ny administrasjonsmedarbeider på hovedkontoret til Norsk Luthersk Misjonssamband. Det er juleuken, og svindlerne vet at mange har det travelt.</p>
-    <p>Du skal komme deg gjennom <b>tre arbeidsdager</b> som blir stadig vanskeligere: e-post, SMS og Teams-meldinger. Noen er helt vanlige. Andre prøver å lure deg til å gi fra deg passord, givernes data eller penger som er gitt til misjonsarbeidet.</p>
+    <p>Kom deg gjennom <b>en hel arbeidsuke</b> med ${n} e-poster, SMS-er, Teams-meldinger, varsler og telefonsamtaler. Noen er helt vanlige. Andre prøver å lure deg til å gi fra deg passord, givernes data eller penger som er gitt til misjonsarbeidet.</p>
     <div class="days">
       ${DAYS.map(d=>`<div class="day"><span style="font-size:1.4rem">📅</span><div><b>${d.name}</b><span class="sub">${d.level} · ${d.msgs.length} meldinger</span></div></div>`).join("")}
     </div>
     <p><b>Verktøyene dine:</b></p>
     <ul style="margin-top:0;padding-left:20px">
       <li>🔍 <b>Trykk på lenker, QR-koder og vedlegg</b> for å se hva de egentlig er.</li>
-      <li>🛟 <b>Spør IT</b> når du står fast og vil ha et hint. Du har bare ${HINTS_START} for hele uken.</li>
+      <li>📞 <b>Ring og sjekk</b> avsenderen på et nummer du har fra før. Du har ${CALLS_START} samtaler for hele uken.</li>
+      <li>🛟 <b>Spør IT</b> når du står fast og vil ha et hint. Du har bare ${HINTS_START}.</li>
       <li>🔥 <b>Riktige svar på rad</b> gir bonuspoeng.</li>
     </ul>
-    ${b?`<p class="sub">Din beste poengsum: <b>${b}</b></p>`:""}
-    <button class="primary" style="width:100%" onclick="startGame()">Start mandag →</button>`;
+    ${b||bh?`<p class="sub">Beste uke: <b>${b||"–"}</b> · Beste hurtigrunde: <b>${bh||"–"}</b></p>`:""}
+    ${sv&&sv.total>0?`<button class="primary" style="width:100%;margin-bottom:8px" onclick="resume()">▶ Fortsett uken (${DAYS[sv.day].name}, melding ${Math.min(sv.i+1,DAYS[sv.day].msgs.length)})</button>`:""}
+    <button class="${sv&&sv.total>0?"ghost":"primary"}" style="width:100%" onclick="startGame()">${sv&&sv.total>0?"Start uken på nytt":"Start mandag →"}</button>
+    <div class="card" style="background:#fff4ea;border-color:#f6c9a6;margin-top:14px">
+      <b>⚡ Hurtigrunde</b>
+      <p style="margin:.3em 0 .7em">${RUSH_N} tilfeldige meldinger fra hele uken, ${RUSH_SEC} sekunder på hver. Jo raskere du svarer riktig, desto flere poeng.</p>
+      <button class="primary" style="width:100%;background:#f2823a" onclick="startRush()">Start hurtigrunde</button>
+    </div>`;
 }
-function startGame(){ S=fresh(); dayIntro(); }
+function startGame(){ lsSet("svindelvakt:lagring",null); S=fresh("uke"); dayIntro(); }
+function resume(){ const sv=lsGet("svindelvakt:lagring",null); if(!sv) return startGame(); S=sv; S.answered=false;
+  if(S.i>=DAYS[S.day].msgs.length) return dayEnd();
+  $("daylabel").textContent=`${DAYS[S.day].name} · ${DAYS[S.day].level}`; render(); }
+function startRush(){
+  S=fresh("hurtig");
+  const all=[]; DAYS.forEach(d=>d.msgs.forEach(m=>all.push(m)));
+  S.rush=shuffle(all).slice(0,RUSH_N);
+  $("daylabel").textContent="⚡ Hurtigrunde";
+  render();
+}
 function dayIntro(){
   const d=DAYS[S.day];
-  S.order=shuffle(d.msgs.map((_,k)=>k)); S.i=0;
+  S.order=shuffle(d.msgs.map((_,k)=>k)); S.i=0; saveProgress();
   $("daylabel").textContent=`${d.name} · ${d.level}`;
   updateStats();
   $("screen").innerHTML=`<div class="pop">
     <span class="tag">Dag ${S.day+1} av ${DAYS.length}</span>
     <h2 style="margin:.5em 0 .3em">📅 ${d.name}</h2>
     <p>${d.intro}</p>
-    <p class="sub">${d.msgs.length} meldinger venter i innboksen.</p>
+    <p class="sub">${d.msgs.length} meldinger venter.</p>
     <button class="primary" style="width:100%" onclick="render()">Åpne innboksen →</button></div>`;
 }
 function qrGrid(){
@@ -502,37 +742,43 @@ function qrGrid(){
     h+=`<i style="background:${on?"#111":"#fff"}"></i>`}
   return h;
 }
+function stopTimer(){ if(timer){clearInterval(timer);timer=null;} }
 function render(){
+  stopTimer();
   S.answered=false; S.checkedThis=false; updateStats();
-  const e=DAYS[S.day].msgs[S.order[S.i]];
+  const e=cur();
   const initials=e.fromName.replace(/[^\p{L} ]/gu,"").split(" ").filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();
-  const chLabel={epost:"✉️ E-POST",sms:"💬 SMS",teams:"👥 TEAMS"}[e.ch];
+  const chLabel={epost:"✉️ E-POST",sms:"💬 SMS",teams:"👥 TEAMS",telefon:"📞 TELEFONSAMTALE",varsel:"🔔 VARSEL"}[e.ch];
   let extra="";
   if(e.link) extra+=`\n\n<span class="link" onclick="reveal('li')">${esc(e.link.text)}</span><div class="linkinfo" id="li">🔍 Lenken går egentlig til:<br><b>${esc(e.link.url)}</b></div>`;
   if(e.qr) extra+=`\n<div class="qr" onclick="reveal('li')" title="Trykk for å se hvor koden fører">${qrGrid()}</div><div class="linkinfo" id="li">🔍 QR-koden fører til:<br><b>${esc(e.qr.url)}</b></div>`;
   if(e.after) extra+=esc(e.after);
   if(e.attach) extra+=`\n<span class="attach" onclick="reveal('ai')">📎 ${esc(e.attach)}</span><div class="linkinfo" id="ai">🔍 Filtype: <b>.${esc(e.attach.split(".").pop())}</b>${e.attachWarn?"<br>"+esc(e.attachWarn):"<br>Vanlig dokumentformat."}</div>`;
   const checkable=!!(e.link||e.qr||e.attach);
-  const n=DAYS[S.day].msgs.length;
-
+  const n=dayCount();
+  const when=S.mode==="hurtig"?e.time:`${DAYS[S.day].name.slice(0,3)}. ${e.time}`;
   $("screen").innerHTML=`<div class="pop">
     <div class="sub" style="margin-bottom:6px">Melding ${S.i+1} av ${n}</div>
+    ${S.mode==="hurtig"?`<div class="meter" style="margin:0 0 10px"><div id="tbar" style="width:100%;background:#f2823a;transition:width 1s linear"></div></div>`:""}
     <span class="chan ${e.ch}">${chLabel}</span>
+    ${e.ctx?`<div class="ctx">ℹ️ ${esc(e.ctx)}</div>`:""}
     <div class="head">
-      <div class="avatar" style="background:${e.color}">${esc(initials||"?")}</div>
+      <div class="avatar" style="background:${e.color}">${e.ch==="telefon"?"📞":e.ch==="varsel"?"🔔":esc(initials||"?")}</div>
       <div class="meta">
         <div class="from">${esc(e.fromName)}</div>
         <div class="addr">${e.ch==="epost"?"&lt;"+esc(e.fromAddr)+"&gt;":esc(e.fromAddr)}</div>
         ${e.replyTo?`<div class="replyto">Svar til: ${esc(e.replyTo)}</div>`:""}
         ${e.ch==="epost"?`<div class="subj">${esc(e.subject)}</div>`:""}
       </div>
-      <div class="time">${DAYS[S.day].name.slice(0,3)}. ${e.time}</div>
+      <div class="time">${when}</div>
     </div>
     <div class="body ${e.ch}">${esc(e.body)}${extra}</div>
     ${checkable?'<div class="hint">💡 Trykk på lenker, QR-koder og vedlegg for å se hva de egentlig er. Det er trygt i spillet.</div>':''}
     <div class="tools">
-      <button class="ghost" id="hintbtn" onclick="useHint()" ${S.hints<1?"disabled":""}>🛟 Spør IT (${S.hints} igjen)</button>
+      <button class="ghost" id="callbtn" onclick="useCall()" ${S.calls<1||!e.verify?"disabled":""} title="${e.verify?"":"Ingen kjent person å ringe her"}">📞 Ring og sjekk (${S.calls})</button>
+      <button class="ghost" id="hintbtn" onclick="useHint()" ${S.hints<1?"disabled":""}>🛟 Spør IT (${S.hints})</button>
     </div>
+    <div class="itbox" id="callbox"></div>
     <div class="itbox" id="itbox"></div>
     <div class="actions" id="actions">
       <button class="safe" onclick="answer(false)">✅ Trygg</button>
@@ -540,6 +786,12 @@ function render(){
     </div>
     <div id="fb"></div></div>`;
   window.scrollTo({top:0,behavior:"smooth"});
+  if(S.mode==="hurtig"){
+    S.left=RUSH_SEC;
+    requestAnimationFrame(()=>{const t=$("tbar"); if(t) t.style.width=((S.left-1)/RUSH_SEC*100)+"%";});
+    timer=setInterval(()=>{ S.left--; const t=$("tbar"); if(t) t.style.width=(Math.max(0,S.left-1)/RUSH_SEC*100)+"%";
+      if(S.left<=0){ stopTimer(); answer(null); } },1000);
+  }
 }
 function reveal(id){
   const el=$(id); if(!el) return;
@@ -549,38 +801,51 @@ function reveal(id){
 }
 function useHint(){
   if(S.hints<1||S.answered) return;
-  const e=DAYS[S.day].msgs[S.order[S.i]];
+  const e=cur();
   S.hints--; S.hintsUsed++;
   const box=$("itbox"); box.style.display="block";
   box.innerHTML=`🧑‍💻 <b>IT sier:</b> ${esc(e.hint)}`;
-  $("hintbtn").disabled=true; $("hintbtn").textContent=`🛟 Spør IT (${S.hints} igjen)`;
+  $("hintbtn").disabled=true; $("hintbtn").textContent=`🛟 Spør IT (${S.hints})`;
+  updateStats();
+}
+function useCall(){
+  const e=cur();
+  if(S.calls<1||S.answered||!e.verify) return;
+  S.calls--; S.callsUsed++;
+  const box=$("callbox"); box.style.display="block";
+  box.innerHTML=`📞 ${esc(e.verify)}`;
+  $("callbtn").disabled=true; $("callbtn").textContent=`📞 Ring og sjekk (${S.calls})`;
   updateStats();
 }
 function answer(saidScam){
-  if(S.answered) return; S.answered=true;
-  const e=DAYS[S.day].msgs[S.order[S.i]];
-  const right=saidScam===e.scam;
+  if(S.answered) return; S.answered=true; stopTimer();
+  const e=cur();
+  const timeout = saidScam===null;
+  const right=!timeout && saidScam===e.scam;
   if(e.link||e.qr||e.attach){ S.linksTotal++; if(S.checkedThis) S.linksChecked++; }
+  if(e.ch==="telefon"){ S.phoneTotal++; if(right) S.phoneRight++; }
   S.total++;
   let headline, extra="", gained=0;
   if(right){
-    S.correct++; S.dayCorrect[S.day]++; S.streak++; S.bestStreak=Math.max(S.bestStreak,S.streak);
-    gained=100+(S.streak-1)*20+(S.day*25);
-    if(e.scam){ S.saved+=e.loss; headline="🎉 Bra fanget! Dette var svindel.";
+    S.correct++; if(S.mode==="uke") S.dayCorrect[S.day]++; S.streak++; S.bestStreak=Math.max(S.bestStreak,S.streak);
+    gained = S.mode==="hurtig" ? 100+Math.max(0,S.left)*10+(S.streak-1)*20 : 100+(S.streak-1)*20+(S.day*25);
+    if(e.scam){ S.saved+=e.loss||0; headline="🎉 Bra fanget! Dette var svindel.";
       if(e.loss) extra=`Du reddet <b>${fmt(e.loss)}</b> av misjonens midler.`; }
     else headline="👍 Riktig! Dette var en ekte melding.";
   } else {
     S.streak=0;
-    if(e.scam){ S.trust-=15; S.lost+=e.loss; headline="😬 Au! Dette var svindel.";
+    if(timeout){ headline="⏰ Tiden er ute!"; extra=e.scam?"Dette var svindel.":"Dette var en ekte melding."; }
+    else if(e.scam){ S.trust-=15; S.lost+=e.loss||0; headline="😬 Au! Dette var svindel.";
       extra = e.loss ? `Misjonen tapte <b>${fmt(e.loss)}</b>.` : "Svindlerne fikk tilgang til opplysningene dine.";
     } else { S.trust-=5; S.falsePos++; headline="🤔 Den var faktisk trygg.";
       extra="Det er bra å være forsiktig, men da du rapporterte en ekte melding, ble det litt ekstra arbeid for IT."; }
   }
   S.trust=Math.max(0,S.trust); S.points+=gained;
-  S.log.push({day:DAYS[S.day].name,subject:e.ch==="epost"?e.subject:`${e.ch==="sms"?"SMS":"Teams"} fra ${e.fromName}`,scam:e.scam,right});
-  $("actions").style.opacity=.4; $("hintbtn").disabled=true;
-  const lastInDay=S.i+1>=DAYS[S.day].msgs.length;
-  const lastDay=S.day+1>=DAYS.length;
+  const label=e.ch==="epost"?e.subject:`${{sms:"SMS",teams:"Teams",telefon:"Samtale",varsel:"Varsel"}[e.ch]} fra ${e.fromName}`;
+  S.log.push({day:S.mode==="hurtig"?"⚡":DAYS[S.day].name,subject:label,scam:e.scam,right});
+  $("actions").style.opacity=.4; $("hintbtn").disabled=true; $("callbtn").disabled=true;
+  const lastInDay=S.i+1>=dayCount();
+  const lastDay=S.mode==="hurtig"||S.day+1>=DAYS.length;
   $("fb").innerHTML=`
     <div class="feedback ${right?"ok":"no"}">
       <h3>${headline}</h3>
@@ -590,19 +855,20 @@ function answer(saidScam){
       <ul>${e.flags.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
       <div style="margin-top:8px">💡 <i>${esc(e.tip)}</i></div>
     </div>
-    <button class="primary" style="width:100%;margin-top:12px" onclick="next()">${!lastInDay?"Neste melding →":lastDay?"Se ukesresultatet →":"Avslutt dagen →"}</button>`;
+    <button class="primary" style="width:100%;margin-top:12px" onclick="next()">${!lastInDay?"Neste melding →":lastDay?"Se resultatet →":"Avslutt dagen →"}</button>`;
   updateStats();
-  if(S.trust<=0) setTimeout(()=>{ $("fb").insertAdjacentHTML("beforeend",'<p class="sub" style="text-align:center">Tilliten er på 0. Du får fortsette, men sjefen vil ha en prat…</p>') },50);
+  S.i++; saveProgress(); S.i--;
+  if(S.mode==="uke"&&S.trust<=0) $("fb").insertAdjacentHTML("beforeend",'<p class="sub" style="text-align:center">Tilliten er på 0. Du får fortsette, men sjefen vil ha en prat…</p>');
 }
 function next(){
   S.i++;
-  if(S.i<DAYS[S.day].msgs.length) return render();
+  if(S.i<dayCount()) return render();
+  if(S.mode==="hurtig") return rushEnd();
   dayEnd();
 }
 function dayEnd(){
   const d=DAYS[S.day], n=d.msgs.length, c=S.dayCorrect[S.day];
-  const lastDay=S.day+1>=DAYS.length;
-  if(lastDay) return weekEnd();
+  if(S.day+1>=DAYS.length) return weekEnd();
   const comment = c===n?"Feilfri dag! 🌟":c>=n-2?"Godt jobbet i dag!":"Litt tøft i dag, men i morgen er en ny dag.";
   $("screen").innerHTML=`<div class="pop">
     <h2 style="margin-top:0">🌇 ${d.name} er over</h2>
@@ -612,28 +878,60 @@ function dayEnd(){
       <span class="pill">⭐ ${S.points} poeng</span><span class="pill">🤝 Tillit ${S.trust}</span>
       <span class="pill">💰 Reddet ${fmt(S.saved)}</span>
     </div>
-    <p class="sub">Neste: <b>${DAYS[S.day+1].name}</b> (${DAYS[S.day+1].level})</p>
+    <p class="sub">Neste: <b>${DAYS[S.day+1].name}</b> (${DAYS[S.day+1].level}). Spillet husker hvor du er, så du kan ta en pause.</p>
     <button class="primary" style="width:100%" onclick="S.day++;dayIntro()">Gå videre til ${DAYS[S.day+1].name.toLowerCase()} →</button></div>`;
+}
+function rules(){ return `<div class="card" style="background:#f6f4ee;margin:14px 0">
+      <b>Åtte gylne regler</b>
+      <ol style="margin:6px 0 0;padding-left:20px">
+        <li>Sjekk avsenderadressen bokstav for bokstav, ikke bare navnet.</li>
+        <li>Se hvor lenker og QR-koder går, og les domenet bakfra.</li>
+        <li>Stress, hemmelighold og hastverk er faresignaler.</li>
+        <li>Endring av kontonummer bekreftes alltid på telefon, på et nummer du har fra før.</li>
+        <li>Se på filtypen i vedlegg. Åpne ikke .html, .zip eller .exe du ikke venter på.</li>
+        <li>Stemmer kan forfalskes. Legg på og ring tilbake på det vanlige nummeret.</li>
+        <li>Godkjenn aldri en innlogging eller del en kode du ikke selv har bedt om.</li>
+        <li>Er du i tvil, spør en kollega eller IT. Det er aldri dumt.</li>
+      </ol>
+    </div>`; }
+function review(){ return `<details style="margin:10px 0"><summary><b>Alle meldingene</b></summary>
+      <ul class="review">${S.log.map(l=>`<li>${l.right?"✅":"❌"} <span class="sub">${l.day}:</span> ${esc(l.subject)} <span class="sub">(${l.scam?"svindel":"ekte"})</span></li>`).join("")}</ul>
+    </details>`; }
+function rushEnd(){
+  $("progress").style.width="100%";
+  const prev=best("hurtig"); saveBest("hurtig",S.points);
+  if(window.__nlm) window.__nlm("svindelvakt-hurtig", S.points);
+  $("screen").innerHTML=`<div class="pop">
+    <h2 style="margin-top:0">⚡ Hurtigrunden er over</h2>
+    <div class="big">${S.points} poeng</div>
+    <p>${S.correct} av ${RUSH_N} riktige · beste rekke ${S.bestStreak}</p>
+    ${!prev||S.points>prev?`<p>🎉 Ny personlig rekord!</p>`:`<p class="sub">Rekorden din: <b>${prev}</b></p>`}
+    ${review()}${rules()}
+    <button class="primary" style="width:100%;background:#f2823a" onclick="startRush()">Ny hurtigrunde</button>
+    <button class="ghost" style="width:100%;margin-top:8px" onclick="showIntro()">Til startskjermen</button></div>`;
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 function weekEnd(){
   $("progress").style.width="100%";
+  lsSet("svindelvakt:lagring",null);
   const N=totalMsgs(), pct=Math.round(S.correct/N*100);
-  saveBest(S.points);
+  const prev=best("uke"); saveBest("uke",S.points);
   if(window.__nlm) window.__nlm("svindelvakt", S.points);
   let title,msg;
   if(pct===100){title="🏆 Svindelvakt-mester";msg="Ingen svindlere slapp gjennom hele uken. Du burde holde kurs for resten av huset!";}
   else if(pct>=85){title="🛡️ Pålitelig vaktpost";msg="Veldig godt jobbet! Bare noen få triks klarte å lure deg.";}
-  else if(pct>=65){title="📚 På god vei";msg="Du fanget mye. Se gjennom faresignalene igjen, særlig fra fredag.";}
+  else if(pct>=65){title="📚 På god vei";msg="Du fanget mye. Se gjennom faresignalene igjen, særlig fra torsdag og fredag.";}
   else {title="🎣 Litt for lett å lure";msg="Svindlerne hadde en god uke. Prøv igjen, nå vet du hva du skal se etter!";}
   const badges=[
     {e:"🌟",n:"Feilfri dag",d:"Alt riktig på én dag",on:DAYS.some((d,k)=>S.dayCorrect[k]===d.msgs.length)},
     {e:"🔍",n:"Lenkedetektiv",d:"Sjekket alle lenker og vedlegg",on:S.linksTotal>0&&S.linksChecked===S.linksTotal},
+    {e:"📞",n:"Telefonvakt",d:"Avslørte alle telefonsamtalene",on:S.phoneTotal>0&&S.phoneRight===S.phoneTotal},
+    {e:"☎️",n:"Sjekker’n",d:"Ringte og sjekket minst 3 ganger",on:S.callsUsed>=3},
     {e:"🧠",n:"Uten hjelp",d:"Brukte ingen hint",on:S.hintsUsed===0},
-    {e:"🔥",n:"Uknuselig",d:"10 riktige på rad",on:S.bestStreak>=10},
+    {e:"🔥",n:"Uknuselig",d:"15 riktige på rad",on:S.bestStreak>=15},
     {e:"🤝",n:"God kollega",d:"Rapporterte ingen ekte meldinger",on:S.falsePos===0},
     {e:"💰",n:"Kassevokter",d:"Misjonen tapte ingen penger",on:S.lost===0}
   ];
-  const b=best();
   $("screen").innerHTML=`<div class="pop">
     <h2 style="margin-top:0">🎄 God jul! Uken er over</h2>
     <div class="big">${S.points} poeng</div>
@@ -646,25 +944,12 @@ function weekEnd(){
       <span class="pill">💰 Reddet ${fmt(S.saved)}</span>
       <span class="pill">💸 Tapt ${fmt(S.lost)}</span>
     </div>
-    ${b?`<p class="sub">Beste poengsum: <b>${b}</b>${S.points>=b?" 🎉 Ny rekord!":""}</p>`:""}
-    <b>Utmerkelser</b>
+    ${!prev||S.points>prev?`<p>🎉 Ny personlig rekord!</p>`:`<p class="sub">Rekorden din: <b>${prev}</b></p>`}
+    <b>Utmerkelser (${badges.filter(x=>x.on).length}/${badges.length})</b>
     <div class="badges">${badges.map(x=>`<div class="badge ${x.on?"":"off"}"><div class="e">${x.e}</div><b>${x.n}</b><div class="sub">${x.d}</div></div>`).join("")}</div>
-    <details style="margin:10px 0"><summary><b>Alle meldingene</b></summary>
-      <ul class="review">${S.log.map(l=>`<li>${l.right?"✅":"❌"} <span class="sub">${l.day}:</span> ${esc(l.subject)} <span class="sub">(${l.scam?"svindel":"ekte"})</span></li>`).join("")}</ul>
-    </details>
-    <div class="card" style="background:#f6f4ee;margin:14px 0">
-      <b>Sju gylne regler</b>
-      <ol style="margin:6px 0 0;padding-left:20px">
-        <li>Sjekk avsenderadressen bokstav for bokstav, ikke bare navnet.</li>
-        <li>Se hvor lenker og QR-koder går, og les domenet bakfra.</li>
-        <li>Stress, hemmelighold og hastverk er faresignaler.</li>
-        <li>Endring av kontonummer bekreftes alltid på telefon, på et nummer du har fra før.</li>
-        <li>Se på filtypen i vedlegg. Åpne ikke .html, .zip eller .exe du ikke venter på.</li>
-        <li>Selv ekte adresser kan være hacket. Rutinene gjelder uansett.</li>
-        <li>Er du i tvil, spør en kollega eller IT. Det er aldri dumt.</li>
-      </ol>
-    </div>
-    <button class="primary" style="width:100%" onclick="startGame()">Spill igjen</button>
+    ${review()}${rules()}
+    <button class="primary" style="width:100%" onclick="startGame()">Spill uken igjen</button>
+    <button class="primary" style="width:100%;margin-top:8px;background:#f2823a" onclick="startRush()">Prøv hurtigrunden</button>
     <button class="ghost" style="width:100%;margin-top:8px" onclick="showIntro()">Til startskjermen</button></div>`;
   window.scrollTo({top:0,behavior:"smooth"});
 }
