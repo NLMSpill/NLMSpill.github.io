@@ -650,11 +650,11 @@ const VERIFY = {
 DAYS.forEach(d=>d.msgs.forEach(m=>{ const v=VERIFY[m.subject+"|"+m.fromAddr]; if(v) m.verify=v; }));
 
 /* ---------- TILSTAND ---------- */
-const HINTS_START = 3, CALLS_START = 5, RUSH_N = 12, RUSH_SEC = 20;
+const HINTS_START = 1, CALLS_START = 2, RUSH_N = 12, RUSH_SEC = 20;
 let S, timer=null;
 function fresh(mode){
   return {mode:mode||"uke", day:0, i:0, order:[], trust:100, points:0, streak:0, bestStreak:0, correct:0, total:0,
-    saved:0, lost:0, hints:mode==="hurtig"?1:HINTS_START, hintsUsed:0, calls:mode==="hurtig"?2:CALLS_START, callsUsed:0,
+    saved:0, lost:0, hints:mode==="hurtig"?0:HINTS_START, hintsUsed:0, calls:mode==="hurtig"?1:CALLS_START, callsUsed:0,
     linksChecked:0, linksTotal:0, falsePos:0, phoneRight:0, phoneTotal:0,
     dayCorrect:DAYS.map(()=>0), log:[], answered:false, checkedThis:false, rush:[], left:RUSH_SEC};
 }
@@ -677,8 +677,8 @@ function updateStats(){
     `<span class="pill">⭐ ${S.points}</span>
      ${S.mode==="uke"?`<span class="pill">🤝 ${S.trust}</span>`:""}
      <span class="pill ${S.streak>=3?"hot":""}">🔥 ${S.streak}</span>
-     <span class="pill">🛟 ${S.hints}</span>
-     <span class="pill">📞 ${S.calls}</span>`;
+     <span class="pill" title="Hint igjen denne uken">🛟 ${S.hints}</span>
+     <span class="pill" title="Samtaler igjen denne uken">📞 ${S.calls}</span>`;
   $("progress").style.width=(S.total/totalMsgs()*100)+"%";
 }
 
@@ -699,8 +699,8 @@ function showIntro(){
     <p><b>Verktøyene dine:</b></p>
     <ul style="margin-top:0;padding-left:20px">
       <li>🔍 <b>Trykk på lenker, QR-koder og vedlegg</b> for å se hva de egentlig er.</li>
-      <li>📞 <b>Ring og sjekk</b> avsenderen på et nummer du har fra før. Du har ${CALLS_START} samtaler for hele uken.</li>
-      <li>🛟 <b>Spør IT</b> når du står fast og vil ha et hint. Du har bare ${HINTS_START}.</li>
+      <li>📞 <b>Ring og sjekk</b> avsenderen på et nummer du har fra før. Du har bare ${CALLS_START} samtaler for hele uken, så bruk dem klokt.</li>
+      <li>🛟 <b>Spør IT</b> når du står fast og vil ha et hint. Du har bare ${HINTS_START} hint for hele uken.</li>
       <li>🔥 <b>Riktige svar på rad</b> gir bonuspoeng.</li>
     </ul>
     ${b||bh?`<p class="sub">Beste uke: <b>${b||"–"}</b> · Beste hurtigrunde: <b>${bh||"–"}</b></p>`:""}
@@ -713,7 +713,7 @@ function showIntro(){
     </div>`;
 }
 function startGame(){ lsSet("svindelvakt:lagring",null); S=fresh("uke"); dayIntro(); }
-function resume(){ const sv=lsGet("svindelvakt:lagring",null); if(!sv) return startGame(); S=sv; S.answered=false;
+function resume(){ const sv=lsGet("svindelvakt:lagring",null); if(!sv) return startGame(); S=sv; S.answered=false; S.hints=Math.min(S.hints,HINTS_START); S.calls=Math.min(S.calls,CALLS_START);
   if(S.i>=DAYS[S.day].msgs.length) return dayEnd();
   $("daylabel").textContent=`${DAYS[S.day].name} · ${DAYS[S.day].level}`; render(); }
 function startRush(){
@@ -926,7 +926,7 @@ function weekEnd(){
     {e:"🌟",n:"Feilfri dag",d:"Alt riktig på én dag",on:DAYS.some((d,k)=>S.dayCorrect[k]===d.msgs.length)},
     {e:"🔍",n:"Lenkedetektiv",d:"Sjekket alle lenker og vedlegg",on:S.linksTotal>0&&S.linksChecked===S.linksTotal},
     {e:"📞",n:"Telefonvakt",d:"Avslørte alle telefonsamtalene",on:S.phoneTotal>0&&S.phoneRight===S.phoneTotal},
-    {e:"☎️",n:"Sjekker’n",d:"Ringte og sjekket minst 3 ganger",on:S.callsUsed>=3},
+    {e:"☎️",n:"Sjekker’n",d:"Brukte begge samtalene",on:S.callsUsed>=CALLS_START},
     {e:"🧠",n:"Uten hjelp",d:"Brukte ingen hint",on:S.hintsUsed===0},
     {e:"🔥",n:"Uknuselig",d:"15 riktige på rad",on:S.bestStreak>=15},
     {e:"🤝",n:"God kollega",d:"Rapporterte ingen ekte meldinger",on:S.falsePos===0},
